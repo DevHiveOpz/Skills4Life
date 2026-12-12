@@ -11,8 +11,10 @@ export const hero = {
   },
   video: {
     src: "/videos/unterricht.mp4",
+    // Schärfere Fassung für grosse Bildschirme
+    srcLarge: "/videos/unterricht-gross.mp4",
     poster: "/images/hero-unterricht.jpg",
-    alt: "Diego erklärt an der Wandtafel einen Lernschritt",
+    alt: "Diego sitzt lachend mit einem Schüler am Lerntisch",
     pause: "Video anhalten",
     play: "Video abspielen",
   },

@@ -7,10 +7,12 @@ import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
 // Phones wait until the page has settled before the download starts
-const PHONE_START_DELAY = 3000;
+const PHONE_START_DELAY = 500;
 
 type BackgroundVideoProps = {
   src: string;
+  /** Sharper file for screens from 1024px */
+  srcLarge?: string;
   pauseLabel: string;
   playLabel: string;
   /** Tailwind classes for the video element, e.g. its layer and crop */
@@ -22,12 +24,13 @@ type BackgroundVideoProps = {
 // button only appears for keyboard users.
 export function BackgroundVideo({
   src,
+  srcLarge,
   pauseLabel,
   playLabel,
   className,
 }: BackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [active, setActive] = useState(false);
+  const [activeSrc, setActiveSrc] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
 
@@ -39,10 +42,11 @@ export function BackgroundVideo({
 
     let timer: number | undefined;
     const start = () => {
-      const delay = window.matchMedia("(min-width: 1024px)").matches
-        ? 0
-        : PHONE_START_DELAY;
-      timer = window.setTimeout(() => setActive(true), delay);
+      const large = window.matchMedia("(min-width: 1024px)").matches;
+      timer = window.setTimeout(
+        () => setActiveSrc(large && srcLarge ? srcLarge : src),
+        large ? 0 : PHONE_START_DELAY,
+      );
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -51,7 +55,7 @@ export function BackgroundVideo({
       window.removeEventListener("load", start);
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [src, srcLarge]);
 
   function toggle() {
     const video = videoRef.current;
@@ -65,13 +69,13 @@ export function BackgroundVideo({
     }
   }
 
-  if (!active) return null;
+  if (!activeSrc) return null;
 
   return (
     <>
       <video
         ref={videoRef}
-        src={src}
+        src={activeSrc}
         autoPlay
         muted
         loop
