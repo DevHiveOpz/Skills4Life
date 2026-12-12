@@ -10,8 +10,8 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/ui/logo";
 
 const familienNavItems = [
-  { href: "/familien#ansatz", label: "Unser Ansatz" },
   { href: "/familien#geschichte", label: "Geschichte" },
+  { href: "/familien#ansatz", label: "Unser Ansatz" },
   { href: "/familien#about", label: "Über uns" },
 ];
 

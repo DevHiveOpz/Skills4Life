@@ -92,25 +92,45 @@ export type Person = {
   name: string;
   role: string;
   image: string;
-  /** Tailwind class for the visible part of the photo, e.g. "object-[25%_center]" */
-  focus?: string;
+};
+
+// «Psychologin» ist in der Schweiz ein geschützter Titel (PsyG Art. 4 und 45)
+// und setzt einen anerkannten Master voraus. Darum hier nur abgeschlossene
+// Ausbildungen nennen und keine Berufsbezeichnung, die nach diesem Titel klingt.
+export const foundation = {
+  overline: "Unser Ansatz",
+  headline: "Lernen und Psychologie gehören zusammen.",
+  lead: "Viele Kinder können mehr, als sie sich zutrauen. Darum schauen wir nicht nur auf den Schulstoff. Wir achten auch darauf, wie Ihr Kind über sich selbst denkt.",
+  people: [
+    {
+      name: "Diego",
+      role: "Gründer und Geschäftsführer",
+      degree: "B.Sc. in Betriebswirtschaftslehre",
+      text: "«Ich war selbst der Schüler, der immer hörte: Du bist faul. Bis ich verstand: Es lag nicht an mir. Mir fehlte jemand, der meine Stärken sieht. Darum gibt es Skills4Life.»",
+      image: "/images/team/diego-portraet.jpg",
+    },
+    {
+      name: "Carla",
+      role: "Psychologisches Wissen und Coaching",
+      degree: "B.Sc. in Psychologie",
+      text: "Carla bringt das psychologische Wissen in unsere Lernbegleitung ein. Im Mittelpunkt steht die Frage, was Kinder stärkt und was ihnen Mut macht.",
+      image: "/images/team/carla.jpg",
+    },
+  ],
+  note: "Wir begleiten beim Lernen. Das ersetzt keine Therapie und keine Abklärung durch Fachpersonen.",
 };
 
 export const about = {
   overline: "Wer wir sind",
   headline: "Wir kennen das Gefühl von innen.",
-  founderStory:
-    "Ich war selbst der Schüler, der immer hörte: Du bist faul. Bis ich verstand: Es lag nicht an mir. Mir fehlte jemand, der meine Stärken sieht. Darum gibt es Skills4Life.",
-  founderSignature: "Diego, Gründer",
   teamStory:
     "Wir alle hatten es in der Schule nicht immer leicht. Unterwegs haben wir gelernt, unsere Stärken zu erkennen und darauf aufzubauen. Dieses Selbstvertrauen trägt uns bis heute.",
   teamLabel: "Unser Team",
   team: [
     {
       name: "Diego Muñiz Baez",
-      role: "Gründer",
-      image: "/images/Diego_Muniz_15.JPG",
-      focus: "object-[28%_center]",
+      role: "Gründer und Geschäftsführer, B.Sc. in Betriebswirtschaftslehre",
+      image: "/images/team/diego.jpg",
     },
     {
       name: "Alilia Katumba",
@@ -136,6 +156,11 @@ export const about = {
       name: "Seraphin",
       role: "Student, ZHAW",
       image: "/images/team/seraphin.jpg",
+    },
+    {
+      name: "Laura",
+      role: "Schweizer gymnasiale Matura, Profil Neusprachen",
+      image: "/images/team/laura.jpg",
     },
   ] satisfies Person[],
   supportLabel: "Begleitet und unterstützt von",

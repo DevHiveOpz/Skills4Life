@@ -21,11 +21,11 @@ const steps = [
 
 export function FamilienApproach() {
   return (
-    <section id="ansatz" className="py-20 md:py-24 bg-[#F3E8D7]">
+    <section id="ablauf" className="py-20 md:py-24 bg-[#F3E8D7]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center mb-12">
           <span className="inline-block text-[#2F3E4E] font-semibold text-sm mb-3">
-            Unser Ansatz
+            So gehen wir vor
           </span>
           <h2 className="font-headline text-3xl md:text-4xl text-[#0B0B0B]">
             Stärke zuerst.

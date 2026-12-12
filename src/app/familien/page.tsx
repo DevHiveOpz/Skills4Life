@@ -6,6 +6,7 @@ import { FamilienReviewsSpotlight } from "@/components/familien/reviews-spotligh
 import { FamilienRecognition } from "@/components/familien/recognition";
 import { FamilienApproach } from "@/components/familien/approach";
 import { FamilienStory } from "@/components/familien/story";
+import { FamilienFoundation } from "@/components/familien/foundation";
 import { FamilienAbout } from "@/components/familien/about";
 import { AssessmentSection } from "@/components/sections/assessment";
 import { BookingSection } from "@/components/sections/booking";
@@ -26,6 +27,7 @@ export default function FamilienPage() {
       <FamilienRecognition />
       <FamilienApproach />
       <FamilienStory />
+      <FamilienFoundation />
       <FamilienAbout />
       <FamilienReviewsSpotlight />
       <AssessmentSection />
