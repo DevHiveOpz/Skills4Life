@@ -9,6 +9,24 @@ test("hero video starts by itself, also with reduced motion", async ({
   await expect(page.locator("#hero video")).toHaveAttribute("loop", "");
 });
 
+test("hero shows video and button on the first screen", async ({ page }) => {
+  await page.goto("/familien");
+  const video = page.locator("#hero video");
+  await expect(video).toBeAttached({ timeout: 10_000 });
+
+  const large = page.viewportSize()!.width >= 1024;
+  await expect(video).toHaveAttribute(
+    "src",
+    large ? "/videos/unterricht-gross.mp4" : "/videos/unterricht.mp4",
+  );
+  await expect(video).toBeInViewport({ ratio: 0.9 });
+  await expect(
+    page.locator("#hero").getByRole("link", {
+      name: "Situation Ihres Kindes einschätzen",
+    }),
+  ).toBeInViewport({ ratio: 1 });
+});
+
 test("review row moves by itself and stops on hover", async ({
   page,
   hasTouch,
