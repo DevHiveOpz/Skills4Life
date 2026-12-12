@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Section } from "@/components/layout/section";
 import { ScrollRow } from "@/components/ui/scroll-row";
 import { about, type Person } from "@/content/familien";
-import { cn } from "@/lib/utils";
 
 function PersonCard({ person }: { person: Person }) {
   return (
@@ -13,10 +12,7 @@ function PersonCard({ person }: { person: Person }) {
         width={600}
         height={750}
         sizes="(min-width: 1024px) 280px, (min-width: 640px) 40vw, 75vw"
-        className={cn(
-          "aspect-4/5 w-full rounded-lg bg-surface-muted object-cover",
-          person.focus,
-        )}
+        className="aspect-4/5 w-full rounded-lg bg-surface-muted object-cover"
       />
       <div className="text-center">
         <p className="text-body font-bold text-text">{person.name}</p>
@@ -34,12 +30,6 @@ export function FamilienAbout() {
           {about.overline}
         </p>
         <h2 className="mb-space-4 text-h2 text-text">{about.headline}</h2>
-        <p className="mb-space-2 text-body-lg text-muted">
-          {about.founderStory}
-        </p>
-        <p className="mb-space-4 text-body font-semibold text-text">
-          {about.founderSignature}
-        </p>
         <p className="text-body-lg text-muted">{about.teamStory}</p>
       </div>
 
