@@ -1,12 +1,9 @@
 import { google } from "googleapis";
 import { NextRequest, NextResponse } from "next/server";
+import { slotsOfDay, type Slot } from "@/lib/appointment-slots";
+import { formatZurichTime, isDay, zurichTime } from "@/lib/zurich-time";
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar"];
-
-// Working hours: 8:00 - 20:00
-const START_HOUR = 8;
-const END_HOUR = 20;
-const SLOT_DURATION_MINUTES = 30;
 
 function getAuth() {
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
@@ -23,28 +20,8 @@ function getAuth() {
   });
 }
 
-function generateTimeSlots(date: Date): { start: Date; end: Date }[] {
-  const slots: { start: Date; end: Date }[] = [];
-  const startOfDay = new Date(date);
-  startOfDay.setHours(START_HOUR, 0, 0, 0);
-
-  const endOfDay = new Date(date);
-  endOfDay.setHours(END_HOUR, 0, 0, 0);
-
-  let current = new Date(startOfDay);
-  while (current < endOfDay) {
-    const slotEnd = new Date(current.getTime() + SLOT_DURATION_MINUTES * 60000);
-    if (slotEnd <= endOfDay) {
-      slots.push({ start: new Date(current), end: slotEnd });
-    }
-    current = slotEnd;
-  }
-
-  return slots;
-}
-
 function isSlotAvailable(
-  slot: { start: Date; end: Date },
+  slot: Slot,
   busyPeriods: { start: string; end: string }[],
 ): boolean {
   for (const busy of busyPeriods) {
@@ -62,20 +39,21 @@ function isSlotAvailable(
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const dateParam = searchParams.get("date");
+    const day = searchParams.get("date");
 
-    if (!dateParam) {
+    if (!day || !isDay(day)) {
       return NextResponse.json(
-        { error: "Date parameter is required" },
+        { error: "Date parameter is required (YYYY-MM-DD)" },
         { status: 400 },
       );
     }
 
-    const date = new Date(dateParam);
     const now = new Date();
+    const timeMin = zurichTime(day, 0);
+    const timeMax = zurichTime(day, 24 * 60);
 
     // Don't allow booking in the past
-    if (date < new Date(now.toDateString())) {
+    if (timeMax <= now) {
       return NextResponse.json({ slots: [] });
     }
 
@@ -83,13 +61,6 @@ export async function GET(request: NextRequest) {
     const calendar = google.calendar({ version: "v3", auth });
 
     const calendarId = process.env.GOOGLE_CALENDAR_ID || "primary";
-
-    // Get the start and end of the requested day
-    const timeMin = new Date(date);
-    timeMin.setHours(0, 0, 0, 0);
-
-    const timeMax = new Date(date);
-    timeMax.setHours(23, 59, 59, 999);
 
     // Fetch busy periods from Google Calendar
     const freeBusyResponse = await calendar.freebusy.query({
@@ -104,7 +75,7 @@ export async function GET(request: NextRequest) {
       freeBusyResponse.data.calendars?.[calendarId]?.busy || [];
 
     // Generate all possible slots for the day
-    const allSlots = generateTimeSlots(date);
+    const allSlots = slotsOfDay(day);
 
     // Filter out busy slots and past slots
     const availableSlots = allSlots.filter((slot) => {
@@ -123,11 +94,7 @@ export async function GET(request: NextRequest) {
     const formattedSlots = availableSlots.map((slot) => ({
       start: slot.start.toISOString(),
       end: slot.end.toISOString(),
-      time: slot.start.toLocaleTimeString("de-CH", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }),
+      time: formatZurichTime(slot.start),
     }));
 
     return NextResponse.json({ slots: formattedSlots });
