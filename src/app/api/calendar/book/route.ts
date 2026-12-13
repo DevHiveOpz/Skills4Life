@@ -1,5 +1,6 @@
 import { google } from "googleapis";
 import { NextRequest, NextResponse } from "next/server";
+import { formatZurichDate, formatZurichTime } from "@/lib/zurich-time";
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar"];
 
@@ -77,16 +78,8 @@ Gebucht über skills4life.ch
     });
 
     // Send confirmation email
-    const eventDate = new Date(start).toLocaleDateString("de-CH", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-    const eventTime = new Date(start).toLocaleTimeString("de-CH", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const eventDate = formatZurichDate(new Date(start));
+    const eventTime = formatZurichTime(new Date(start));
 
     // Send email via Resend if configured
     if (process.env.RESEND_API_KEY) {

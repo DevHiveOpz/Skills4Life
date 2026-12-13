@@ -18,6 +18,7 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+import { toDay } from "@/lib/zurich-time";
 
 interface TimeSlot {
   start: string;
@@ -99,7 +100,7 @@ export function BookingSection() {
 
     try {
       const response = await fetch(
-        `/api/calendar/available-slots?date=${date.toISOString()}`,
+        `/api/calendar/available-slots?date=${toDay(date)}`,
       );
       const data = await response.json();
 
