@@ -32,17 +32,9 @@ export default {
     emojis: 0,
     hex: 13,
   },
-  "src/components/floating-cta.tsx": {
-    emojis: 0,
-    hex: 4,
-  },
   "src/components/footer.tsx": {
     emojis: 0,
     hex: 40,
-  },
-  "src/components/navigation.tsx": {
-    emojis: 0,
-    hex: 23,
   },
   "src/components/sections/assessment.tsx": {
     emojis: 0,

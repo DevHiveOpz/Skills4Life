@@ -1,174 +1,128 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { Menu, Phone, Instagram, Linkedin } from "lucide-react";
+import { ArrowRight, Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { navigation } from "@/content/navigation";
+import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-const familienNavItems = [
-  { href: "/familien#angebote", label: "Angebote" },
-  { href: "/familien#geschichte", label: "Geschichte" },
-  { href: "/familien#ansatz", label: "Unser Ansatz" },
-  { href: "/familien#about", label: "Über uns" },
-];
-
-const ctaHref = "/familien#standortbestimmung";
-
+// Logo on the left, next step on the right. The bar stays at the top of every
+// page, so the button can always be reached. At the very top it is outlined,
+// because the first screen has its own main button.
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-  // Menu entries only exist on the Familien page for now
-  const navItems = pathname.startsWith("/familien") ? familienNavItems : [];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    // The page can already be scrolled when this loads
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md shadow-lg" : "bg-transparent"
-      }`}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        isScrolled ? "border-border bg-surface" : "border-transparent bg-bg",
+      )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" aria-label="Skills4Life Startseite">
-            <Logo className="text-xl" />
-          </Link>
+      <div className="mx-auto flex h-header max-w-page items-center justify-between gap-space-3 px-space-3 md:px-space-4">
+        <Link href="/" aria-label={navigation.home} className="shrink-0">
+          <Logo className="text-xl" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-[#2F3E4E] ${
-                  isScrolled ? "text-[#5A5A5A]" : "text-[#5A5A5A]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div className="flex items-center gap-space-2 lg:gap-space-5">
+          <nav aria-label={navigation.menuLabel} className="hidden lg:block">
+            <ul className="flex items-center gap-space-4">
+              {navigation.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="flex min-h-touch items-center text-small font-semibold whitespace-nowrap text-muted transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          {/* CTA Button & Social */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <Link
-              href="https://instagram.com/skills4life.stories"
-              aria-label="Skills4Life auf Instagram"
-              target="_blank"
-              className={`transition-colors hover:text-[#2F3E4E] ${
-                isScrolled ? "text-[#5A5A5A]" : "text-[#5A5A5A]"
-              }`}
-            >
-              <Instagram size={20} />
+          <Button
+            asChild
+            variant={isScrolled ? "primary" : "secondary"}
+            className="px-space-3 text-small lg:px-space-4"
+          >
+            <Link href={navigation.cta.href} data-header-cta>
+              <span className="sm:hidden">{navigation.cta.short}</span>
+              <span className="hidden sm:inline">{navigation.cta.medium}</span>
             </Link>
-            <Link
-              href="https://linkedin.com/in/diego-munizbaez"
-              aria-label="Diego auf LinkedIn"
-              target="_blank"
-              className={`transition-colors hover:text-[#4A9B7F] ${
-                isScrolled ? "text-[#5A5A5A]" : "text-[#5A5A5A]"
-              }`}
-            >
-              <Linkedin size={20} />
-            </Link>
-            {navItems.length > 0 && (
-              <Button
-                asChild
-                className="bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full px-6"
-              >
-                <Link href={ctaHref}>Situation Ihres Kindes einschätzen</Link>
-              </Button>
-            )}
-          </div>
+          </Button>
 
-          {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="lg:hidden">
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Menü öffnen"
-                className="text-[#2D2D2D]"
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                aria-label={navigation.openMenu}
+                className="flex size-touch items-center justify-center rounded-pill text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
               >
-                <Menu size={24} />
-              </Button>
+                <Icon icon={Menu} />
+              </button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="bg-[#F3E8D7] border-none w-full sm:w-80"
+              aria-describedby={undefined}
+              className="w-full border-none bg-bg sm:w-96"
             >
-              <div className="flex flex-col h-full pt-12">
-                <nav className="flex flex-col space-y-6">
-                  {navItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="text-[#2D2D2D] text-2xl font-bold hover:text-[#2F3E4E] transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+              <div className="flex h-full flex-col justify-between gap-space-5 px-space-4 pt-space-7 pb-space-5">
+                <nav aria-label={navigation.menuLabel}>
+                  <ul className="flex flex-col">
+                    {navigation.items.map((item) => (
+                      <li key={item.href} className="border-b border-border">
+                        <Link
+                          href={item.href}
+                          onClick={() => setIsOpen(false)}
+                          className="flex items-center py-space-3 text-h3 text-text hover:text-primary"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </nav>
 
-                <div className="mt-auto pb-8">
+                <div className="flex flex-col gap-space-3">
                   <Button
                     asChild
-                    className="w-full bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full py-6 text-lg font-semibold"
-                    onClick={() => setIsOpen(false)}
+                    variant="primary"
+                    className="px-space-3 whitespace-normal"
                   >
-                    <Link href={navItems.length > 0 ? ctaHref : "/"}>
-                      {navItems.length > 0
-                        ? "Situation Ihres Kindes einschätzen"
-                        : "Zur Auswahl"}
+                    <Link
+                      href={navigation.cta.href}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <span>{navigation.cta.long}</span>
+                      <Icon icon={ArrowRight} size={20} />
                     </Link>
                   </Button>
-
-                  <div className="flex items-center justify-center space-x-6 mt-8">
-                    <Link
-                      href="https://instagram.com/skills4life.stories"
-                      aria-label="Skills4Life auf Instagram"
-                      target="_blank"
-                      className="text-[#2F3E4E] hover:text-[#1A2530]"
-                    >
-                      <Instagram size={24} />
-                    </Link>
-                    <Link
-                      href="https://linkedin.com/in/diego-munizbaez"
-                      aria-label="Diego auf LinkedIn"
-                      target="_blank"
-                      className="text-[#4A9B7F] hover:text-[#3A8B6F]"
-                    >
-                      <Linkedin size={24} />
-                    </Link>
-                    <Link
-                      href="tel:+41784053830"
-                      aria-label="Anrufen: +41 78 405 38 30"
-                      className="text-[#6B7FD7] hover:text-[#5B6FC7]"
-                    >
-                      <Phone size={24} />
-                    </Link>
-                  </div>
+                  <Button asChild variant="secondary">
+                    <a href={`tel:${site.phone.replaceAll(" ", "")}`}>
+                      <Icon icon={Phone} size={20} />
+                      <span>{site.phone}</span>
+                    </a>
+                  </Button>
                 </div>
               </div>
             </SheetContent>
           </Sheet>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

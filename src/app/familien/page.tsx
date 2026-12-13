@@ -13,7 +13,6 @@ import { FamilienAbout } from "@/components/familien/about";
 import { FamilienFaq } from "@/components/familien/faq";
 import { AssessmentSection } from "@/components/sections/assessment";
 import { BookingSection } from "@/components/sections/booking";
-import { FloatingCTA } from "@/components/floating-cta";
 
 // Once a day, because the note above the offers depends on the season
 export const revalidate = 86400;
@@ -21,7 +20,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = pageMetadata({
   title: "Skills Tuning für Familien | Primar, Sek, Gymi, Lehre",
   description:
-    "Wir finden die Stärken Ihres Kindes und bauen darauf auf: vor dem Übertritt in die Sek, in der Sek, vor dem Gymi oder dem Lehrabschluss.",
+    "Wir finden die Stärken Ihres Kindes und bauen darauf auf: vor Sek, Gymi, Prüfung oder Lehrabschluss. Persönliche Begleitung in Zürich und online.",
   path: "/familien",
 });
 
@@ -41,7 +40,6 @@ export default function FamilienPage() {
       <FamilienFaq />
       <AssessmentSection />
       <BookingSection />
-      <FloatingCTA />
     </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "framer-motion";
+import { AnimatePresence, useInView } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -214,7 +214,7 @@ export function AssessmentSection() {
     switch (step) {
       case 0:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -237,12 +237,12 @@ export function AssessmentSection() {
               {assessmentTexts.start}
               <ArrowRight size={18} className="ml-2" />
             </Button>
-          </motion.div>
+          </m.div>
         );
 
       case 1:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -300,12 +300,12 @@ export function AssessmentSection() {
                 </span>
               </button>
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 2:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -333,12 +333,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 3:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -365,12 +365,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 4:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -397,12 +397,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 5:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -429,12 +429,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 6:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -461,12 +461,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 7:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -493,12 +493,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 8:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -526,12 +526,12 @@ export function AssessmentSection() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 9:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -591,12 +591,12 @@ export function AssessmentSection() {
                 {texts.privacy}
               </p>
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case 10:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -653,12 +653,12 @@ export function AssessmentSection() {
                 </span>
               </label>
             </div>
-          </motion.div>
+          </m.div>
         );
 
       case totalSteps:
         return (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="text-center"
@@ -715,7 +715,7 @@ export function AssessmentSection() {
                 {assessmentTexts.restart}
               </Button>
             </div>
-          </motion.div>
+          </m.div>
         );
 
       default:
@@ -727,7 +727,7 @@ export function AssessmentSection() {
     <section id="standortbestimmung" className="py-24 bg-white" ref={ref}>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
@@ -739,9 +739,9 @@ export function AssessmentSection() {
           <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
             {assessmentTexts.headline}
           </h2>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -758,7 +758,7 @@ export function AssessmentSection() {
                     <span>{Math.round((step / (totalSteps - 1)) * 100)}%</span>
                   </div>
                   <div className="h-2 bg-[#EBE0D0] rounded-full overflow-hidden">
-                    <motion.div
+                    <m.div
                       className="h-full bg-[#2F3E4E] rounded-full"
                       initial={{ width: 0 }}
                       animate={{
@@ -823,7 +823,7 @@ export function AssessmentSection() {
               )}
             </CardContent>
           </Card>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

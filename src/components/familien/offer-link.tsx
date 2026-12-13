@@ -10,7 +10,7 @@ import { chooseOffer } from "@/lib/offer-choice";
 // Leads to the booking form and selects the offer there
 export function OfferLink({ offer }: { offer: OfferName }) {
   return (
-    <Button asChild variant="link" className="self-start">
+    <Button asChild variant="primary" className="px-space-4">
       <Link href="#booking" onClick={() => chooseOffer(offer)}>
         <span>
           {offers.cta}

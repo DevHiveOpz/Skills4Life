@@ -81,14 +81,18 @@ test.describe("buttons work on every click", () => {
     }
   });
 
-  test("floating button on phones", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Phones only");
-    for (let round = 1; round <= 3; round += 1) {
-      await page.evaluate(() =>
-        window.scrollTo({ top: 900, behavior: "instant" }),
+  test("next step stays visible while scrolling", async ({ page }) => {
+    const button = page.locator("[data-header-cta]");
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (const part of [0, 0.25, 0.5, 0.75, 1]) {
+      await page.evaluate(
+        (top) => window.scrollTo({ top, behavior: "instant" }),
+        height * part,
       );
-      const button = page.getByRole("link", { name: "Situation einschätzen" });
-      await expect(button).toBeVisible();
+      await expect(button).toBeInViewport({ ratio: 1 });
+    }
+    for (let round = 1; round <= 3; round += 1) {
+      await toTop(page);
       await button.click();
       await expectInView(page, "standortbestimmung");
     }
@@ -153,6 +157,21 @@ test.describe("buttons work on every click", () => {
       await expect(page.locator("[data-chat-trigger]")).toBeVisible();
     }
   });
+});
+
+test("next step is visible on every page", async ({ page }) => {
+  await denyConsent(page);
+  for (const path of ["/schulen", "/vereine", "/impressum", "/datenschutz"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-header-cta]")).toBeInViewport({
+      ratio: 1,
+    });
+  }
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Situation Ihres Kindes einschätzen" })
+    .click();
+  await expect(page).toHaveURL(/\/familien#standortbestimmung$/);
 });
 
 test("links from another page land on the right section", async ({ page }) => {

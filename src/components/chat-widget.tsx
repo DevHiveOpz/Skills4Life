@@ -1,8 +1,9 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useState, useRef, useEffect } from "react";
 import { MountainMark } from "@/components/ui/logo";
-import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,7 +80,7 @@ export function ChatWidget() {
       {/* Chat Button */}
       <AnimatePresence>
         {!isOpen && (
-          <motion.button
+          <m.button
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}
@@ -89,14 +90,14 @@ export function ChatWidget() {
           >
             <MountainMark variant="light" className="w-8" />
             <span className="sr-only">Chat öffnen</span>
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
       {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -127,7 +128,7 @@ export function ChatWidget() {
             {/* Messages */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F3E8D7]">
               {messages.map((message, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -146,10 +147,10 @@ export function ChatWidget() {
                       {message.content}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
               {isLoading && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   className="flex justify-start"
@@ -160,7 +161,7 @@ export function ChatWidget() {
                       className="animate-spin text-[#2F3E4E]"
                     />
                   </div>
-                </motion.div>
+                </m.div>
               )}
               <div ref={messagesEndRef} />
             </div>
@@ -188,7 +189,7 @@ export function ChatWidget() {
                 </Button>
               </div>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

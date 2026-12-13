@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useRef, useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -222,7 +222,7 @@ export function BookingSection() {
     return (
       <section id="booking" className="py-24 bg-[#F3E8D7]" ref={ref}>
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="text-center"
@@ -244,7 +244,7 @@ export function BookingSection() {
                 </p>
               </CardContent>
             </Card>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     );
@@ -254,7 +254,7 @@ export function BookingSection() {
     <section id="booking" className="py-24 bg-[#F3E8D7]" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
@@ -266,11 +266,11 @@ export function BookingSection() {
           <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
             {booking.headline}
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Benefits */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -278,7 +278,7 @@ export function BookingSection() {
           >
             <div className="space-y-4">
               {benefits.map((benefit, index) => (
-                <motion.div
+                <m.div
                   key={benefit.title}
                   initial={{ opacity: 0, x: -20 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -297,12 +297,12 @@ export function BookingSection() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             {/* Additional Info */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.7 }}
@@ -322,11 +322,11 @@ export function BookingSection() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* Calendar */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -630,7 +630,7 @@ export function BookingSection() {
             <p className="text-center text-sm text-[#5A5A5A] mt-4">
               {booking.phone}
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

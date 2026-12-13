@@ -30,10 +30,9 @@ test("an offer is selected in the booking form after a click", async ({
   });
 
   await page.goto("/familien");
-  await page
-    .locator("#angebote")
-    .getByRole("link", { name: "zu Skills Tuning Gymi" })
-    .click();
+  const offers = page.locator("#angebote");
+  await offers.getByRole("tab", { name: /Gymi/ }).click();
+  await offers.getByRole("link", { name: "zu Skills Tuning Gymi" }).click();
 
   const booking = page.locator("#booking");
   await expect(booking).toBeInViewport();
@@ -56,15 +55,97 @@ test("an offer is selected in the booking form after a click", async ({
   expect(sent.offer).toBe("Skills Tuning Gymi");
 });
 
-test("questions open and close", async ({ page }) => {
+test("offers: stations and swiping stay in step", async ({ page }) => {
+  await page.goto("/familien");
+  const offers = page.locator("#angebote");
+  await offers.scrollIntoViewIfNeeded();
+  const tab = (name: RegExp) => offers.getByRole("tab", { name });
+  const card = (name: string) => offers.getByRole("tabpanel", { name });
+
+  await expect(card("Primar")).toBeInViewport({ ratio: 0.5 });
+  for (const [name, title] of [
+    [/Lehre/, "Mit Ruhe und Vertrauen zum Abschluss."],
+    [/Sek/, "Ihr Kind glaubt wieder an sich und bleibt dran."],
+    [/Gymi/, "Ihr Kind geht mit Vertrauen statt Angst in die Prüfung."],
+    [/Primar/, "Ihr Kind geht mit Selbstvertrauen in die Sek."],
+  ] as const) {
+    await tab(name).click();
+    await expect(tab(name)).toHaveAttribute("aria-selected", "true");
+    const heading = offers.getByRole("heading", { name: title });
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    // Only the visible card can be used
+    await expect(offers.locator("[role=tabpanel]:not([inert])")).toHaveCount(1);
+  }
+
+  // Swipe one card further
+  const track = offers.getByRole("tabpanel").first().locator("..");
+  await track.evaluate((element) => {
+    element.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    element.scrollBy({ left: element.clientWidth, behavior: "smooth" });
+  });
+  await expect(tab(/Sek/)).toHaveAttribute("aria-selected", "true");
+
+  // Arrow keys
+  await tab(/Sek/).press("ArrowRight");
+  await expect(tab(/Gymi/)).toBeFocused();
+  await expect(tab(/Gymi/)).toHaveAttribute("aria-selected", "true");
+});
+
+test("packages: the switch adds services step by step", async ({ page }) => {
+  await page.goto("/familien");
+  const section = page.locator("#pakete");
+  const missing = section.getByText("(nicht enthalten)");
+
+  // Starts with the recommendation
+  await expect(section.getByRole("tab", { name: "Plus" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  const height = () =>
+    section.evaluate((element) => Math.round(element.clientHeight));
+  const before = await height();
+  for (const [level, count] of [
+    ["Focus", 6],
+    ["Plus", 3],
+    ["Pro", 0],
+    ["Focus", 6],
+  ] as const) {
+    await section.getByRole("tab", { name: level }).click();
+    await expect(missing).toHaveCount(count);
+    await expect(
+      section.getByRole("heading", { name: `Next Level ${level}` }),
+    ).toBeVisible();
+    expect(await height(), "nothing below jumps").toBe(before);
+  }
+});
+
+test("questions: topics, opening and closing", async ({ page }) => {
   await page.goto("/familien");
   const faq = page.locator("#fragen");
+  const question = faq.getByText("Ist Skills Tuning Nachhilfe?");
   const answer = faq.getByText("Wir machen die Stärke stark.");
+  await expect(question).toBeHidden();
+  await faq.getByRole("tab", { name: "Nachhilfe und Fächer" }).click();
   await expect(answer).toBeHidden();
-  await faq.getByText("Ist das Nachhilfe?").click();
+  await question.click();
   await expect(answer).toBeVisible();
-  await faq.getByText("Ist das Nachhilfe?").click();
+  await question.click();
   await expect(answer).toBeHidden();
+});
+
+test("search engines find the words parents look for", async ({ request }) => {
+  const html = await (await request.get("/familien")).text();
+  for (const word of [
+    "Nachhilfe in Mathe",
+    "Gymivorbereitung in Zürich",
+    "Lerncoaching",
+    "Lernbegleitung",
+    "Prüfungsangst",
+    "Lehrabschlussprüfung",
+    "FAQPage",
+  ]) {
+    expect(html).toContain(word);
+  }
 });
 
 // Decision by Diego, December 2026 (CLAUDE.md 10)

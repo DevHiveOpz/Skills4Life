@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { chat } from "@/content/chat";
-import { faq, offers, packages } from "@/content/skills-tuning";
+import { allQuestions, offers, packages } from "@/content/skills-tuning";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -22,14 +22,10 @@ const packageFacts = packages.items
   )
   .join("\n");
 
-const faqFacts = faq.items
+const faqFacts = allQuestions
   .map(
-    (item) =>
-      `- ${item.question} ${item.answer} ${
-        "steps" in item && item.steps
-          ? item.steps.map((s) => `${s.title}: ${s.text}`).join(" ")
-          : ""
-      }`,
+    ({ question, answer, steps = [] }) =>
+      `- ${question} ${answer} ${steps.map((s) => `${s.title}: ${s.text}`).join(" ")}`,
   )
   .join("\n");
 

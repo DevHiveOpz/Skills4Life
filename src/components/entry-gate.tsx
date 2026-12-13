@@ -1,12 +1,14 @@
 "use client";
 
+import * as m from "framer-motion/m";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Heart, School, Star, Trophy } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { reviews } from "@/content/familien";
+import { navigation } from "@/content/navigation";
 import { home } from "@/content/home";
 import { site } from "@/lib/site";
 
@@ -45,7 +47,7 @@ export function EntryGate() {
       onClick={() => setShowChoices(true)}
     >
       {/* Logo: appears, then blurs and fades into the background */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={
           showChoices
@@ -56,10 +58,10 @@ export function EntryGate() {
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
       >
         <Logo className="text-[13vw] sm:text-7xl md:text-8xl" />
-      </motion.div>
+      </m.div>
 
       {/* Choices */}
-      <motion.div
+      <m.div
         initial={false}
         animate={showChoices ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
         transition={{ duration: 0.7, delay: showChoices ? 0.35 : 0 }}
@@ -117,7 +119,15 @@ export function EntryGate() {
             </Link>
           ))}
         </div>
-      </motion.div>
+        <div className="mt-space-3 text-center">
+          <Button asChild variant="link" className="whitespace-normal">
+            <Link href={navigation.cta.href} tabIndex={showChoices ? 0 : -1}>
+              <span>{navigation.cta.long}</span>
+              <Icon icon={ArrowRight} size={20} />
+            </Link>
+          </Button>
+        </div>
+      </m.div>
     </section>
   );
 }
