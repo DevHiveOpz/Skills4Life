@@ -1,11 +1,13 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useState, useRef, useEffect } from "react";
 import { MountainMark } from "@/components/ui/logo";
-import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { chat } from "@/content/chat";
 
 interface Message {
   role: "user" | "assistant";
@@ -17,8 +19,7 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content:
-        "Hallo! 👋 Ich bin der Skills4Life Assistent. Wie kann ich dir bei Fragen rund um Nachhilfe und Lernunterstutzung helfen?",
+      content: chat.greeting,
     },
   ]);
   const [input, setInput] = useState("");
@@ -66,8 +67,7 @@ export function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content:
-            "Entschuldigung, es gab ein Problem. Bitte versuche es spater erneut oder kontaktiere uns direkt.",
+          content: chat.error,
         },
       ]);
     } finally {
@@ -80,7 +80,7 @@ export function ChatWidget() {
       {/* Chat Button */}
       <AnimatePresence>
         {!isOpen && (
-          <motion.button
+          <m.button
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}
@@ -90,14 +90,14 @@ export function ChatWidget() {
           >
             <MountainMark variant="light" className="w-8" />
             <span className="sr-only">Chat öffnen</span>
-          </motion.button>
+          </m.button>
         )}
       </AnimatePresence>
 
       {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -110,10 +110,8 @@ export function ChatWidget() {
                   <MountainMark className="w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm">Skills4Life Chat</h3>
-                  <p className="text-xs text-white/80">
-                    Wir antworten sofort 💬
-                  </p>
+                  <h3 className="font-bold text-sm">{chat.title}</h3>
+                  <p className="text-xs text-white/80">{chat.status}</p>
                 </div>
               </div>
               <Button
@@ -130,7 +128,7 @@ export function ChatWidget() {
             {/* Messages */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F3E8D7]">
               {messages.map((message, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -149,10 +147,10 @@ export function ChatWidget() {
                       {message.content}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
               {isLoading && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   className="flex justify-start"
@@ -163,7 +161,7 @@ export function ChatWidget() {
                       className="animate-spin text-[#2F3E4E]"
                     />
                   </div>
-                </motion.div>
+                </m.div>
               )}
               <div ref={messagesEndRef} />
             </div>
@@ -177,7 +175,8 @@ export function ChatWidget() {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Schreib eine Nachricht..."
+                  placeholder={chat.placeholder}
+                  aria-label={chat.placeholder}
                   className="flex-1 rounded-full border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-[#2F3E4E]"
                   disabled={isLoading}
                 />
@@ -190,7 +189,7 @@ export function ChatWidget() {
                 </Button>
               </div>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

@@ -1,9 +1,12 @@
 // Texts for the page /familien. Change wording here, not in the components.
 
 export const hero = {
-  overline: "Für Familien",
-  headline: "Wir üben keine Schwächen. Wir bauen Stärken auf.",
-  lead: "Wir versprechen keine Mathenote. Ihr Kind erlebt Erfolge mit dem, was es gut kann. So wächst sein Selbstvertrauen, und zuhause kehrt wieder Ruhe ein.",
+  overline: "Skills Tuning für Familien",
+  headline: "Jedes Kind hat Potenzial.",
+  // Handys zeigen nur den ersten Satz, damit das Video Platz hat
+  leadStart: "Es ist nichts falsch mit Ihrem Kind.",
+  leadMore:
+    "Mit Skills Tuning finden wir seine Stärken, bauen darauf Erfolge, und sein Selbstvertrauen wächst Schritt für Schritt.",
   cta: {
     label: "Situation Ihres Kindes einschätzen",
     href: "#standortbestimmung",
@@ -29,7 +32,7 @@ type Review = {
 // Ohne schriftliche Zustimmung der Eltern keine Namen von Kindern und
 // Jugendlichen nennen. Eltern nur mit Vorname und Initiale.
 export const reviews = {
-  rating: "5,0 von 5 Sternen, 26 Bewertungen auf Google",
+  rating: "5,0 von 5 Sternen, 27 Bewertungen auf Google",
   strip: {
     headline: "Erfolgsgeschichten von Familien",
     sliderLabel: "Bewertungen von Familien",
@@ -102,20 +105,20 @@ export type Person = {
 export const foundation = {
   overline: "Unser Ansatz",
   headline: "Lernen und Psychologie gehören zusammen.",
-  lead: "Viele Kinder können mehr, als sie sich zutrauen. Darum schauen wir nicht nur auf den Schulstoff. Wir achten auch darauf, wie Ihr Kind über sich selbst denkt.",
+  lead: "Wir glauben: Jedes Kind hat Potenzial. Oft wurde ihm nur zu lange gesagt, was es nicht kann. Wenn ein Kind erlebt, worin es gut ist, beginnt es an sich zu glauben. Und mit diesem Glauben traut es sich auch an das, was schwerfällt.",
   people: [
     {
       name: "Diego",
       role: "Gründer und Geschäftsführer",
       degree: "B.Sc. in Betriebswirtschaftslehre",
-      text: "«Ich war selbst der Schüler, der immer hörte: Du bist faul. Bis ich verstand: Es lag nicht an mir. Mir fehlte jemand, der meine Stärken sieht. Darum gibt es Skills4Life.»",
+      text: "«Mir sagte man, ich sei schlecht in Deutsch. Heute unterrichte ich Deutsch. Es lag nicht an mir. Mir fehlte jemand, der meine Stärken sieht. Darum gibt es Skills4Life.»",
       image: "/images/team/diego-portraet.jpg",
     },
     {
       name: "Carla",
       role: "Psychologisches Wissen und Coaching",
       degree: "B.Sc. in Psychologie",
-      text: "Carla bringt das psychologische Wissen in unsere Lernbegleitung ein. Im Mittelpunkt steht die Frage, was Kinder stärkt und was ihnen Mut macht.",
+      text: "Carla bringt das psychologische Wissen ein und führt die monatlichen Stärken-Gespräche. Im Mittelpunkt steht die Frage, was Kinder stärkt und was ihnen Mut macht.",
       image: "/images/team/carla.jpg",
     },
   ],

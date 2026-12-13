@@ -69,7 +69,7 @@ export const impressum = {
 export const datenschutz = {
   overline: "Rechtliches",
   title: "Datenschutzerklärung",
-  lead: "Hier lesen Sie, welche Personendaten wir bearbeiten, wofür wir das tun und welche Rechte Sie haben. Stand: November 2026.",
+  lead: "Hier lesen Sie, welche Personendaten wir bearbeiten, wofür wir das tun und welche Rechte Sie haben. Stand: Dezember 2026.",
   sections: [
     {
       heading: "1. Worum es geht",
@@ -103,7 +103,7 @@ export const datenschutz = {
     {
       heading: "5. Buchung eines Erstgesprächs",
       blocks: [
-        "Für die Buchung erfassen wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer und Ihre freiwillige Nachricht. Den Termin tragen wir in unseren Google-Kalender ein. Die Bestätigung erhalten Sie per E-Mail.",
+        "Für die Buchung erfassen wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer und Ihre freiwilligen Angaben (gewünschtes Angebot, Nachricht). Den Termin tragen wir in unseren Google-Kalender ein. Die Bestätigung erhalten Sie per E-Mail.",
         "Das Erstgespräch kann als Videogespräch über Jitsi Meet (meet.jit.si) stattfinden. Dabei werden Bild, Ton und Verbindungsdaten über diesen Dienst übertragen. Wir zeichnen das Gespräch nicht auf.",
       ],
     },

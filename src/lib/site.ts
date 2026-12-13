@@ -5,7 +5,7 @@ export const site = {
   url: "https://skills4life.ch",
   claim: "Believe in yourself.",
   description:
-    "Wir helfen Kindern, an sich zu glauben, indem wir ihre Stärken in den Mittelpunkt stellen. Für Familien, Schulen und Vereine.",
+    "Jedes Kind hat Potenzial. Mit Skills Tuning finden wir seine Stärken und bauen darauf auf. So wächst sein Selbstvertrauen Schritt für Schritt.",
   phone: "+41 78 405 38 30",
   email: "skills4life.learning@gmail.com",
   address: {

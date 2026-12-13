@@ -9,7 +9,7 @@ export default {
     hex: 9,
   },
   "src/components/chat-widget.tsx": {
-    emojis: 2,
+    emojis: 0,
     hex: 18,
   },
   "src/components/coming-soon.tsx": {
@@ -18,7 +18,7 @@ export default {
   },
   "src/components/entry-gate.tsx": {
     emojis: 0,
-    hex: 9,
+    hex: 7,
   },
   "src/components/familien/approach.tsx": {
     emojis: 0,
@@ -32,24 +32,16 @@ export default {
     emojis: 0,
     hex: 13,
   },
-  "src/components/floating-cta.tsx": {
-    emojis: 0,
-    hex: 4,
-  },
   "src/components/footer.tsx": {
     emojis: 0,
     hex: 40,
   },
-  "src/components/navigation.tsx": {
-    emojis: 0,
-    hex: 23,
-  },
   "src/components/sections/assessment.tsx": {
-    emojis: 31,
+    emojis: 0,
     hex: 116,
   },
   "src/components/sections/booking.tsx": {
     emojis: 0,
-    hex: 62,
+    hex: 59,
   },
 };

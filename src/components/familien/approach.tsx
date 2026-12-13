@@ -28,7 +28,7 @@ export function FamilienApproach() {
             So gehen wir vor
           </span>
           <h2 className="font-headline text-3xl md:text-4xl text-[#0B0B0B]">
-            Stärke zuerst.
+            Stärke zuerst. So funktioniert Skills Tuning.
           </h2>
         </Reveal>
 
