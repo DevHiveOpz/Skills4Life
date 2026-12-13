@@ -3,26 +3,27 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Heart, School, Trophy } from "lucide-react";
+import { ArrowRight, Heart, School, Star, Trophy } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
+import { reviews } from "@/content/familien";
+import { home } from "@/content/home";
+import { site } from "@/lib/site";
 
 const audiences = [
   {
     href: "/familien",
-    title: "Familien",
-    text: "Für Eltern, deren Kind wieder an sich glauben soll.",
+    ...home.audiences.familien,
     icon: Heart,
   },
   {
     href: "/schulen",
-    title: "Schulen",
-    text: "Für Lehrpersonen und Schulen.",
+    ...home.audiences.schulen,
     icon: School,
   },
   {
     href: "/vereine",
-    title: "Vereine",
-    text: "Für Trainer und Vereine.",
+    ...home.audiences.vereine,
     icon: Trophy,
   },
 ];
@@ -65,15 +66,32 @@ export function EntryGate() {
         className={`relative w-full max-w-4xl ${showChoices ? "" : "pointer-events-none"}`}
         aria-hidden={!showChoices}
       >
-        <h1 className="text-center font-headline text-2xl md:text-3xl text-[#0B0B0B] mb-2">
-          Believe in yourself.
-        </h1>
-        <p className="text-center text-[#5A5A5A] mb-8 md:mb-10">
-          Für wen dürfen wir da sein?
+        <div className="mb-space-5 text-center">
+          <p className="mb-space-2 text-overline uppercase text-muted">
+            {home.overline}
+          </p>
+          <h1 className="mb-space-3 text-display text-text">{home.headline}</h1>
+          <p className="text-body-lg font-bold text-text">{home.lead}</p>
+          <p className="mx-auto max-w-[65ch] text-body-lg text-muted">
+            {home.text}
+          </p>
+          <a
+            href={site.googleReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={showChoices ? 0 : -1}
+            className="mt-space-2 inline-flex min-h-touch items-center gap-space-2 text-small font-semibold text-primary hover:underline"
+          >
+            <Icon icon={Star} size={20} />
+            {reviews.rating}
+          </a>
+        </div>
+        <p className="mb-space-3 text-center text-body font-bold text-text">
+          {home.question}
         </p>
 
         <div className="grid gap-3 md:gap-4 md:grid-cols-3">
-          {audiences.map(({ href, title, text, icon: Icon }) => (
+          {audiences.map(({ href, title, text, icon }) => (
             <Link
               key={href}
               href={href}
@@ -81,7 +99,7 @@ export function EntryGate() {
               className="group flex items-center gap-4 md:block rounded-2xl bg-white/80 backdrop-blur-sm border border-[#E8DCC8] p-5 md:p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:bg-white transition-all"
             >
               <div className="w-12 h-12 shrink-0 rounded-full bg-[#F3E8D7] flex items-center justify-center md:mb-4 text-[#2F3E4E]">
-                <Icon size={22} />
+                <Icon icon={icon} size={24} />
               </div>
               <div className="flex-1">
                 <h2 className="font-headline text-xl md:text-2xl text-[#0B0B0B] md:mb-2">
@@ -90,7 +108,7 @@ export function EntryGate() {
                 <p className="text-[#5A5A5A] text-sm md:mb-6">{text}</p>
               </div>
               <span className="inline-flex items-center gap-2 text-[#2F3E4E] font-semibold text-sm">
-                <span className="hidden md:inline">Weiter</span>
+                <span className="hidden md:inline">{home.next}</span>
                 <ArrowRight
                   size={18}
                   className="transition-transform group-hover:translate-x-1"

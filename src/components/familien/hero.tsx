@@ -48,12 +48,13 @@ export function FamilienHero() {
           {hero.overline}
         </p>
 
-        <h1 className="mb-space-4 text-h1 text-on-primary lg:text-display">
+        <h1 className="mb-space-2 text-h1 text-on-primary lg:mb-space-4 lg:text-display">
           {hero.headline}
         </h1>
 
-        <p className="mb-space-5 hidden text-body-lg text-on-primary lg:block">
-          {hero.lead}
+        <p className="mb-space-4 text-body-lg text-on-primary lg:mb-space-5">
+          {hero.leadStart}{" "}
+          <span className="hidden lg:inline">{hero.leadMore}</span>
         </p>
 
         <Button

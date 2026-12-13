@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { chat } from "@/content/chat";
 
 interface Message {
   role: "user" | "assistant";
@@ -17,8 +18,7 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content:
-        "Hallo! 👋 Ich bin der Skills4Life Assistent. Wie kann ich dir bei Fragen rund um Nachhilfe und Lernunterstutzung helfen?",
+      content: chat.greeting,
     },
   ]);
   const [input, setInput] = useState("");
@@ -66,8 +66,7 @@ export function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content:
-            "Entschuldigung, es gab ein Problem. Bitte versuche es spater erneut oder kontaktiere uns direkt.",
+          content: chat.error,
         },
       ]);
     } finally {
@@ -110,10 +109,8 @@ export function ChatWidget() {
                   <MountainMark className="w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm">Skills4Life Chat</h3>
-                  <p className="text-xs text-white/80">
-                    Wir antworten sofort 💬
-                  </p>
+                  <h3 className="font-bold text-sm">{chat.title}</h3>
+                  <p className="text-xs text-white/80">{chat.status}</p>
                 </div>
               </div>
               <Button
@@ -177,7 +174,8 @@ export function ChatWidget() {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Schreib eine Nachricht..."
+                  placeholder={chat.placeholder}
+                  aria-label={chat.placeholder}
                   className="flex-1 rounded-full border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-[#2F3E4E]"
                   disabled={isLoading}
                 />

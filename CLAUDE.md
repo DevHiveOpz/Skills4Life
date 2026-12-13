@@ -343,6 +343,11 @@ Zusätzlich ein einfacher Check, der den Build abbrechen lässt, wenn im Code Em
 - **Haupt-Branch heisst `master`**, nicht `main`. Alles, was oben für `main` gilt, gilt für `master`.
 - **Schulen und Vereine** bleiben auf der Startseite als gleichwertige Auswahl. Ihre Seiten zeigen «bald verfügbar», bis sie live gehen.
 - **Emanuele:** Die schriftliche Zustimmung der Eltern liegt vor. Nur der Vorname darf genannt werden.
+- **Positionierung «Skills Tuning»** (Briefing vom 13. Dezember 2026): Wir machen Skills Tuning. Zuerst das Warum («Jedes Kind hat Potenzial», «Es ist nichts falsch mit Ihrem Kind»), dann das Wie, am Schluss das Was. «Wir machen keine Nachhilfe» nie als Einstieg, nur als Antwort. Das Ergebnis heisst immer Selbstvertrauen, nie eine Note.
+- **Angebote:** Skills Tuning Primar, Sek, Gymi, Lehrabschluss. **Pakete:** Next Level Focus, Plus, Pro. Texte in `src/content/skills-tuning.ts`. Nicht mehr verwenden: «Stärken-Kompass», «Next Level Coaching», «Basic», «Premium», «Bildungsübergänge», «Semester», «Scorecard».
+- **Nie auf die Website:** Preise und Dauer einer Begleitung. Beides wird im Erstgespräch erklärt. Das gilt auch für den Chat.
+- **Erstgespräch:** kostenlos, rund 90 Minuten, mit Eltern und Kind (ersetzt die 30 Minuten in Abschnitt 4.1).
+- **Carla:** keine Berufsbezeichnung, die nach «Psychologin» klingt. Nur abgeschlossene Ausbildungen nennen.
 - **Logo-Intro** auf der Startseite: rund 1.5 Sekunden ist erlaubt (Ausnahme zur 200-ms-Regel). Alle anderen Animationen bleiben dezent.
 - **Hintergrund-Video** auf /familien: läuft bei allen automatisch im Loop, ohne sichtbaren Knopf, auch bei «Bewegung reduzieren».
 - **Erfolgsgeschichten** auf /familien: Die Reihe bewegt sich automatisch im Loop, auch bei «Bewegung reduzieren». Sie stoppt, solange die Maus darauf liegt.

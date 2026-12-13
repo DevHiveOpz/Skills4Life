@@ -19,6 +19,8 @@ for (const [day, firstStart, label] of [
     expect(formatZurichTime(slots[0].start)).toBe("08:00");
     expect(formatZurichDate(slots[0].start)).toBe(label);
     expect(formatZurichTime(slots.at(-1)!.end)).toBe("20:00");
+    // A first call takes about 90 minutes
+    expect(slots[0].end.getTime() - slots[0].start.getTime()).toBe(5_400_000);
   });
 }
 

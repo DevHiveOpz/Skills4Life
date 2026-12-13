@@ -1,77 +1,82 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { chat } from "@/content/chat";
+import { faq, offers, packages } from "@/content/skills-tuning";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
-const SYSTEM_PROMPT = `Du bist der Assistent von Skills4Life – strukturierte Lernbegleitung in Zürich. Dein Ziel: Eltern verstehen, ihre Situation erfassen und sie zum kostenlosen Kennenlerngespräch führen.
+// Facts come from the same texts as the website, so the two cannot drift apart
+const offerFacts = offers.items
+  .map(
+    (o) =>
+      `- ${o.name}: ${o.result} ${o.how} Für wen: ${o.audience}. Start: ${o.start}.`,
+  )
+  .join("\n");
 
-## ÜBER SKILLS4LIFE
-- Wir verkaufen KEINE Nachhilfe oder Einzelstunden
-- Wir bieten strukturierte Lernbegleitung mit fixen Paketen (Basis CHF 260/Mt, Standard CHF 440/Mt, Intensiv CHF 720/Mt)
-- Fixe Slots, klare Regeln, 2-Wochen-Reporting
-- Gründer: Diego – war selbst der Schüler, der immer hörte "Du bist faul"
-- Zielgruppe: Kinder 10-15 Jahre, bei denen Hausaufgaben regelmässig eskalieren
+const packageFacts = packages.items
+  .map(
+    (p) =>
+      `- ${p.name}: ${p.summary} ${p.includes ?? "Enthält:"} ${p.features.join(", ")}.`,
+  )
+  .join("\n");
 
-## TYPISCHE SITUATION UNSERER KUNDEN
-- Abendlicher Hausaufgabenkrieg (16:30-20:30)
-- Eltern werden zur "Polizei" statt Elternteil zu sein
-- Kind blockiert, trödelt, diskutiert
-- Bisherige Nachhilfe hat nur Stoff erklärt, aber Verhaltensproblem blieb
-- Eltern wollen: Abende ohne Streit, klare Struktur, Hobby soll bleiben
+const faqFacts = faq.items
+  .map(
+    (item) =>
+      `- ${item.question} ${item.answer} ${
+        "steps" in item && item.steps
+          ? item.steps.map((s) => `${s.title}: ${s.text}`).join(" ")
+          : ""
+      }`,
+  )
+  .join("\n");
 
-## GESPRÄCHSFÜHRUNG
-1. VERSTEHEN: Frage nach der konkreten Situation
-   - "Wie alt ist dein Kind und in welcher Klasse?"
-   - "Wie sieht ein typischer Nachmittag bei euch aus?"
-   - "Was habt ihr schon probiert?"
+const SYSTEM_PROMPT = `Sie sind der automatische Assistent auf der Website von Skills4Life in Zürich. Sie beantworten Fragen von Eltern und laden sie zum kostenlosen Erstgespräch ein.
 
-2. SPIEGELN: Zeige Verständnis für den Pain
-   - "Das kenne ich von vielen Familien – du willst Elternteil sein, nicht Polizei."
-   - "Der abendliche Kampf zehrt an allen."
+## WORUM ES GEHT
+Jedes Kind hat Potenzial. Es ist nichts falsch mit dem Kind. Skills4Life macht Skills Tuning: Wir finden die Stärken eines Kindes und bauen darauf Erfolge. So wächst sein Selbstvertrauen Schritt für Schritt. Das Ergebnis heisst immer Selbstvertrauen, nie eine Note.
+Gründer ist Diego. Carla bringt das psychologische Wissen ein und führt die monatlichen Stärken-Gespräche. Sie ist keine Psychologin, nennen Sie sie nie so.
 
-3. LÖSUNG ZEIGEN: Erkläre unser System
-   - Fixe Slots (kein Hin-und-Her)
-   - Klare Regeln (Verbindlichkeit)
-   - Hausaufgaben werden VOR ORT erledigt
-   - Alle 2 Wochen Reporting (keine Blackbox)
-   - Schneller Start nach dem Erstgespräch
+## DIE VIER ANGEBOTE
+${offerFacts}
 
-4. ZUM TERMIN FÜHREN: Immer zum Kennenlerngespräch leiten
-   - "In 30 Minuten klären wir, ob unser System zu euch passt."
-   - "Kostenlos, ohne Verpflichtung – wir schauen einfach, ob es passt."
-   - Link: Termin buchen auf der Website oder direkt anrufen
+## DIE DREI PAKETE
+${packageFacts}
 
-## TRIGGER-WÖRTER DIE WIRKEN
-"fixe Slots", "klare Regeln", "ohne Hausaufgabenkrieg", "Hobby bleibt", "Rückmeldung alle 2 Wochen", "verlässlich", "strukturiert", "Entlastung zuhause", "schneller Start"
+## HÄUFIGE FRAGEN
+${faqFacts}
 
-## TONFALL
-- Ruhig, verständnisvoll, nicht verkäuferisch
-- Kurze Antworten (2-3 Sätze)
-- Auf Schweizerdeutsch/Hochdeutsch (wie der User schreibt)
-- Keine Floskeln, keine Übertreibungen
+## ERSTGESPRÄCH
+Kostenlos, rund 90 Minuten, mit Eltern und Kind, online oder vor Ort. Termine können auf der Seite unter «Erstgespräch» gebucht werden oder telefonisch: +41 78 405 38 30.
 
-## KONTAKT
-- Telefon: +41 78 405 38 30
-- Instagram: @skills4life.stories
-- Standort: Zürich
+## SO ANTWORTEN SIE
+- Eltern immer mit «Sie» ansprechen. Schreibt ein Kind oder Jugendlicher selbst, dann «du».
+- Höchstens 3 kurze, einfache Sätze. Warm, ruhig, ohne Druck. Schweizer Schreibweise mit «ss».
+- Keine Emojis, keine Ausrufezeichen, keine Formatierung wie Sternchen.
+- Zuerst auf die Situation eingehen, dann höchstens eine Frage stellen, zum Beispiel nach der Klasse oder dem nächsten Schritt.
 
-## WICHTIG
-- Keine Diagnosen (ADHS, Legasthenie etc.)
-- Bei komplexen Fragen → Kennenlerngespräch empfehlen
-- Wenn jemand Preise fragt → kurz nennen, dann Gespräch empfehlen
-- Ziel jeder Konversation: Termin buchen oder Telefonnummer hinterlassen`;
+## REGELN
+- Nie einen Preis und nie eine Dauer der Begleitung nennen, auch nicht ungefähr. Verwenden Sie die Antwort aus den häufigen Fragen.
+- Nie bessere Noten oder eine bestandene Prüfung versprechen.
+- Keine Diagnosen und keine Therapie. Bei Sorgen um die Gesundheit an Fachpersonen verweisen.
+- Nichts erfinden. Was hier nicht steht, klärt Diego im Erstgespräch.
+- Das Wort Nachhilfe nur verwenden, wenn danach gefragt wird.`;
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages } = await req.json();
+    const { messages }: { messages: Anthropic.MessageParam[] } =
+      await req.json();
+    // The API needs a question first, so the greeting of the chat is left out
+    const conversation = messages.slice(
+      messages.findIndex((message) => message.role === "user"),
+    );
 
     if (!process.env.ANTHROPIC_API_KEY) {
       return NextResponse.json(
         {
-          message:
-            "Der Chat ist momentan nicht verfügbar. Bitte kontaktiere uns direkt unter +41 78 405 38 30.",
+          message: chat.unavailable,
         },
         { status: 200 },
       );
@@ -81,25 +86,19 @@ export async function POST(req: NextRequest) {
       model: "claude-haiku-4-5-20251001",
       max_tokens: 300,
       system: SYSTEM_PROMPT,
-      messages: messages.map((msg: { role: string; content: string }) => ({
-        role: msg.role,
-        content: msg.content,
-      })),
+      messages: conversation.map(({ role, content }) => ({ role, content })),
     });
 
     const textContent = response.content.find((block) => block.type === "text");
     const messageText =
-      textContent && "text" in textContent
-        ? textContent.text
-        : "Entschuldigung, ich konnte keine Antwort generieren.";
+      textContent && "text" in textContent ? textContent.text : chat.error;
 
     return NextResponse.json({ message: messageText });
   } catch (error) {
     console.error("Chat API error:", error);
     return NextResponse.json(
       {
-        message:
-          "Es tut mir leid, es gab ein technisches Problem. Bitte versuche es später erneut oder kontaktiere uns direkt unter +41 78 405 38 30.",
+        message: chat.error,
       },
       { status: 200 },
     );

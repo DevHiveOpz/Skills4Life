@@ -50,6 +50,7 @@ test.describe("buttons work on every click", () => {
   });
 
   for (const [href, target] of [
+    ["/familien#angebote", "angebote"],
     ["/familien#ansatz", "ansatz"],
     ["/familien#geschichte", "geschichte"],
     ["/familien#about", "about"],

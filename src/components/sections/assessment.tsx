@@ -19,7 +19,16 @@ import {
   Phone,
 } from "lucide-react";
 import Link from "next/link";
-import { assessmentTexts } from "@/content/assessment";
+import {
+  assessmentTexts,
+  childResult,
+  confidenceOptions,
+  enjoysLearningOptions,
+  homeworkHelpOptions,
+  parentResult,
+  subjectOptions,
+  teacherConcernsOptions,
+} from "@/content/assessment";
 
 type UserType = "parent" | "child" | null;
 
@@ -38,63 +47,6 @@ interface FormData {
   feelings: string;
   goals: string;
 }
-
-const subjectOptions = [
-  { id: "math", label: "Mathematik", icon: "📐" },
-  { id: "german", label: "Deutsch", icon: "📝" },
-  { id: "french", label: "Französisch", icon: "🇫🇷" },
-  { id: "english", label: "Englisch", icon: "🇬🇧" },
-  { id: "science", label: "Naturwissenschaften", icon: "🔬" },
-  { id: "other", label: "Andere Fächer", icon: "📚" },
-];
-
-const parentStruggles = [
-  { id: "evening-stress", label: "Stress am Abend wegen Lernen", icon: "😩" },
-  { id: "relationship", label: "Die Beziehung leidet", icon: "💔" },
-  { id: "alone", label: "Ich fühle mich allein damit", icon: "😔" },
-  { id: "motivation", label: "Mein Kind hat keine Motivation", icon: "😤" },
-  { id: "fear", label: "Ich mache mir Sorgen um die Zukunft", icon: "😰" },
-  { id: "teacher-role", label: "Ich will nicht Lehrer sein", icon: "🙅" },
-];
-
-const childStruggles = [
-  { id: "dont-understand", label: "Ich verstehe den Stoff nicht", icon: "😕" },
-  { id: "no-motivation", label: "Ich habe keine Lust zu lernen", icon: "😴" },
-  { id: "overwhelmed", label: "Es ist alles zu viel", icon: "😰" },
-  { id: "parents-angry", label: "Meine Eltern sind oft genervt", icon: "😞" },
-  { id: "fear-tests", label: "Ich habe Angst vor Prüfungen", icon: "😨" },
-  { id: "no-time", label: "Ich habe keine Zeit für Hobbys", icon: "⚽" },
-];
-
-const gradeOptions = [
-  { id: "yes", label: "Ja, ist zufrieden", icon: "😊" },
-  { id: "sometimes", label: "Mal so, mal so", icon: "😐" },
-  { id: "no", label: "Nein, eher frustriert", icon: "😔" },
-];
-
-const homeworkHelpOptions = [
-  { id: "rarely", label: "Selten oder nie", icon: "👍" },
-  { id: "sometimes", label: "Manchmal", icon: "🤔" },
-  { id: "often", label: "Fast täglich", icon: "😓" },
-];
-
-const enjoysLearningOptions = [
-  { id: "yes", label: "Ja, meistens", icon: "🌟" },
-  { id: "depends", label: "Kommt aufs Fach an", icon: "🎯" },
-  { id: "no", label: "Eher nicht", icon: "😴" },
-];
-
-const confidenceOptions = [
-  { id: "confident", label: "Selbstbewusst", icon: "💪" },
-  { id: "okay", label: "Geht so", icon: "😐" },
-  { id: "insecure", label: "Unsicher", icon: "😟" },
-];
-
-const teacherConcernsOptions = [
-  { id: "no", label: "Nein, alles gut", icon: "✅" },
-  { id: "sometimes", label: "Ab und zu", icon: "⚠️" },
-  { id: "yes", label: "Ja, öfters", icon: "🚨" },
-];
 
 export function AssessmentSection() {
   const ref = useRef(null);
@@ -122,6 +74,10 @@ export function AssessmentSection() {
   });
 
   const totalSteps = 11;
+
+  // Parents read «Sie», children «du»
+  const isParent = formData.userType !== "child";
+  const texts = isParent ? assessmentTexts.parent : assessmentTexts.child;
 
   const updateFormData = (
     field: keyof FormData,
@@ -178,115 +134,41 @@ export function AssessmentSection() {
     }
   };
 
-  const generateEmpathicResponse = () => {
-    const isParent = formData.userType === "parent";
-    const struggles = formData.struggles;
-    const subjects = formData.subjects
+  const buildResult = () => {
+    const { struggles, subjects } = formData;
+    const list = subjects
       .map((id) => subjectOptions.find((s) => s.id === id)?.label || id)
       .join(", ");
 
-    // Analyze the diagnostic answers
-    const needsSupport =
-      formData.happyWithGrades === "no" ||
-      formData.homeworkHelp === "often" ||
-      formData.confidence === "insecure" ||
-      formData.teacherConcerns === "yes";
+    const paragraphs = isParent
+      ? [
+          parentResult.opening,
+          formData.confidence === "insecure" && parentResult.insecure,
+          formData.homeworkHelp === "often" && parentResult.often,
+          (struggles.includes("evening-stress") ||
+            struggles.includes("relationship")) &&
+            parentResult.conflict,
+          struggles.includes("alone") && parentResult.alone,
+          struggles.includes("teacher-role") && parentResult.teacherRole,
+          struggles.includes("motivation") && parentResult.motivation,
+          struggles.includes("fear") && parentResult.fear,
+          parentResult.subjects(list),
+          parentResult.closing,
+        ]
+      : [
+          childResult.opening,
+          formData.happyWithGrades === "no" && childResult.grades,
+          formData.confidence === "insecure" && childResult.insecure,
+          struggles.includes("dont-understand") && childResult.understanding,
+          struggles.includes("no-motivation") && childResult.motivation,
+          struggles.includes("overwhelmed") && childResult.overwhelmed,
+          struggles.includes("parents-angry") && childResult.parents,
+          struggles.includes("no-time") && childResult.time,
+          struggles.includes("fear-tests") && childResult.exams,
+          childResult.closing,
+        ];
 
-    const moderateSupport =
-      formData.happyWithGrades === "sometimes" ||
-      formData.homeworkHelp === "sometimes" ||
-      formData.confidence === "okay" ||
-      formData.teacherConcerns === "sometimes";
-
-    if (isParent) {
-      let response = "";
-
-      // Address diagnostic findings first
-      if (needsSupport) {
-        response += `Was du beschreibst, zeigt ein klares Bild: Dein Kind braucht jetzt Unterstützung, nicht irgendwann, sondern jetzt. `;
-        if (formData.confidence === "insecure") {
-          response += `Dass dein Kind unsicher ist, kommt nicht von ungefähr. Das Selbstvertrauen leidet, wenn man immer wieder das Gefühl hat, nicht mitzukommen. `;
-        }
-        if (formData.teacherConcerns === "yes") {
-          response += `Wenn auch die Lehrer Bedenken äussern, ist das ein deutliches Signal. `;
-        }
-        response += `Aber: Das lässt sich ändern.\n\n`;
-      } else if (moderateSupport) {
-        response += `Die Situation ist noch nicht kritisch, aber sie könnte kippen. Jetzt zu handeln, bevor es eskaliert, ist der klügere Weg.\n\n`;
-      }
-
-      if (formData.homeworkHelp === "often") {
-        response += `Dass du fast täglich helfen musst, zeigt: Das aktuelle System funktioniert nicht. Nicht weil du es falsch machst, sondern weil dein Kind noch nicht gelernt hat, selbständig zu arbeiten. Genau da setzen wir an.\n\n`;
-      }
-
-      if (
-        struggles.includes("evening-stress") ||
-        struggles.includes("relationship")
-      ) {
-        response += `Der Stress am Abend, die Diskussionen ums Lernen: das zermürbt. Du willst das Beste für dein Kind, aber irgendwie führt jeder Abend zum gleichen Konflikt. Das ist erschöpfend.\n\n`;
-      }
-
-      if (struggles.includes("alone")) {
-        response += `Du musst das nicht alleine tragen. Wirklich nicht. Viele Eltern fühlen sich genauso, und keiner spricht darüber. Aber es ist keine Schwäche, Hilfe anzunehmen. Es ist Stärke.\n\n`;
-      }
-
-      if (struggles.includes("teacher-role")) {
-        response += `Du bist Mutter/Vater, nicht Lehrer. Dass du diese Rollen nicht mehr vermischen willst, ist absolut nachvollziehbar. Dein Kind braucht dich als Elternteil, nicht als Kontrolleur.\n\n`;
-      }
-
-      if (struggles.includes("motivation")) {
-        response += `Dein Kind ist nicht faul. Wirklich nicht. Oft fehlt einfach das Wissen, WIE man richtig lernt. Das können wir ändern.\n\n`;
-      }
-
-      if (formData.enjoysLearning === "no") {
-        response += `Dass dein Kind keine Freude am Lernen hat, ist ein Symptom, nicht die Ursache. Wenn Lernen nur mit Frust verbunden ist, verliert man die Motivation. Wir können das umdrehen.\n\n`;
-      }
-
-      response += `Bei ${subjects} können wir gezielt unterstützen, mit Struktur, Lerntechniken und ohne den täglichen Kampf zuhause.\n\n`;
-      response += `Mein Vorschlag: Lass uns in einem kostenlosen Erstgespräch herausfinden, wie wir euch konkret entlasten können. Ganz ohne Druck, ganz ohne Verkauf. Einfach ein ehrliches Gespräch.`;
-
-      return response;
-    } else {
-      let response = "";
-
-      // Address diagnostic findings for child
-      if (formData.happyWithGrades === "no") {
-        response += `Du bist nicht zufrieden mit deinen Noten, das nervt, wir wissen das. Aber Noten sagen nicht aus, wie schlau du bist. Sie sagen nur, ob du gerade weisst, wie man lernt. Und das kann man ändern.\n\n`;
-      }
-
-      if (formData.confidence === "insecure") {
-        response += `Dass du dich unsicher fühlst in der Schule, das ist hart. Aber weisst du was? Die meisten, die so fühlen, sind nicht dümmer als andere. Sie haben nur noch nicht den richtigen Weg gefunden. Und genau dabei können wir helfen.\n\n`;
-      }
-
-      if (struggles.includes("dont-understand")) {
-        response += `Wenn alle anderen es zu verstehen scheinen und du sitzt da und denkst: "Was ist falsch mit mir?" Nichts ist falsch mit dir. Manchmal braucht man einfach jemanden, der es anders erklärt.\n\n`;
-      }
-
-      if (struggles.includes("no-motivation")) {
-        response += `Keine Lust zu lernen? Das verstehe ich total. Vor allem, wenn man nicht weiss, warum man das alles überhaupt macht. Oder wenn man schon so oft gescheitert ist, dass man gar nicht mehr anfangen will.\n\n`;
-      }
-
-      if (struggles.includes("overwhelmed")) {
-        response += `Wenn sich alles wie ein Berg anfühlt, den man nie schaffen kann: das kennen wir. Aber man muss nicht den ganzen Berg auf einmal bezwingen. Schritt für Schritt. Und mit jemandem an der Seite geht's leichter.\n\n`;
-      }
-
-      if (struggles.includes("parents-angry")) {
-        response += `Wenn zuhause die Stimmung kippt, sobald es ums Lernen geht, das ist hart. Deine Eltern wollen nur das Beste für dich, aber manchmal drücken sie es falsch aus. Das können wir ändern.\n\n`;
-      }
-
-      if (struggles.includes("no-time")) {
-        response += `Deine Hobbys sind wichtig: Fussball, Freunde, was auch immer. Das soll nicht wegfallen. Wir finden einen Weg, dass beides funktioniert.\n\n`;
-      }
-
-      if (struggles.includes("fear-tests")) {
-        response += `Prüfungsangst ist echt, und du bist nicht der einzige. Aber mit den richtigen Techniken und etwas Übung wird das besser. Versprochen.\n\n`;
-      }
-
-      response += `Bei ${subjects} können wir dir helfen, aber nicht wie ein Lehrer, der nur Stoff reindrückt. Sondern so, dass du verstehst, WIE du am besten lernst. Das ist ein Gamechanger.\n\n`;
-      response += `Sag deinen Eltern, dass ihr euch gerne bei uns melden könnt. Kein Stress, kein Druck, einfach mal reden.`;
-
-      return response;
-    }
+    return paragraphs.filter(Boolean).join("\n\n");
   };
 
   const handleSubmit = async () => {
@@ -323,8 +205,7 @@ export function AssessmentSection() {
       return;
     }
 
-    const empathicResponse = generateEmpathicResponse();
-    setResult(empathicResponse);
+    setResult(buildResult());
     setStep(totalSteps);
     setIsLoading(false);
   };
@@ -343,18 +224,17 @@ export function AssessmentSection() {
               <Heart size={48} className="text-white" />
             </div>
             <h3 className="font-headline text-2xl md:text-3xl text-[#2D2D2D] mb-4">
-              Lass uns gemeinsam schauen
+              {assessmentTexts.introTitle}
             </h3>
             <p className="text-[#5A5A5A] mb-8 max-w-md mx-auto">
-              In wenigen Minuten verstehen wir eure Situation besser und können
-              euch eine ehrliche Einschätzung geben.
+              {assessmentTexts.intro}
             </p>
             <Button
               onClick={() => setStep(1)}
               size="lg"
               className="bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full px-8"
             >
-              Jetzt starten
+              {assessmentTexts.start}
               <ArrowRight size={18} className="ml-2" />
             </Button>
           </motion.div>
@@ -370,11 +250,9 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-8">
               <h3 className="font-headline text-2xl text-[#2D2D2D] mb-2">
-                Wer bist du?
+                {assessmentTexts.who}
               </h3>
-              <p className="text-[#5A5A5A]">
-                Damit wir dich richtig ansprechen können
-              </p>
+              <p className="text-[#5A5A5A]">{assessmentTexts.whoHint}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -390,11 +268,13 @@ export function AssessmentSection() {
                   size={48}
                   className={`mx-auto mb-4 ${formData.userType === "parent" ? "text-white" : "text-[#2F3E4E]"}`}
                 />
-                <span className="font-semibold text-lg block">Elternteil</span>
+                <span className="font-semibold text-lg block">
+                  {assessmentTexts.parentLabel}
+                </span>
                 <span
                   className={`text-sm ${formData.userType === "parent" ? "text-white/80" : "text-[#5A5A5A]"}`}
                 >
-                  Mein Kind braucht Unterstützung
+                  {assessmentTexts.parentHint}
                 </span>
               </button>
 
@@ -410,11 +290,13 @@ export function AssessmentSection() {
                   size={48}
                   className={`mx-auto mb-4 ${formData.userType === "child" ? "text-white" : "text-[#2F3E4E]"}`}
                 />
-                <span className="font-semibold text-lg block">Schüler/in</span>
+                <span className="font-semibold text-lg block">
+                  {assessmentTexts.childLabel}
+                </span>
                 <span
                   className={`text-sm ${formData.userType === "child" ? "text-white/80" : "text-[#5A5A5A]"}`}
                 >
-                  Ich brauche selbst Hilfe
+                  {assessmentTexts.childHint}
                 </span>
               </button>
             </div>
@@ -431,13 +313,9 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? `In welchen Fächern braucht dein Kind Unterstützung?`
-                  : `In welchen Fächern brauchst du Hilfe?`}
+                {texts.subjects}
               </h3>
-              <p className="text-sm text-[#5A5A5A]">
-                Wähle alle aus, die zutreffen
-              </p>
+              <p className="text-sm text-[#5A5A5A]">{texts.selectAll}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -451,7 +329,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{subject.icon}</span>
                   <span className="font-medium">{subject.label}</span>
                 </button>
               ))}
@@ -469,14 +346,12 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Ist dein Kind zufrieden mit seinen Noten?"
-                  : "Bist du zufrieden mit deinen Noten?"}
+                {texts.grades}
               </h3>
             </div>
 
             <div className="grid grid-cols-1 gap-3">
-              {gradeOptions.map((option) => (
+              {texts.gradeOptions.map((option) => (
                 <button
                   key={option.id}
                   onClick={() => updateFormData("happyWithGrades", option.id)}
@@ -486,7 +361,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{option.icon}</span>
                   <span className="font-medium">{option.label}</span>
                 </button>
               ))}
@@ -504,9 +378,7 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Wie oft braucht dein Kind Hilfe beim Lernen?"
-                  : "Wie oft brauchst du Hilfe beim Lernen?"}
+                {texts.homework}
               </h3>
             </div>
 
@@ -521,7 +393,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{option.icon}</span>
                   <span className="font-medium">{option.label}</span>
                 </button>
               ))}
@@ -539,9 +410,7 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Lernt dein Kind gerne neue Themen?"
-                  : "Lernst du gerne neue Themen?"}
+                {texts.learning}
               </h3>
             </div>
 
@@ -556,7 +425,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{option.icon}</span>
                   <span className="font-medium">{option.label}</span>
                 </button>
               ))}
@@ -574,9 +442,7 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Wie selbstbewusst ist dein Kind in der Schule?"
-                  : "Wie selbstbewusst fühlst du dich in der Schule?"}
+                {texts.confidence}
               </h3>
             </div>
 
@@ -591,7 +457,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{option.icon}</span>
                   <span className="font-medium">{option.label}</span>
                 </button>
               ))}
@@ -609,9 +474,7 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Haben Lehrer Bedenken geäussert?"
-                  : "Haben deine Lehrer Bedenken geäussert?"}
+                {texts.teachers}
               </h3>
             </div>
 
@@ -626,7 +489,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{option.icon}</span>
                   <span className="font-medium">{option.label}</span>
                 </button>
               ))}
@@ -635,8 +497,6 @@ export function AssessmentSection() {
         );
 
       case 8:
-        const struggles =
-          formData.userType === "parent" ? parentStruggles : childStruggles;
         return (
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -646,17 +506,13 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Was belastet dich am meisten?"
-                  : "Was nervt dich am meisten?"}
+                {texts.struggles}
               </h3>
-              <p className="text-sm text-[#5A5A5A]">
-                Sei ehrlich, hier urteilt niemand
-              </p>
+              <p className="text-sm text-[#5A5A5A]">{texts.strugglesHint}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {struggles.map((struggle) => (
+              {texts.struggleOptions.map((struggle) => (
                 <button
                   key={struggle.id}
                   onClick={() => toggleArrayItem("struggles", struggle.id)}
@@ -666,7 +522,6 @@ export function AssessmentSection() {
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
                 >
-                  <span className="text-2xl">{struggle.icon}</span>
                   <span className="font-medium text-sm">{struggle.label}</span>
                 </button>
               ))}
@@ -684,28 +539,22 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                Fast geschafft. Wie erreichen wir dich?
+                {texts.contact}
               </h3>
-              <p className="text-sm text-[#5A5A5A]">
-                Damit wir dir deine persönliche Einschätzung senden können
-              </p>
+              <p className="text-sm text-[#5A5A5A]">{texts.contactHint}</p>
             </div>
 
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-[#2D2D2D] mb-2">
                   <User size={14} className="inline mr-2" />
-                  Dein Name *
+                  {texts.name}
                 </label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => updateFormData("name", e.target.value)}
-                  placeholder={
-                    formData.userType === "parent"
-                      ? "z.B. Sarah Müller"
-                      : "z.B. Tim"
-                  }
+                  placeholder={texts.namePlaceholder}
                   className="w-full p-3 rounded-xl border border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-1 focus:ring-[#2F3E4E] outline-none"
                 />
               </div>
@@ -719,7 +568,7 @@ export function AssessmentSection() {
                   type="email"
                   value={formData.email}
                   onChange={(e) => updateFormData("email", e.target.value)}
-                  placeholder="deine@email.ch"
+                  placeholder={assessmentTexts.emailPlaceholder}
                   className="w-full p-3 rounded-xl border border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-1 focus:ring-[#2F3E4E] outline-none"
                 />
               </div>
@@ -739,8 +588,7 @@ export function AssessmentSection() {
               </div>
 
               <p className="text-xs text-[#5A5A5A] text-center pt-2">
-                Wir behandeln deine Daten vertraulich und geben sie nicht
-                weiter.
+                {texts.privacy}
               </p>
             </div>
           </motion.div>
@@ -756,23 +604,15 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {formData.userType === "parent"
-                  ? "Möchtest du uns noch etwas mitteilen?"
-                  : "Willst du uns noch was sagen?"}
+                {texts.message}
               </h3>
-              <p className="text-sm text-[#5A5A5A]">
-                Optional, aber hilft uns, euch besser zu verstehen
-              </p>
+              <p className="text-sm text-[#5A5A5A]">{texts.messageHint}</p>
             </div>
 
             <Textarea
               value={formData.feelings}
               onChange={(e) => updateFormData("feelings", e.target.value)}
-              placeholder={
-                formData.userType === "parent"
-                  ? "Erzähl mir, wie es dir geht. Was hast du schon alles versucht? Was wünschst du dir?"
-                  : "Wie fühlst du dich gerade mit der Schule? Was würdest du dir wünschen?"
-              }
+              placeholder={texts.messagePlaceholder}
               rows={5}
               className="rounded-xl border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-[#2F3E4E]"
             />
@@ -791,7 +631,7 @@ export function AssessmentSection() {
                   Formular (Name, E-Mail, Telefonnummer sowie die Antworten der
                   Standortbestimmung) zur Bearbeitung meiner Anfrage erhoben,
                   verarbeitet und per E-Mail an Skills4Life D. Mu&ntilde;iz Baez
-                  uebermittelt werden. Die Daten werden ausschliesslich zur
+                  übermittelt werden. Die Daten werden ausschliesslich zur
                   Kontaktaufnahme und individuellen Beratung verwendet und nicht
                   an Dritte weitergegeben. Ich kann diese Einwilligung jederzeit
                   per E-Mail an{" "}
@@ -807,7 +647,7 @@ export function AssessmentSection() {
                     target="_blank"
                     className="text-[#2F3E4E] underline font-medium"
                   >
-                    Datenschutzerklaerung
+                    Datenschutzerklärung
                   </a>
                   . *
                 </span>
@@ -827,9 +667,7 @@ export function AssessmentSection() {
               <CheckCircle size={40} className="text-white" />
             </div>
             <h3 className="font-headline text-2xl text-[#2D2D2D] mb-4">
-              {formData.userType === "parent"
-                ? "Meine Einschätzung für dich"
-                : "Meine Nachricht an dich"}
+              {texts.resultTitle}
             </h3>
 
             <div className="bg-[#F3E8D7] p-6 mb-8 text-left border border-[#E8DCC8] rounded-xl">
@@ -845,7 +683,7 @@ export function AssessmentSection() {
                 className="w-full bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full"
               >
                 <Link href="#booking">
-                  Kostenloses Erstgespräch buchen
+                  {assessmentTexts.book}
                   <ArrowRight size={18} className="ml-2" />
                 </Link>
               </Button>
@@ -874,7 +712,7 @@ export function AssessmentSection() {
                 }}
                 className="w-full border-[#2F3E4E] text-[#2F3E4E] hover:bg-[#2F3E4E] hover:text-white rounded-full"
               >
-                Neu starten
+                {assessmentTexts.restart}
               </Button>
             </div>
           </motion.div>
@@ -896,10 +734,10 @@ export function AssessmentSection() {
           className="text-center mb-12"
         >
           <span className="inline-block text-[#2F3E4E] font-semibold text-sm mb-4">
-            Kostenlose Einschätzung
+            {assessmentTexts.overline}
           </span>
           <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
-            Wo steht dein Kind gerade?
+            {assessmentTexts.headline}
           </h2>
         </motion.div>
 
@@ -975,7 +813,7 @@ export function AssessmentSection() {
                         </>
                       ) : (
                         <>
-                          Meine Einschätzung
+                          {texts.submit}
                           <Sparkles size={18} className="ml-2" />
                         </>
                       )}

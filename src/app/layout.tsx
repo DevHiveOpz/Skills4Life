@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.name,
   ...pageMetadata({
-    title: "Skills4Life | Stärken entdecken, Selbstvertrauen aufbauen",
+    title: "Skills4Life | Skills Tuning für mehr Selbstvertrauen",
     description: site.description,
     path: "/",
   }),

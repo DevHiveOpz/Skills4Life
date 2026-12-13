@@ -18,6 +18,9 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+import { booking } from "@/content/booking";
+import { offerNames } from "@/content/skills-tuning";
+import { onOfferChosen } from "@/lib/offer-choice";
 import { toDay } from "@/lib/zurich-time";
 
 interface TimeSlot {
@@ -29,23 +32,19 @@ interface TimeSlot {
 const benefits = [
   {
     icon: Clock,
-    title: "30 Minuten",
-    description: "Kostenloses Erstgespräch",
+    ...booking.benefits.duration,
   },
   {
     icon: Video,
-    title: "Online oder Vor Ort",
-    description: "Flexibel wie du es brauchst",
+    ...booking.benefits.place,
   },
   {
     icon: CheckCircle,
-    title: "Unverbindlich",
-    description: "Ohne Verpflichtungen",
+    ...booking.benefits.open,
   },
   {
     icon: Shield,
-    title: "Vertraulich",
-    description: "Deine Daten sind sicher",
+    ...booking.benefits.private,
   },
 ];
 
@@ -83,8 +82,15 @@ export function BookingSection() {
     name: "",
     email: "",
     phone: "",
+    offer: "",
     message: "",
   });
+
+  // A click on one of the offers selects it here
+  useEffect(
+    () => onOfferChosen((offer) => setFormData((prev) => ({ ...prev, offer }))),
+    [],
+  );
 
   // Fetch available slots when date is selected
   useEffect(() => {
@@ -105,13 +111,13 @@ export function BookingSection() {
       const data = await response.json();
 
       if (data.error) {
-        setError(data.error);
+        setError(booking.errors.slots);
         setAvailableSlots([]);
       } else {
         setAvailableSlots(data.slots || []);
       }
     } catch {
-      setError("Fehler beim Laden der verfügbaren Zeiten");
+      setError(booking.errors.slots);
       setAvailableSlots([]);
     } finally {
       setIsLoadingSlots(false);
@@ -120,7 +126,7 @@ export function BookingSection() {
 
   const handleBooking = async () => {
     if (!selectedSlot || !formData.name || !formData.email || !formData.phone) {
-      setError("Bitte fülle alle Pflichtfelder aus");
+      setError(booking.errors.required);
       return;
     }
 
@@ -137,6 +143,7 @@ export function BookingSection() {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
+          offer: formData.offer,
           message: formData.message,
         }),
       });
@@ -144,12 +151,12 @@ export function BookingSection() {
       const data = await response.json();
 
       if (data.error) {
-        setError(data.error);
+        setError(booking.errors.booking);
       } else {
         setBookingSuccess(true);
       }
     } catch {
-      setError("Fehler bei der Buchung. Bitte versuche es erneut.");
+      setError(booking.errors.booking);
     } finally {
       setIsBooking(false);
     }
@@ -226,15 +233,14 @@ export function BookingSection() {
                   <CheckCircle size={40} className="text-white" />
                 </div>
                 <h2 className="font-headline text-3xl text-[#2D2D2D] mb-4">
-                  Termin bestätigt!
+                  {booking.success.title}
                 </h2>
                 <p className="text-[#5A5A5A] mb-6">
-                  Wir haben dir eine Bestätigung an{" "}
-                  <strong>{formData.email}</strong> gesendet. Wir freuen uns auf
-                  das Gespräch mit dir!
+                  {booking.success.before} <strong>{formData.email}</strong>{" "}
+                  {booking.success.after}
                 </p>
                 <p className="text-sm text-[#5A5A5A]">
-                  Bei Fragen erreichst du uns unter: +41 78 405 38 30
+                  {booking.success.phone}
                 </p>
               </CardContent>
             </Card>
@@ -255,10 +261,10 @@ export function BookingSection() {
           className="text-center mb-16"
         >
           <span className="inline-block text-[#2F3E4E] font-semibold text-sm mb-4">
-            Jetzt starten
+            {booking.overline}
           </span>
           <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
-            Buche dein kostenloses Kennenlerngespräch
+            {booking.headline}
           </h2>
         </motion.div>
 
@@ -287,9 +293,7 @@ export function BookingSection() {
                         <h4 className="font-semibold text-[#2D2D2D] text-sm">
                           {benefit.title}
                         </h4>
-                        <p className="text-sm text-[#5A5A5A]">
-                          {benefit.description}
-                        </p>
+                        <p className="text-sm text-[#5A5A5A]">{benefit.text}</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -305,37 +309,18 @@ export function BookingSection() {
               className="mt-8 p-6 bg-white border border-[#E8DCC8] rounded-xl"
             >
               <h4 className="font-semibold text-[#2D2D2D] mb-3">
-                Was passiert im Gespräch?
+                {booking.agenda.title}
               </h4>
               <ul className="space-y-2 text-sm text-[#5A5A5A]">
-                <li className="flex items-start space-x-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-[#2F3E4E] mt-0.5 flex-shrink-0"
-                  />
-                  <span>Wir lernen dich und dein Kind kennen</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-[#2F3E4E] mt-0.5 flex-shrink-0"
-                  />
-                  <span>Analyse der aktuellen Situation</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-[#2F3E4E] mt-0.5 flex-shrink-0"
-                  />
-                  <span>Erste Empfehlungen und nächste Schritte</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-[#2F3E4E] mt-0.5 flex-shrink-0"
-                  />
-                  <span>Alle deine Fragen werden beantwortet</span>
-                </li>
+                {booking.agenda.items.map((item) => (
+                  <li key={item} className="flex items-start space-x-2">
+                    <CheckCircle
+                      size={16}
+                      className="text-[#2F3E4E] mt-0.5 flex-shrink-0"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </motion.div>
           </motion.div>
@@ -355,7 +340,7 @@ export function BookingSection() {
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-semibold text-[#2D2D2D]">
                         <Calendar size={18} className="inline mr-2" />
-                        Wähle ein Datum
+                        {booking.form.pickDate}
                       </h3>
                     </div>
 
@@ -429,7 +414,7 @@ export function BookingSection() {
                             className="mx-auto text-[#E8DCC8] mb-4"
                           />
                           <p className="text-[#5A5A5A]">
-                            Wähle zuerst ein Datum aus
+                            {booking.form.pickDateFirst}
                           </p>
                         </div>
                       </div>
@@ -449,9 +434,13 @@ export function BookingSection() {
 
                         {availableSlots.length === 0 ? (
                           <p className="text-[#5A5A5A] text-center py-8">
-                            Keine verfügbaren Zeiten an diesem Tag.
-                            <br />
-                            Bitte wähle ein anderes Datum.
+                            {error ?? (
+                              <>
+                                {booking.form.noSlots}
+                                <br />
+                                {booking.form.otherDate}
+                              </>
+                            )}
                           </p>
                         ) : (
                           <div className="grid grid-cols-3 gap-2 max-h-[300px] overflow-y-auto">
@@ -471,7 +460,7 @@ export function BookingSection() {
                       <div>
                         <div className="flex items-center justify-between mb-4">
                           <h3 className="font-semibold text-[#2D2D2D]">
-                            Deine Kontaktdaten
+                            {booking.form.contact}
                           </h3>
                           <button
                             onClick={() => setSelectedSlot(null)}
@@ -494,11 +483,15 @@ export function BookingSection() {
 
                         <div className="space-y-3">
                           <div>
-                            <label className="block text-sm font-medium text-[#2D2D2D] mb-1">
+                            <label
+                              htmlFor="booking-name"
+                              className="block text-sm font-medium text-[#2D2D2D] mb-1"
+                            >
                               <User size={14} className="inline mr-1" />
                               Name *
                             </label>
                             <input
+                              id="booking-name"
                               type="text"
                               value={formData.name}
                               onChange={(e) =>
@@ -507,17 +500,21 @@ export function BookingSection() {
                                   name: e.target.value,
                                 })
                               }
-                              placeholder="Dein Name"
+                              placeholder={booking.form.namePlaceholder}
                               className="w-full p-2 rounded-lg border border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-1 focus:ring-[#2F3E4E] outline-none text-sm"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-[#2D2D2D] mb-1">
+                            <label
+                              htmlFor="booking-email"
+                              className="block text-sm font-medium text-[#2D2D2D] mb-1"
+                            >
                               <Mail size={14} className="inline mr-1" />
                               E-Mail *
                             </label>
                             <input
+                              id="booking-email"
                               type="email"
                               value={formData.email}
                               onChange={(e) =>
@@ -526,17 +523,21 @@ export function BookingSection() {
                                   email: e.target.value,
                                 })
                               }
-                              placeholder="deine@email.ch"
+                              placeholder={booking.form.emailPlaceholder}
                               className="w-full p-2 rounded-lg border border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-1 focus:ring-[#2F3E4E] outline-none text-sm"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-[#2D2D2D] mb-1">
+                            <label
+                              htmlFor="booking-phone"
+                              className="block text-sm font-medium text-[#2D2D2D] mb-1"
+                            >
                               <Phone size={14} className="inline mr-1" />
                               Telefon *
                             </label>
                             <input
+                              id="booking-phone"
                               type="tel"
                               value={formData.phone}
                               onChange={(e) =>
@@ -551,10 +552,39 @@ export function BookingSection() {
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-[#2D2D2D] mb-1">
-                              Nachricht (optional)
+                            <label
+                              htmlFor="booking-offer"
+                              className="mb-space-1 block text-small font-semibold text-text"
+                            >
+                              {booking.form.offer}
+                            </label>
+                            <select
+                              id="booking-offer"
+                              value={formData.offer}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  offer: e.target.value,
+                                })
+                              }
+                              className="min-h-touch w-full rounded-md border border-border bg-white px-space-2 text-small text-text focus-visible:outline-2 focus-visible:outline-focus"
+                            >
+                              <option value="">{booking.form.offerOpen}</option>
+                              {offerNames.map((name) => (
+                                <option key={name}>{name}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label
+                              htmlFor="booking-message"
+                              className="block text-sm font-medium text-[#2D2D2D] mb-1"
+                            >
+                              {booking.form.message}
                             </label>
                             <textarea
+                              id="booking-message"
                               value={formData.message}
                               onChange={(e) =>
                                 setFormData({
@@ -562,7 +592,7 @@ export function BookingSection() {
                                   message: e.target.value,
                                 })
                               }
-                              placeholder="Gibt es etwas, das wir vorab wissen sollten?"
+                              placeholder={booking.form.messagePlaceholder}
                               rows={2}
                               className="w-full p-2 rounded-lg border border-[#E8DCC8] focus:border-[#2F3E4E] focus:ring-1 focus:ring-[#2F3E4E] outline-none text-sm resize-none"
                             />
@@ -583,10 +613,10 @@ export function BookingSection() {
                                   size={18}
                                   className="mr-2 animate-spin"
                                 />
-                                Wird gebucht...
+                                {booking.form.submitting}
                               </>
                             ) : (
-                              "Termin buchen"
+                              booking.form.submit
                             )}
                           </Button>
                         </div>
@@ -598,7 +628,7 @@ export function BookingSection() {
             </Card>
 
             <p className="text-center text-sm text-[#5A5A5A] mt-4">
-              Oder kontaktiere uns direkt: +41 78 405 38 30
+              {booking.phone}
             </p>
           </motion.div>
         </div>

@@ -54,6 +54,22 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/familien#angebote"
+                  className="text-muted transition-colors hover:text-primary"
+                >
+                  Angebote
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/familien#fragen"
+                  className="text-muted transition-colors hover:text-primary"
+                >
+                  Häufige Fragen
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/familien#standortbestimmung"
                   className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors font-semibold"
                 >
@@ -96,7 +112,9 @@ export function Footer() {
 
           {/* Social */}
           <div>
-            <h4 className="font-bold text-lg mb-4 text-[#2D2D2D]">Folge uns</h4>
+            <h4 className="font-bold text-lg mb-4 text-[#2D2D2D]">
+              Folgen Sie uns
+            </h4>
             <div className="flex space-x-4">
               <Link
                 href="https://instagram.com/skills4life.stories"

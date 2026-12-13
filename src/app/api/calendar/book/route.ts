@@ -22,8 +22,7 @@ function getAuth() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { start, end, name, email, phone, userType, subjects, message } =
-      body;
+    const { start, end, name, email, phone, offer, message } = body;
 
     if (!start || !end || !name || !email || !phone) {
       return NextResponse.json(
@@ -43,8 +42,7 @@ Kostenloses Erstgespräch - Skills4Life
 Name: ${name}
 E-Mail: ${email}
 Telefon: ${phone}
-${userType ? `Typ: ${userType === "parent" ? "Elternteil" : "Schüler/in"}` : ""}
-${subjects ? `Fächer: ${subjects}` : ""}
+Angebot: ${offer || "noch offen"}
 ${message ? `\nNachricht:\n${message}` : ""}
 
 ---
@@ -93,16 +91,16 @@ Gebucht über skills4life.ch
           body: JSON.stringify({
             from: "Skills4Life <noreply@skills4life.ch>",
             to: [email],
-            subject: "Dein Erstgespräch bei Skills4Life ist bestätigt",
+            subject: "Ihr Erstgespräch bei Skills4Life ist bestätigt",
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
                 <div style="background-color: #2F3E4E; padding: 30px; text-align: center;">
                   <h1 style="color: white; margin: 0;">Skills4Life</h1>
                 </div>
                 <div style="padding: 30px; background-color: #F3E8D7;">
-                  <h2 style="color: #2D2D2D;">Hallo ${name}!</h2>
+                  <h2 style="color: #2D2D2D;">Guten Tag ${name}</h2>
                   <p style="color: #5A5A5A; font-size: 16px;">
-                    Dein kostenloses Erstgespräch wurde erfolgreich gebucht.
+                    Ihr kostenloses Erstgespräch ist gebucht. Es dauert rund 90 Minuten. Am schönsten ist es, wenn Ihr Kind dabei ist.
                   </p>
                   <div style="background-color: white; padding: 20px; border-radius: 10px; margin: 20px 0;">
                     <p style="margin: 5px 0;"><strong>Datum:</strong> ${eventDate}</p>
@@ -119,13 +117,13 @@ Gebucht über skills4life.ch
                       : ""
                   }
                   <p style="color: #5A5A5A; font-size: 14px; margin-top: 30px;">
-                    Wir freuen uns auf das Gespräch mit dir!<br><br>
-                    Bei Fragen erreichst du uns unter:<br>
+                    Wir freuen uns auf das Gespräch mit Ihnen.<br><br>
+                    Bei Fragen erreichen Sie uns unter:<br>
                     <strong>+41 78 405 38 30</strong>
                   </p>
                 </div>
                 <div style="padding: 20px; text-align: center; color: #5A5A5A; font-size: 12px;">
-                  Skills4Life - Begleitung statt Nachhilfe
+                  Skills4Life. Believe in yourself.
                 </div>
               </div>
             `,

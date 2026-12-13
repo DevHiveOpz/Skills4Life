@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/ui/logo";
 
 const familienNavItems = [
+  { href: "/familien#angebote", label: "Angebote" },
   { href: "/familien#geschichte", label: "Geschichte" },
   { href: "/familien#ansatz", label: "Unser Ansatz" },
   { href: "/familien#about", label: "Über uns" },
@@ -48,7 +49,7 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -63,7 +64,7 @@ export function Navigation() {
           </nav>
 
           {/* CTA Button & Social */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4">
             <Link
               href="https://instagram.com/skills4life.stories"
               aria-label="Skills4Life auf Instagram"
@@ -96,7 +97,7 @@ export function Navigation() {
 
           {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="lg:hidden">
               <Button
                 variant="ghost"
                 size="icon"
