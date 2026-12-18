@@ -5,6 +5,7 @@ import * as m from "framer-motion/m";
 import { useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowRight,
@@ -107,7 +108,7 @@ export function AssessmentSection() {
     switch (step) {
       case 1:
         return formData.userType !== null;
-      case 2:
+      case 7:
         return formData.subjects.length > 0;
       case 3:
         return formData.happyWithGrades !== "";
@@ -117,7 +118,7 @@ export function AssessmentSection() {
         return formData.enjoysLearning !== "";
       case 6:
         return formData.confidence !== "";
-      case 7:
+      case 2:
         return formData.familyTalk !== "";
       case 8:
         return formData.struggles.length > 0;
@@ -232,6 +233,10 @@ export function AssessmentSection() {
             <p className="text-[#5A5A5A] mb-8 max-w-md mx-auto">
               {assessmentTexts.intro}
             </p>
+            <p className="mb-space-5 flex items-center justify-center gap-space-2 text-left text-body font-bold text-text">
+              <Icon icon={Users} className="text-primary" />
+              {assessmentTexts.others}
+            </p>
             <Button
               onClick={() => setStep(1)}
               size="lg"
@@ -306,7 +311,7 @@ export function AssessmentSection() {
           </m.div>
         );
 
-      case 2:
+      case 7:
         return (
           <m.div
             initial={{ opacity: 0, x: 20 }}
@@ -467,7 +472,7 @@ export function AssessmentSection() {
           </m.div>
         );
 
-      case 7:
+      case 2:
         return (
           <m.div
             initial={{ opacity: 0, x: 20 }}

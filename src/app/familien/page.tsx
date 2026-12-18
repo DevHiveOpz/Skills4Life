@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { FamilienHero } from "@/components/familien/hero";
 import { FamilienReviewsStrip } from "@/components/familien/reviews-strip";
 import { FamilienReviewsSpotlight } from "@/components/familien/reviews-spotlight";
-import { FamilienRecognition } from "@/components/familien/recognition";
 import { FamilienEyeLevel } from "@/components/familien/eye-level";
 import { FamilienPromise } from "@/components/familien/promise";
 import { FamilienApproach } from "@/components/familien/approach";
@@ -23,7 +22,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = pageMetadata({
   title: "Skills Tuning für Familien | Primar, Sek, Gymi, Lehre",
   description:
-    "Damit Ihr Kind wieder an sich glaubt und gern lernt: Begleitung auf Augenhöhe vor Sek, Gymi, Prüfung oder Lehrabschluss. In Zürich und online.",
+    "Ihr Kind geht mit Selbstvertrauen durch Primar, Sek, Gymi und Lehre. Persönliche Begleitung auf Augenhöhe, in Zürich und online.",
   path: "/familien",
 });
 
@@ -32,7 +31,6 @@ export default function FamilienPage() {
     <>
       <FamilienHero />
       <FamilienReviewsStrip />
-      <FamilienRecognition />
       <FamilienEyeLevel />
       <FamilienPromise />
       <FamilienApproach />

@@ -93,11 +93,11 @@ export const datenschutz = {
       ],
     },
     {
-      heading: "4. Einschätzung der Situation Ihres Kindes",
+      heading: "4. Eltern-Check",
       blocks: [
         "Im Formular erfassen wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer und Ihre Antworten. Die Antworten betreffen zum Beispiel Schulfächer, Noten, Lernfreude, Selbstvertrauen und Gespräche zuhause.",
         "Das Formular sendet uns diese Angaben per E-Mail, wenn Sie der Bearbeitung zustimmen. Wir nutzen sie nur, um Ihre Anfrage zu bearbeiten und Sie zu beraten. Sie können Ihre Einwilligung jederzeit per E-Mail widerrufen.",
-        "Die Einschätzung, die Sie am Schluss sehen, entsteht automatisch nach festen Regeln. Sie dient nur Ihrer Orientierung. Sie ist keine Diagnose, und wir treffen damit keine Entscheidung über Ihr Kind.",
+        "Das Ergebnis, das Sie am Schluss sehen, entsteht automatisch nach festen Regeln. Es dient nur Ihrer Orientierung. Es ist keine Diagnose, und wir treffen damit keine Entscheidung über Ihr Kind.",
       ],
     },
     {

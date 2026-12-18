@@ -22,7 +22,7 @@ test("hero shows video and button on the first screen", async ({ page }) => {
   await expect(video).toBeInViewport({ ratio: 0.9 });
   await expect(
     page.locator("#hero").getByRole("link", {
-      name: "Was braucht mein Kind?",
+      name: "Kommt Ihre Hilfe bei Ihrem Kind an?",
     }),
   ).toBeInViewport({ ratio: 1 });
 });
@@ -51,4 +51,19 @@ test("large reviews change only when clicked", async ({ page }) => {
   await expect(section.getByText("1 von 3")).toBeVisible();
   await section.getByRole("button", { name: "Nächste Stimme zeigen" }).click();
   await expect(section.getByText("2 von 3")).toBeVisible();
+});
+
+test("headline types one school step after the other", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/familien");
+  const typed = page.locator("[data-typed-words]");
+  const height = () =>
+    page.locator("#hero").evaluate((element) => element.clientHeight);
+  const before = await height();
+  for (const word of ["die Primar.", "die Sek.", "das Gymi.", "die Lehre."]) {
+    await expect(typed).toContainText(word, { timeout: 8_000 });
+    expect(await height(), "nothing below jumps").toBe(before);
+  }
+  await expect(typed).toContainText("die Primar.", { timeout: 8_000 });
+  await expect(page.locator("h1 .sr-only")).toContainText("das Gymi und die");
 });

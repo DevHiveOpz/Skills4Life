@@ -2,13 +2,21 @@
 
 export const hero = {
   overline: "Skills Tuning für Familien",
-  headline: "Damit Ihr Kind wieder an sich glaubt.",
+  // Der Anfang bleibt stehen, das Ende wird getippt und wechselt
+  headline: {
+    start: "Ihr Kind geht mit Selbstvertrauen",
+    /** Stays in front of the typed words */
+    prefix: "durch",
+    endings: ["die Primar.", "die Sek.", "das Gymi.", "die Lehre."],
+    /** The whole sentence for screen readers and search engines */
+    full: "Ihr Kind geht mit Selbstvertrauen durch die Primar, die Sek, das Gymi und die Lehre.",
+  },
   // Handys zeigen nur den ersten Satz, damit das Video Platz hat
   leadStart: "Mehr Freude. Mehr Ruhe zuhause.",
   leadMore:
     "Jedes Kind hat Potenzial. Wir finden seine Stärken, bauen darauf Erfolge und zeigen ihm, wie es am besten lernt.",
   cta: {
-    label: "Was braucht mein Kind?",
+    label: "Kommt Ihre Hilfe bei Ihrem Kind an?",
     href: "#standortbestimmung",
     note: "Kostenlos · 3 Minuten · 5,0 auf Google",
   },

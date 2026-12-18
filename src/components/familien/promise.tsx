@@ -21,21 +21,33 @@ export function FamilienPromise() {
 
       <PromiseSwitch />
 
-      <figure className="mx-auto mt-space-6 max-w-5xl">
+      <p className="mt-space-6 text-center text-h3 text-primary md:text-h2">
+        {promise.answer.map((sentence) => (
+          <span key={sentence} className="block">
+            {sentence}
+          </span>
+        ))}
+      </p>
+
+      <figure className="mx-auto mt-space-5 max-w-5xl">
         <figcaption className="mb-space-3 text-center text-body font-bold text-text">
           {promise.notes.title}
         </figcaption>
         <div className="grid grid-cols-2 gap-space-3 md:gap-space-4">
           {promise.notes.items.map((note) => (
             <div key={note.label}>
-              <Image
-                src={note.image}
-                alt={note.alt}
-                width={1000}
-                height={700}
-                sizes="(min-width: 1024px) 500px, 50vw"
-                className="mb-space-2 h-auto w-full rounded-sm border border-border md:rounded-lg"
-              />
+              {/* Skipped by the browser until it is near the screen, so the
+                  pictures do not slow down the first view */}
+              <div className="mb-space-2 aspect-10/7 overflow-hidden rounded-sm border border-border [content-visibility:auto] md:rounded-lg">
+                <Image
+                  src={note.image}
+                  alt={note.alt}
+                  width={1000}
+                  height={700}
+                  sizes="(min-width: 1024px) 500px, 50vw"
+                  className="size-full object-cover"
+                />
+              </div>
               <p className="text-center text-small text-muted">{note.label}</p>
             </div>
           ))}

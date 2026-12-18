@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { BackgroundVideo } from "@/components/ui/background-video";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { TypedWords } from "@/components/ui/typed-words";
 import { Section } from "@/components/layout/section";
 import { hero } from "@/content/familien";
 
@@ -49,7 +50,12 @@ export function FamilienHero() {
         </p>
 
         <h1 className="mb-space-2 text-h1 text-on-primary lg:mb-space-4 lg:text-display">
-          {hero.headline}
+          <span className="sr-only">{hero.headline.full}</span>
+          <span aria-hidden="true">{hero.headline.start} </span>
+          <TypedWords
+            prefix={hero.headline.prefix}
+            words={hero.headline.endings}
+          />
         </h1>
 
         <p className="mb-space-4 text-body-lg text-on-primary lg:mb-space-5">
@@ -60,11 +66,11 @@ export function FamilienHero() {
         <Button
           asChild
           variant="onDark"
-          className="px-space-4 whitespace-normal shadow-cta sm:px-space-5"
+          className="px-space-3 whitespace-normal shadow-cta sm:px-space-5"
         >
           <Link href={hero.cta.href}>
             <span>{hero.cta.label}</span>
-            <Icon icon={ArrowRight} size={20} />
+            <Icon icon={ArrowRight} size={20} className="hidden sm:block" />
           </Link>
         </Button>
         <p className="mt-space-2 text-small text-on-primary">{hero.cta.note}</p>
