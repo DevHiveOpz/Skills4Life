@@ -103,7 +103,7 @@ test.describe("buttons work on every click", () => {
     for (const [label, target] of [
       ["Unser Ansatz", "ansatz"],
       ["Über uns", "about"],
-      ["Was braucht mein Kind?", "standortbestimmung"],
+      ["Kommt Ihre Hilfe bei Ihrem Kind an?", "standortbestimmung"],
       ["Unser Ansatz", "ansatz"],
     ]) {
       await toTop(page);
@@ -168,7 +168,9 @@ test("next step is visible on every page", async ({ page }) => {
     });
   }
   await page.goto("/");
-  await page.getByRole("link", { name: "Was braucht mein Kind?" }).click();
+  await page
+    .getByRole("link", { name: "Kommt Ihre Hilfe bei Ihrem Kind an?" })
+    .click();
   await expect(page).toHaveURL(/\/familien#standortbestimmung$/);
 });
 
@@ -221,7 +223,7 @@ test("assessment keeps the answers when sending fails and can be resent", async 
   await section.getByRole("button", { name: "Jetzt starten" }).click();
   const weiter = section.getByRole("button", { name: "Weiter" });
   const send = section.getByRole("button", {
-    name: /auswerten|absenden|Ergebnis|Einschätzung/i,
+    name: /Mein Ergebnis/,
   });
 
   for (let step = 0; step < 15 && !(await send.isVisible()); step += 1) {

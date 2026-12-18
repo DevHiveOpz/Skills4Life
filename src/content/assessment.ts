@@ -61,7 +61,7 @@ const parent = {
   strugglesHint: "Antworten Sie ganz offen. Hier urteilt niemand.",
   contact: "Fast geschafft. Wie erreichen wir Sie?",
   contactHint:
-    "Gleich sehen Sie Ihre Einschätzung. So können wir uns auch bei Ihnen melden.",
+    "Gleich sehen Sie Ihr Ergebnis. So können wir uns auch bei Ihnen melden.",
   name: "Ihr Name *",
   namePlaceholder: "z. B. Sandra Muster",
   privacy: "Wir behandeln Ihre Daten vertraulich.",
@@ -69,8 +69,8 @@ const parent = {
   messageHint: "Freiwillig. Es hilft uns, Sie besser zu verstehen.",
   messagePlaceholder:
     "Was haben Sie schon versucht? Was wünschen Sie sich für Ihr Kind?",
-  submit: "Meine Einschätzung",
-  resultTitle: "Unsere Einschätzung für Sie",
+  submit: "Mein Ergebnis",
+  resultTitle: "So kommt Ihre Hilfe an",
 };
 
 const child: typeof parent = {
@@ -105,16 +105,18 @@ const child: typeof parent = {
   messageHint: "Freiwillig. Es hilft uns, dich besser zu verstehen.",
   messagePlaceholder:
     "Wie geht es dir gerade mit der Schule? Was wünschst du dir?",
-  submit: "Meine Einschätzung",
+  submit: "Mein Ergebnis",
   resultTitle: "Unsere Nachricht an dich",
 };
 
 export const assessmentTexts = {
-  overline: "Kostenlose Einschätzung",
-  headline: "Was braucht Ihr Kind wirklich?",
-  introTitle: "3 Minuten, die Klarheit bringen",
+  overline: "Kostenloser Eltern-Check",
+  headline: "Wie gut kommt Ihre Hilfe bei Ihrem Kind an?",
+  introTitle: "Sie geben Ihr Bestes.",
   intro:
-    "Beantworten Sie ein paar kurze Fragen. Am Schluss sehen Sie sofort, wo Sie als Familie stehen, und bekommen einen ersten Tipp für zuhause. Kostenlos.",
+    "Finden Sie in 3 Minuten heraus, wie Ihre Unterstützung Ihr Kind am besten stärkt. Das Ergebnis und einen ersten Tipp für zuhause sehen Sie sofort.",
+  // Angabe von Diego, Dezember 2026
+  others: "60 andere Eltern haben ihn schon ausgefüllt.",
   start: "Jetzt starten",
   who: "Wer füllt die Fragen aus?",
   whoHint: "Damit wir Sie richtig ansprechen",
@@ -137,11 +139,11 @@ export const parentResult = {
   opening:
     "Danke für Ihre offenen Antworten. Das Wichtigste zuerst: Sie geben Ihr Bestes, und Ihr Kind auch. Es ist nichts falsch mit ihm.",
   talkTense:
-    "Gespräche über die Schule werden bei Ihnen schnell angespannt. Sie meinen es gut, und Ihr Kind hört oft trotzdem nur, was fehlt. Ein erster Schritt für heute Abend: Fragen Sie, was gut gelaufen ist, und hören Sie nur zu.",
+    "Ihre Hilfe kommt im Moment wohl nicht so an, wie Sie sie meinen. Gespräche über die Schule werden schnell angespannt, und Ihr Kind hört oft nur, was fehlt. Ein erster Schritt für heute Abend: Fragen Sie, was gut gelaufen ist, und hören Sie nur zu.",
   talkSilent:
-    "Ihr Kind erzählt wenig von der Schule. Das heisst nicht, dass es ihm egal ist. Oft schützt es sich. Es hilft, nebenbei zu reden, zum Beispiel beim Kochen oder auf einem Spaziergang, und zuerst nach seinem Tag zu fragen statt nach den Noten.",
+    "Ob Ihre Hilfe ankommt, ist gerade schwer zu spüren, weil Ihr Kind wenig erzählt. Das heisst nicht, dass es ihm egal ist. Oft schützt es sich. Es hilft, nebenbei zu reden, zum Beispiel beim Kochen oder auf einem Spaziergang, und zuerst nach seinem Tag zu fragen statt nach den Noten.",
   talkOpen:
-    "Sie können zuhause offen miteinander reden. Das ist eine grosse Stärke Ihrer Familie. Ein Tipp für heute Abend: Fragen Sie Ihr Kind, worauf es diese Woche stolz ist.",
+    "Vieles deutet darauf hin, dass Ihre Hilfe ankommt: Sie können zuhause offen miteinander reden. Das ist eine grosse Stärke Ihrer Familie. Ein Tipp für heute Abend: Fragen Sie Ihr Kind, worauf es diese Woche stolz ist.",
   insecure:
     "Ihr Kind ist in der Schule unsicher. Oft wurde ihm zu lange gesagt, was es nicht kann. Genau da beginnen wir: bei dem, was es schon gut kann.",
   often:

@@ -3,17 +3,13 @@
 // reviews in familien.ts). Pro Abschnitt eine Stimme, die dazu passt.
 export const proof = {
   rating: "5,0 auf Google",
-  cta: "Was braucht Ihr Kind?",
+  cta: "Kommt Ihre Hilfe an?",
   href: "#standortbestimmung",
   /** Sections without a voice (reviews, forms) show no line */
   voices: {
-    situation: {
+    augenhoehe: {
       quote: "Für das Gefühl, gesehen und verstanden zu werden.",
       author: "Manuel C.",
-    },
-    augenhoehe: {
-      quote: "die menschliche und persönliche Art",
-      author: "Gretty G.",
     },
     versprechen: {
       quote: "mir immer wieder Mut gemacht",
@@ -44,8 +40,8 @@ export const proof = {
       author: "Patty",
     },
     fragen: {
-      quote: "Für das Ermutigen",
-      author: "Manuel C.",
+      quote: "die menschliche und persönliche Art",
+      author: "Gretty G.",
     },
   } satisfies Record<string, { quote: string; author: string }>,
 };

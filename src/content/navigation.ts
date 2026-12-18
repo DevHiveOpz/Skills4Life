@@ -12,11 +12,11 @@ export const navigation = {
   cta: {
     href: "/familien#standortbestimmung",
     /** Phones */
-    short: "Einschätzung",
+    short: "Eltern-Check",
     /** Large screens */
-    medium: "Was braucht mein Kind?",
+    medium: "Kommt Ihre Hilfe an?",
     /** Menu on phones and entry page */
-    long: "Was braucht mein Kind?",
+    long: "Kommt Ihre Hilfe bei Ihrem Kind an?",
   },
   openMenu: "Menü öffnen",
 };

@@ -24,7 +24,7 @@ function currentSection(): SectionId | undefined {
 // changes with the section. Sits next to the chat button.
 export function ProofBar() {
   const [visible, setVisible] = useState(false);
-  const [section, setSection] = useState<SectionId>("situation");
+  const [section, setSection] = useState<SectionId>("augenhoehe");
 
   useEffect(() => {
     const update = () => {

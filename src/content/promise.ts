@@ -1,20 +1,7 @@
-// What parents recognise, how we talk with children, and what changes.
+// How we talk with children, and what changes for them and their parents.
 // Über die Veränderung reden, nicht über die Leistung (Entscheid Diego,
 // Dezember 2026). Keine Noten, keine Garantien. Vorher und nachher sind unsere
 // eigenen Worte. Zitate von Kindern nur echt und mit Zustimmung der Eltern.
-
-export const recognition = {
-  headline: "Kommt Ihnen das bekannt vor?",
-  signs: [
-    "Bei den Hausaufgaben streiten Sie nur noch. Jeden Abend sind Sie Polizist statt einfach Mama oder Papa.",
-    "Ihr Kind sagt: «Ich bin zu dumm.» Und Sie sehen, wie der Funke in ihm kleiner wird.",
-    "Nachhilfe, Lehrerwechsel, Verzicht: Sie haben schon alles versucht. Geändert hat sich wenig.",
-  ],
-  answer: [
-    "Mehr Nachhilfe ist nicht die Antwort.",
-    "Mehr Selbstvertrauen schon.",
-  ],
-};
 
 export const eyeLevel = {
   overline: "Auf Augenhöhe",
@@ -42,6 +29,10 @@ export const promise = {
   overline: "Unser Versprechen: Hilfe zur Selbsthilfe",
   headline: "Ein Kind, das wieder strahlt.",
   lead: "Dafür arbeiten wir: Ihr Kind kennt seine Stärken, weiss, wie es am besten lernt, und geht seinen Weg selbst. Noten versprechen wir keine.",
+  answer: [
+    "Mehr Nachhilfe ist nicht die Antwort.",
+    "Mehr Selbstvertrauen schon.",
+  ],
   // Echte Blätter aus der Lernbegleitung, von Hand geschrieben, ohne Namen
   notes: {
     title: "So klingt das in den Worten eines Kindes",
@@ -116,7 +107,7 @@ export const promise = {
       ],
     },
   ],
-  invite: "Finden Sie in 3 Minuten heraus, was Ihr Kind jetzt braucht.",
+  invite: "Finden Sie in 3 Minuten heraus, wie Ihre Hilfe am besten ankommt.",
   honest: {
     title: "Und wir sind ehrlich.",
     text: "Sind wir nicht die richtige Begleitung für Ihr Kind, sagen wir es Ihnen. Dann empfehlen wir Ihnen jemanden aus unserem Expertennetzwerk.",
