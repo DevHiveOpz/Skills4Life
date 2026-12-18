@@ -60,7 +60,8 @@ const parent = {
   struggles: "Was belastet Sie am meisten?",
   strugglesHint: "Antworten Sie ganz offen. Hier urteilt niemand.",
   contact: "Fast geschafft. Wie erreichen wir Sie?",
-  contactHint: "So können wir uns bei Ihnen melden",
+  contactHint:
+    "Gleich sehen Sie Ihre Einschätzung. So können wir uns auch bei Ihnen melden.",
   name: "Ihr Name *",
   namePlaceholder: "z. B. Sandra Muster",
   privacy: "Wir behandeln Ihre Daten vertraulich.",
@@ -111,9 +112,9 @@ const child: typeof parent = {
 export const assessmentTexts = {
   overline: "Kostenlose Einschätzung",
   headline: "Was braucht Ihr Kind wirklich?",
-  introTitle: "Schauen wir gemeinsam hin",
+  introTitle: "3 Minuten, die Klarheit bringen",
   intro:
-    "Sie möchten Ihrem Kind helfen und fragen sich, wie. Finden Sie in 3 Minuten heraus, wo Sie als Familie stehen und was der nächste Schritt sein kann.",
+    "Beantworten Sie ein paar kurze Fragen. Am Schluss sehen Sie sofort, wo Sie als Familie stehen, und bekommen einen ersten Tipp für zuhause. Kostenlos.",
   start: "Jetzt starten",
   who: "Wer füllt die Fragen aus?",
   whoHint: "Damit wir Sie richtig ansprechen",
@@ -140,7 +141,7 @@ export const parentResult = {
   talkSilent:
     "Ihr Kind erzählt wenig von der Schule. Das heisst nicht, dass es ihm egal ist. Oft schützt es sich. Es hilft, nebenbei zu reden, zum Beispiel beim Kochen oder auf einem Spaziergang, und zuerst nach seinem Tag zu fragen statt nach den Noten.",
   talkOpen:
-    "Sie können zuhause offen miteinander reden. Das ist eine grosse Stärke Ihrer Familie. Darauf lässt sich gut aufbauen.",
+    "Sie können zuhause offen miteinander reden. Das ist eine grosse Stärke Ihrer Familie. Ein Tipp für heute Abend: Fragen Sie Ihr Kind, worauf es diese Woche stolz ist.",
   insecure:
     "Ihr Kind ist in der Schule unsicher. Oft wurde ihm zu lange gesagt, was es nicht kann. Genau da beginnen wir: bei dem, was es schon gut kann.",
   often:

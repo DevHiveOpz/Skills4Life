@@ -749,7 +749,7 @@ export function AssessmentSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <Card className="border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
+          <Card className="py-0 border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
             <CardContent className="p-8 md:p-12 bg-white">
               {/* Progress Bar */}
               {step > 0 && step < totalSteps && (

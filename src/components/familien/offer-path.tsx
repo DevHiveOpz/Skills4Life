@@ -103,7 +103,7 @@ export function OfferPath() {
 
         <div
           role="tablist"
-          aria-label={offers.lead}
+          aria-label={offers.headline}
           className="relative grid grid-cols-4"
         >
           {offers.items.map((offer, index) => {

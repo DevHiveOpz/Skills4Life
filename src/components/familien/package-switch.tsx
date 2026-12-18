@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 // Every service with the first package that contains it
 const services = packages.items.flatMap((item, level) =>
-  item.features.map((name) => ({ name, level })),
+  item.features.map((feature) => ({ ...feature, level })),
 );
 
 const recommended = packages.items.findIndex((item) => item.recommended);
@@ -80,7 +80,10 @@ export function PackageSwitch() {
                     <Icon icon={included ? Check : Minus} size={20} />
                   </span>
                   <span>
-                    {service.name}
+                    <span className="block">{service.name}</span>
+                    <span className="block text-small font-normal text-muted">
+                      {service.benefit}
+                    </span>
                     {!included && (
                       <span className="sr-only"> ({packages.notIncluded})</span>
                     )}

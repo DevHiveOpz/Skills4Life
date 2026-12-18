@@ -351,6 +351,7 @@ Zusätzlich ein einfacher Check, der den Build abbrechen lässt, wenn im Code Em
 - **Nie auf die Website:** Preise und Dauer einer Begleitung. Beides wird im Erstgespräch erklärt. Das gilt auch für den Chat.
 - **Erstgespräch:** kostenlos, rund 90 Minuten, mit Eltern und Kind (ersetzt die 30 Minuten in Abschnitt 4.1).
 - **Transformation vor Leistung** (18. Dezember 2026): Zuerst zeigen, was sich beim Kind und bei den Eltern verändert, erst dann, was wir tun. Unser Versprechen heisst «Hilfe zur Selbsthilfe». Nie als Garantie formulieren.
+- **Texte schleifen** (nach Hopkins, Graziosi, Tracy): Zuerst das Ergebnis in der Zukunft, dann der Weg. Hinter jeder Leistung steht ihr Nutzen. Positiv sagen, was entsteht, statt was wir nicht tun. Konkret statt Superlative. Jeder Abschnitt führt zu einem klaren nächsten Schritt. Keine künstliche Knappheit, keine Garantien, keine Kritik an anderen Anbietern.
 - **Auf Augenhöhe:** Eltern geben ihr Bestes, das Kind auch. Wir übersetzen zwischen beiden. Ehrlich bleiben: Passt es nicht, empfehlen wir das Expertennetzwerk (Namen nur mit Zustimmung).
 - **Diego:** «Founder». **Carla:** «Co-Founder, Psychologie und Potenzialentwicklung», immer zusammen mit «B.Sc. in Psychologie». Nie «Psychologin» oder eine Berufsbezeichnung, die so klingt.
 - **Elternstimmen** begleiten beim Scrollen auf /familien und führen zur Einschätzung. Nur wörtliche Auszüge aus echten Bewertungen.

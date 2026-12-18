@@ -49,6 +49,9 @@ export function FamilienPromise() {
           </strong>{" "}
           {promise.honest.text}
         </p>
+        <p className="mb-space-3 text-body-lg font-bold text-text">
+          {promise.invite}
+        </p>
         <Button
           asChild
           variant="primary"

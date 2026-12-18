@@ -4,9 +4,9 @@ export const hero = {
   overline: "Skills Tuning für Familien",
   headline: "Damit Ihr Kind wieder an sich glaubt.",
   // Handys zeigen nur den ersten Satz, damit das Video Platz hat
-  leadStart: "Jedes Kind hat Potenzial.",
+  leadStart: "Mehr Freude. Mehr Ruhe zuhause.",
   leadMore:
-    "Mit Skills Tuning entdeckt es seine Stärken, findet seine eigene Art zu lernen und hat wieder Freude daran.",
+    "Jedes Kind hat Potenzial. Wir finden seine Stärken, bauen darauf Erfolge und zeigen ihm, wie es am besten lernt.",
   cta: {
     label: "Was braucht mein Kind?",
     href: "#standortbestimmung",
@@ -93,6 +93,46 @@ export const reviews = {
   },
 };
 
+export const approach = {
+  overline: "So gehen wir vor",
+  headline: "Stärke zuerst. So funktioniert Skills Tuning.",
+  steps: [
+    {
+      title: "Stärken entdecken",
+      text: "Wir finden heraus, worin Ihr Kind schon gut ist. Der Lern-Check zeigt, wie es am besten lernt.",
+    },
+    {
+      title: "Erfolge sichtbar machen",
+      text: "Jede Woche arbeitet ein Coach mit Ihrem Kind, in kleinen Etappen. So sieht es selbst, dass es vorwärtsgeht.",
+    },
+    {
+      title: "Selbstvertrauen wächst",
+      text: "Jetzt traut sich Ihr Kind auch an das, was schwerfällt. Und es geht seinen Weg selbst.",
+    },
+  ],
+  closing: "Von «Ich kann das nicht» zu «Ich glaube an mich».",
+};
+
+// Emanuele: schriftliche Zustimmung der Eltern liegt vor, nur Vorname
+export const story = {
+  overline: "Die Geschichte von Emanuele",
+  headline: "Es ging nie um Mathe.",
+  before: {
+    label: "Vorher",
+    title: "Ein Jahr Mathe-Nachhilfe",
+    text: "Mathe war seine «Schwäche». Zuhause gab es zwar weniger Diskussionen. Aber die Noten blieben knapp genügend, und für das Zeugnis und die Bewerbungen reichte es nicht.",
+  },
+  turn: {
+    label: "Dann",
+    title: "Die Frage: Worin ist er stark?",
+    text: "Die Antwort war Englisch. In drei Monaten haben wir ihn auf die B2-Prüfung vorbereitet. Woche für Woche sah er, dass er besser wird.",
+  },
+  result: {
+    title: "B2 First bestanden. Mit 13 Jahren.",
+    text: "Er hat mit dem angefangen, was er gut kann. Mit dem Erfolg kam das Selbstvertrauen.",
+  },
+};
+
 export type Person = {
   name: string;
   role: string;
@@ -135,7 +175,7 @@ export const about = {
   overline: "Wer wir sind",
   headline: "Wir kennen das Gefühl von innen.",
   teamStory:
-    "Wir alle hatten es in der Schule nicht immer leicht. Unterwegs haben wir gelernt, unsere Stärken zu erkennen und darauf aufzubauen. Dieses Selbstvertrauen trägt uns bis heute.",
+    "Wir alle hatten es in der Schule nicht immer leicht. Unterwegs haben wir gelernt, unsere Stärken zu erkennen und darauf aufzubauen. Dieses Selbstvertrauen trägt uns bis heute, und genau das geben wir Ihrem Kind weiter.",
   teamLabel: "Unser Team",
   team: [
     {

@@ -6,9 +6,9 @@
 export const recognition = {
   headline: "Kommt Ihnen das bekannt vor?",
   signs: [
-    "Nachhilfe, Lehrerwechsel, Verzicht: Sie haben schon alles versucht, und das Zeugnis wird trotzdem nicht besser.",
-    "Jeden Abend Polizist spielen, statt einfach Mama oder Papa zu sein.",
-    "Sie sehen, wie der Funke in Ihrem Kind kleiner wird.",
+    "Bei den Hausaufgaben streiten Sie nur noch. Jeden Abend sind Sie Polizist statt einfach Mama oder Papa.",
+    "Ihr Kind sagt: «Ich bin zu dumm.» Und Sie sehen, wie der Funke in ihm kleiner wird.",
+    "Nachhilfe, Lehrerwechsel, Verzicht: Sie haben schon alles versucht. Geändert hat sich wenig.",
   ],
   answer: [
     "Mehr Nachhilfe ist nicht die Antwort.",
@@ -28,20 +28,20 @@ export const eyeLevel = {
       text: "Immer leisten, die Eltern stolz machen, ständig hören, was nicht gut ist: Das haben wir als Kinder selbst erlebt.",
     },
     {
-      title: "Wir hören Ihrem Kind zu.",
-      text: "Wir nehmen es ernst und finden mit ihm heraus, was es wirklich braucht.",
+      title: "Ihr Kind fühlt sich verstanden.",
+      text: "Wir hören ihm zu und nehmen es ernst. So finden wir mit ihm heraus, was es wirklich braucht.",
     },
     {
-      title: "Wir übersetzen für Sie.",
-      text: "So verstehen Sie, was in Ihrem Kind vorgeht, und finden Worte, die es stärken.",
+      title: "Sie finden die richtigen Worte.",
+      text: "Wir übersetzen für Sie, was in Ihrem Kind vorgeht. So kommt an, was Sie wirklich sagen möchten.",
     },
   ],
 };
 
 export const promise = {
-  overline: "Unser Versprechen",
-  headline: "Hilfe zur Selbsthilfe.",
-  lead: "Wir versprechen keine Noten. Wir arbeiten dafür, dass Ihr Kind wieder strahlt und seinen Weg danach selbst geht.",
+  overline: "Unser Versprechen: Hilfe zur Selbsthilfe",
+  headline: "Ein Kind, das wieder strahlt.",
+  lead: "Dafür arbeiten wir: Ihr Kind kennt seine Stärken, weiss, wie es am besten lernt, und geht seinen Weg selbst. Noten versprechen wir keine.",
   // Echte Blätter aus der Lernbegleitung, von Hand geschrieben, ohne Namen
   notes: {
     title: "So klingt das in den Worten eines Kindes",
@@ -97,11 +97,13 @@ export const promise = {
         },
         {
           before: "Sie wissen nicht, was in ihm vorgeht.",
-          after: "Sie verstehen, was Ihr Kind wirklich braucht.",
+          after:
+            "Sie verstehen, was Ihr Kind braucht, und wissen, wie Sie helfen.",
         },
         {
           before: "Sie erinnern und kontrollieren jeden Tag.",
-          after: "Sie wissen, wie Sie es am besten unterstützen.",
+          after:
+            "Ihr Kind lernt selbständiger, und Sie haben den Abend zurück.",
         },
         {
           before: "Sie machen sich Sorgen um seine Zukunft.",
@@ -114,6 +116,7 @@ export const promise = {
       ],
     },
   ],
+  invite: "Finden Sie in 3 Minuten heraus, was Ihr Kind jetzt braucht.",
   honest: {
     title: "Und wir sind ehrlich.",
     text: "Sind wir nicht die richtige Begleitung für Ihr Kind, sagen wir es Ihnen. Dann empfehlen wir Ihnen jemanden aus unserem Expertennetzwerk.",

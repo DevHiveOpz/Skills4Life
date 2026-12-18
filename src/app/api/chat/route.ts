@@ -18,7 +18,7 @@ const offerFacts = offers.items
 const packageFacts = packages.items
   .map(
     (p) =>
-      `- ${p.name}: ${p.summary} ${p.includes ?? "Enthält:"} ${p.features.join(", ")}.`,
+      `- ${p.name}: ${p.summary} ${p.includes ?? "Enthält:"} ${p.features.map((f) => `${f.name} (${f.benefit})`).join(", ")}.`,
   )
   .join("\n");
 

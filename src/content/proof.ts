@@ -32,8 +32,8 @@ export const proof = {
       author: "Salih T.",
     },
     geschichte: {
-      quote: "niemals aufgebe und positiv denke",
-      author: "Emanuele",
+      quote: "du unglaublich geduldig bist",
+      author: "Patty",
     },
     ansatz: {
       quote: "die mentale Stärkung",

@@ -227,7 +227,7 @@ export function BookingSection() {
             animate={{ opacity: 1, scale: 1 }}
             className="text-center"
           >
-            <Card className="border border-[#E8DCC8] shadow-xl rounded-2xl">
+            <Card className="py-0 border border-[#E8DCC8] shadow-xl rounded-2xl">
               <CardContent className="p-12">
                 <div className="w-20 h-20 mx-auto bg-[#2F3E4E] rounded-2xl flex items-center justify-center mb-6">
                   <CheckCircle size={40} className="text-white" />
@@ -284,7 +284,7 @@ export function BookingSection() {
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                 >
-                  <Card className="border border-[#E8DCC8] shadow-md hover:shadow-lg transition-shadow bg-white rounded-xl">
+                  <Card className="py-0 border border-[#E8DCC8] shadow-md hover:shadow-lg transition-shadow bg-white rounded-xl">
                     <CardContent className="p-4 flex items-center space-x-4">
                       <div className="w-12 h-12 bg-[#2F3E4E] rounded-xl flex items-center justify-center flex-shrink-0">
                         <benefit.icon size={24} className="text-white" />
@@ -332,7 +332,7 @@ export function BookingSection() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="lg:col-span-2"
           >
-            <Card className="border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
+            <Card className="py-0 border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
               <CardContent className="p-6 md:p-8 bg-white">
                 <div className="grid md:grid-cols-2 gap-8">
                   {/* Date Picker */}
