@@ -52,7 +52,7 @@ test.describe("buttons work on every click", () => {
   for (const [href, target] of [
     ["/familien#angebote", "angebote"],
     ["/familien#ansatz", "ansatz"],
-    ["/familien#geschichte", "geschichte"],
+    ["/familien#versprechen", "versprechen"],
     ["/familien#about", "about"],
     ["/familien#standortbestimmung", "standortbestimmung"],
   ]) {
@@ -103,7 +103,7 @@ test.describe("buttons work on every click", () => {
     for (const [label, target] of [
       ["Unser Ansatz", "ansatz"],
       ["Über uns", "about"],
-      ["Situation Ihres Kindes einschätzen", "standortbestimmung"],
+      ["Was braucht mein Kind?", "standortbestimmung"],
       ["Unser Ansatz", "ansatz"],
     ]) {
       await toTop(page);
@@ -168,9 +168,7 @@ test("next step is visible on every page", async ({ page }) => {
     });
   }
   await page.goto("/");
-  await page
-    .getByRole("link", { name: "Situation Ihres Kindes einschätzen" })
-    .click();
+  await page.getByRole("link", { name: "Was braucht mein Kind?" }).click();
   await expect(page).toHaveURL(/\/familien#standortbestimmung$/);
 });
 

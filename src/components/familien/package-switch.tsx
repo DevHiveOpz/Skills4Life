@@ -1,23 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { SegmentedTabs } from "@/components/ui/segmented-tabs";
 import { packages } from "@/content/skills-tuning";
-import { tabAfterKey } from "@/lib/tab-keys";
 import { cn } from "@/lib/utils";
-
-const thumbPosition = [
-  "translate-x-0",
-  "translate-x-full",
-  "translate-x-[200%]",
-];
 
 // Every service with the first package that contains it
 const services = packages.items.flatMap((item, level) =>
-  item.features.map((name) => ({ name, level })),
+  item.features.map((feature) => ({ ...feature, level })),
 );
 
 const recommended = packages.items.findIndex((item) => item.recommended);
@@ -26,62 +20,17 @@ const recommended = packages.items.findIndex((item) => item.recommended);
 // list shows what is added. Starts with the recommendation.
 export function PackageSwitch() {
   const [active, setActive] = useState(recommended);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   return (
     <div className="mx-auto max-w-5xl">
-      <div
-        role="tablist"
-        aria-label={packages.switchLabel}
-        className="relative mx-auto mb-space-4 grid max-w-md grid-cols-3 rounded-pill bg-surface-muted p-space-1"
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-space-1"
-        >
-          <span
-            className={cn(
-              "block h-full w-1/3 rounded-pill bg-primary transition-transform duration-200 motion-reduce:transition-none",
-              thumbPosition[active],
-            )}
-          />
-        </span>
-        {packages.items.map((item, index) => {
-          const selected = index === active;
-          return (
-            <button
-              key={item.name}
-              ref={(element) => {
-                tabRefs.current[index] = element;
-              }}
-              type="button"
-              role="tab"
-              id={`package-tab-${index}`}
-              aria-controls="package-panel"
-              aria-selected={selected}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(index)}
-              onKeyDown={(event) => {
-                const next = tabAfterKey(
-                  event.key,
-                  index,
-                  packages.items.length,
-                );
-                if (next === undefined) return;
-                event.preventDefault();
-                setActive(next);
-                tabRefs.current[next]?.focus({ preventScroll: true });
-              }}
-              className={cn(
-                "relative min-h-touch cursor-pointer rounded-pill text-body font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-                selected ? "text-on-primary" : "text-text",
-              )}
-            >
-              {item.level}
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        label={packages.switchLabel}
+        items={packages.items.map((item) => item.level)}
+        active={active}
+        onChange={setActive}
+        idPrefix="package"
+        panelId="package-panel"
+      />
 
       <div
         role="tabpanel"
@@ -131,7 +80,10 @@ export function PackageSwitch() {
                     <Icon icon={included ? Check : Minus} size={20} />
                   </span>
                   <span>
-                    {service.name}
+                    <span className="block">{service.name}</span>
+                    <span className="block text-small font-normal text-muted">
+                      {service.benefit}
+                    </span>
                     {!included && (
                       <span className="sr-only"> ({packages.notIncluded})</span>
                     )}

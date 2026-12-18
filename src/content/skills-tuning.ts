@@ -15,18 +15,18 @@ export type OfferName = (typeof offerNames)[number];
 
 export const offers = {
   overline: "Skills Tuning",
-  headline: "Wir begleiten Ihr Kind durch die wichtigen Schritte.",
-  lead: "Welcher Schritt steht bei Ihnen an?",
+  headline: "Welcher Schritt steht bei Ihrem Kind an?",
+  lead: "Wir begleiten Ihr Kind durch die wichtigen Schritte, mit einem Anfang und einem Ziel.",
   forLabel: "Für wen",
   startLabel: "Wann starten",
-  cta: "Erstgespräch anfragen",
+  cta: "Erstgespräch buchen",
   items: [
     {
       name: "Skills Tuning Primar",
       station: "Primar",
       stationHint: "5. und 6. Klasse",
       result: "Ihr Kind geht mit Selbstvertrauen in die Sek.",
-      how: "Wir finden seine Stärken, bevor im Januar das wichtige Zeugnis kommt.",
+      how: "Wir finden seine Stärken früh, bevor im Januar das wichtige Zeugnis kommt.",
       audience: "5. und 6. Klasse",
       start: "5. Klasse ab Februar, 6. Klasse ab August",
     },
@@ -35,7 +35,7 @@ export const offers = {
       station: "Sek",
       stationHint: "1. bis 3. Sek",
       result: "Ihr Kind glaubt wieder an sich und bleibt dran.",
-      how: "Wir machen sichtbar, worin es gut ist, und bauen darauf Erfolge.",
+      how: "Wir zeigen ihm, worin es gut ist, und bauen darauf Erfolge. So lohnt es sich wieder, dranzubleiben.",
       audience: "1. bis 3. Sek",
       start: "Ab Februar oder ab August",
     },
@@ -44,7 +44,7 @@ export const offers = {
       station: "Gymi",
       stationHint: "Vor der Aufnahmeprüfung",
       result: "Ihr Kind geht mit Vertrauen statt Angst in die Prüfung.",
-      how: "Wir stärken, was es schon kann, und bereiten es auf den Prüfungstag vor.",
+      how: "Wir stärken, was es schon kann, und bereiten es auf den Prüfungstag vor. So weiss es, was kommt.",
       audience: "Vor der Aufnahmeprüfung ins Gymi, die FMS, HMS oder BMS",
       start: "Ab September",
     },
@@ -53,7 +53,7 @@ export const offers = {
       station: "Lehre",
       stationHint: "Vor dem Lehrabschluss",
       result: "Mit Ruhe und Vertrauen zum Abschluss.",
-      how: "Wir schliessen die Lücken und bauen auf dem auf, was schon da ist.",
+      how: "Wir schliessen die Lücken Schritt für Schritt und bauen auf dem auf, was schon da ist.",
       audience: "Lernende vor dem Lehrabschluss",
       start: "Ab Januar",
     },
@@ -69,7 +69,8 @@ export const offers = {
   }[],
   otherwise: {
     question: "Ihre Situation passt nicht genau?",
-    answer: "Melden Sie sich einfach. Wir sagen Ihnen ehrlich, ob wir passen.",
+    answer:
+      "Melden Sie sich einfach. Wir sagen Ihnen ehrlich, ob wir passen. Wenn nicht, empfehlen wir Ihnen jemanden aus unserem Expertennetzwerk.",
   },
 };
 
@@ -77,7 +78,11 @@ export const offers = {
 // Grundlage: Jahreskalender des Kantons Zürich.
 const seasonalNotes = [
   {
-    months: [12, 1, 2],
+    months: [12, 1],
+    text: "Ende Januar kommt das Zwischenzeugnis. Machen Sie jetzt den ersten Schritt.",
+  },
+  {
+    months: [2],
     text: "Das Zwischenzeugnis macht Ihnen Sorgen? Jetzt ist der richtige Moment für den nächsten Schritt.",
   },
   {
@@ -102,21 +107,35 @@ export function seasonalNote(month: number): string | undefined {
 export const packages = {
   overline: "So begleiten wir",
   headline: "So viel Begleitung, wie Ihr Kind braucht.",
-  lead: "Jede Begleitung hat einen Anfang und ein Ziel. Welches Paket passt, schauen wir im Erstgespräch gemeinsam an.",
+  lead: "Jede Begleitung beginnt bei den Stärken Ihres Kindes und endet mit einem Plan. Welches Paket passt, finden wir im kostenlosen Erstgespräch gemeinsam heraus.",
   switchLabel: "Paket wählen",
   contentLabel: "Das ist dabei",
   notIncluded: "nicht enthalten",
-  cta: { label: "Erstgespräch anfragen", href: "#booking" },
+  cta: { label: "Erstgespräch buchen", href: "#booking" },
   items: [
     {
       name: "Next Level Focus",
       level: "Focus",
-      summary: "Die Basis: Stärken finden und wöchentlich daran arbeiten.",
+      summary:
+        "Die Basis: Ihr Kind entdeckt seine Stärken und seine eigene Art zu lernen.",
       includes: undefined,
       features: [
-        "Standortbestimmung und Stärkenanalyse",
-        "Wöchentliches Coaching",
-        "Abschlussgespräch mit Plan",
+        {
+          name: "Standortbestimmung und Stärkenanalyse",
+          benefit: "Sie sehen, wo Ihr Kind steht und worin es gut ist.",
+        },
+        {
+          name: "Lern-Check und eigene Lernstrategie",
+          benefit: "Ihr Kind weiss, wie es am besten lernt.",
+        },
+        {
+          name: "Wöchentliches Coaching",
+          benefit: "Jede Woche ist jemand da, der an Ihr Kind glaubt.",
+        },
+        {
+          name: "Abschlussgespräch mit Plan",
+          benefit: "Ihr Kind weiss, wie es allein weitergeht.",
+        },
       ],
       recommended: false,
     },
@@ -124,24 +143,43 @@ export const packages = {
       name: "Next Level Plus",
       level: "Plus",
       summary:
-        "Unsere Empfehlung: mit regelmässigen Gesprächen für Kind und Eltern.",
+        "Unsere Empfehlung: Ihr Kind wird gestärkt, und Sie wissen immer, wo es steht.",
       includes: "Alles aus Focus, dazu:",
       features: [
-        "Monatliches Stärken-Gespräch",
-        "Elternbrief nach jeder Etappe",
-        "Prüfungs- oder Gesprächssimulation",
+        {
+          name: "Monatliches Stärken-Gespräch",
+          benefit: "Ihr Kind merkt, was ihm schon gelingt.",
+        },
+        {
+          name: "Elternbrief nach jeder Etappe",
+          benefit: "Sie wissen, was gerade passiert.",
+        },
+        {
+          name: "Prüfungs- oder Gesprächssimulation",
+          benefit: "Der grosse Tag fühlt sich vertraut an.",
+        },
       ],
       recommended: true,
     },
     {
       name: "Next Level Pro",
       level: "Pro",
-      summary: "Die intensive Begleitung vor einem wichtigen Stichtag.",
+      summary:
+        "Vor einem wichtigen Stichtag: mit mehr Zeit und mehr Übung, damit Ruhe einkehrt.",
       includes: "Alles aus Plus, dazu:",
       features: [
-        "Zusätzliche Einheiten vor dem Stichtag",
-        "Intensivwoche in den Ferien",
-        "Gespräche nur für die Eltern",
+        {
+          name: "Zusätzliche Einheiten vor dem Stichtag",
+          benefit: "Mehr Sicherheit, wenn es zählt.",
+        },
+        {
+          name: "Intensivwoche in den Ferien",
+          benefit: "Eine Woche ganz für das eine Ziel.",
+        },
+        {
+          name: "Gespräche nur für die Eltern",
+          benefit: "Zeit für Ihre Fragen und Sorgen.",
+        },
       ],
       recommended: false,
     },
@@ -186,8 +224,8 @@ export const faq = {
               text: "Wir sprechen mit Ihnen und Ihrem Kind. Wir hören zu und erklären Ablauf und Dauer.",
             },
             {
-              title: "Standortbestimmung und Stärkenanalyse",
-              text: "Wo steht Ihr Kind, und worin ist es schon gut?",
+              title: "Standortbestimmung, Stärkenanalyse und Lern-Check",
+              text: "Wo steht Ihr Kind, worin ist es schon gut, und wie lernt es am besten? Daraus entsteht seine eigene Lernstrategie.",
             },
             {
               title: "Begleitung in Etappen",
@@ -200,6 +238,16 @@ export const faq = {
           ],
         },
         {
+          question: "Was verspricht Skills4Life?",
+          answer:
+            "Hilfe zur Selbsthilfe. Ihr Kind soll seine Stärken kennen, wissen, wie es am besten lernt, und wieder Freude daran haben. Und Sie sollen verstehen, was Ihr Kind braucht und wie Sie es stärken können. Noten versprechen wir nicht.",
+        },
+        {
+          question: "Was ist, wenn Skills4Life nicht zu uns passt?",
+          answer:
+            "Dann sagen wir es Ihnen offen. Wir haben ein Expertennetzwerk und empfehlen Ihnen jemanden, der besser helfen kann.",
+        },
+        {
           question: "Wie lange dauert eine Begleitung?",
           answer:
             "Jede Begleitung ist auf Ihr Kind zugeschnitten. Darum besprechen wir die Dauer im Erstgespräch. Sicher ist: Sie hat ein Ende.",
@@ -207,7 +255,7 @@ export const faq = {
         {
           question: "Was kostet eine Begleitung?",
           answer:
-            "Der Preis gilt für die ganze Begleitung, nicht pro Stunde. Wir nennen ihn im Erstgespräch, wenn wir wissen, was Ihr Kind braucht.",
+            "Der Preis gilt für die ganze Begleitung, nicht pro Stunde. Wir nennen ihn im Erstgespräch, wenn wir wissen, was Ihr Kind braucht. So wissen Sie vor dem Start genau, woran Sie sind.",
         },
       ],
     },
@@ -288,6 +336,16 @@ export const faq = {
             "Schauen Sie zuerst auf das, was gelingt, auch ausserhalb der Schule. Ein Kind, das sich etwas zutraut, geht anders an das, was schwerfällt. Im Erstgespräch finden wir gemeinsam heraus, wo Ihr Kind steht und was der nächste Schritt ist.",
         },
         {
+          question: "Welcher Lerntyp ist mein Kind?",
+          answer:
+            "Kinder lernen verschieden, aber feste Lerntypen wie «visuell» oder «auditiv» sind in der Forschung umstritten. Darum stecken wir kein Kind in eine Schublade. Im Lern-Check am Anfang finden wir mit ihm heraus, welche Wege bei ihm wirklich funktionieren. Daraus entsteht seine eigene Lernstrategie.",
+        },
+        {
+          question: "Wie rede ich mit meinem Kind über die Schule?",
+          answer:
+            "Auf Augenhöhe. Fragen Sie zuerst, was gut gelaufen ist, und hören Sie zu, ohne gleich eine Lösung anzubieten. Was für Erwachsene logisch ist, ist es für ein Kind oft noch nicht. Wir helfen Ihnen, Ihr Kind besser zu verstehen und Worte zu finden, die es stärken.",
+        },
+        {
           question: "Bei den Hausaufgaben streiten wir nur noch. Was hilft?",
           answer:
             "Oft hilft es, wenn jemand von aussen das Lernen begleitet. Dann müssen Sie nicht mehr kontrollieren und können wieder einfach Mama oder Papa sein.",
@@ -307,7 +365,7 @@ export const faq = {
   ] satisfies { name: string; items: Question[] }[],
 };
 
-/** All questions in one list, for the chat and for search engines */
+/** All questions in one list, for the chat */
 export const allQuestions: Question[] = faq.topics.flatMap(
   (topic) => topic.items as Question[],
 );

@@ -2,15 +2,15 @@
 
 export const hero = {
   overline: "Skills Tuning für Familien",
-  headline: "Jedes Kind hat Potenzial.",
+  headline: "Damit Ihr Kind wieder an sich glaubt.",
   // Handys zeigen nur den ersten Satz, damit das Video Platz hat
-  leadStart: "Es ist nichts falsch mit Ihrem Kind.",
+  leadStart: "Mehr Freude. Mehr Ruhe zuhause.",
   leadMore:
-    "Mit Skills Tuning finden wir seine Stärken, bauen darauf Erfolge, und sein Selbstvertrauen wächst Schritt für Schritt.",
+    "Jedes Kind hat Potenzial. Wir finden seine Stärken, bauen darauf Erfolge und zeigen ihm, wie es am besten lernt.",
   cta: {
-    label: "Situation Ihres Kindes einschätzen",
+    label: "Was braucht mein Kind?",
     href: "#standortbestimmung",
-    note: "Kostenlos · 3 Minuten",
+    note: "Kostenlos · 3 Minuten · 5,0 auf Google",
   },
   video: {
     src: "/videos/unterricht.mp4",
@@ -93,6 +93,46 @@ export const reviews = {
   },
 };
 
+export const approach = {
+  overline: "So gehen wir vor",
+  headline: "Stärke zuerst. So funktioniert Skills Tuning.",
+  steps: [
+    {
+      title: "Stärken entdecken",
+      text: "Wir finden heraus, worin Ihr Kind schon gut ist. Der Lern-Check zeigt, wie es am besten lernt.",
+    },
+    {
+      title: "Erfolge sichtbar machen",
+      text: "Jede Woche arbeitet ein Coach mit Ihrem Kind, in kleinen Etappen. So sieht es selbst, dass es vorwärtsgeht.",
+    },
+    {
+      title: "Selbstvertrauen wächst",
+      text: "Jetzt traut sich Ihr Kind auch an das, was schwerfällt. Und es geht seinen Weg selbst.",
+    },
+  ],
+  closing: "Von «Ich kann das nicht» zu «Ich glaube an mich».",
+};
+
+// Emanuele: schriftliche Zustimmung der Eltern liegt vor, nur Vorname
+export const story = {
+  overline: "Die Geschichte von Emanuele",
+  headline: "Es ging nie um Mathe.",
+  before: {
+    label: "Vorher",
+    title: "Ein Jahr Mathe-Nachhilfe",
+    text: "Mathe war seine «Schwäche». Zuhause gab es zwar weniger Diskussionen. Aber die Noten blieben knapp genügend, und für das Zeugnis und die Bewerbungen reichte es nicht.",
+  },
+  turn: {
+    label: "Dann",
+    title: "Die Frage: Worin ist er stark?",
+    text: "Die Antwort war Englisch. In drei Monaten haben wir ihn auf die B2-Prüfung vorbereitet. Woche für Woche sah er, dass er besser wird.",
+  },
+  result: {
+    title: "B2 First bestanden. Mit 13 Jahren.",
+    text: "Er hat mit dem angefangen, was er gut kann. Mit dem Erfolg kam das Selbstvertrauen.",
+  },
+};
+
 export type Person = {
   name: string;
   role: string;
@@ -105,20 +145,26 @@ export type Person = {
 export const foundation = {
   overline: "Unser Ansatz",
   headline: "Lernen und Psychologie gehören zusammen.",
-  lead: "Wir glauben: Jedes Kind hat Potenzial. Oft wurde ihm nur zu lange gesagt, was es nicht kann. Wenn ein Kind erlebt, worin es gut ist, beginnt es an sich zu glauben. Und mit diesem Glauben traut es sich auch an das, was schwerfällt.",
+  lead: "Wie ein Kind lernt, hat damit zu tun, wie es über sich denkt. Jedes Kind hat seine eigene Geschichte. Daraus entsteht sein Bild von sich selbst, und das lässt sich verändern. Wir zeigen jedem Kind seine Stärken, erarbeiten mit ihm eine eigene Lernstrategie und begleiten die Eltern dabei.",
   people: [
     {
       name: "Diego",
-      role: "Gründer und Geschäftsführer",
+      role: "Founder, Lerncoaching und Stärkenförderung",
       degree: "B.Sc. in Betriebswirtschaftslehre",
-      text: "«Mir sagte man, ich sei schlecht in Deutsch. Heute unterrichte ich Deutsch. Es lag nicht an mir. Mir fehlte jemand, der meine Stärken sieht. Darum gibt es Skills4Life.»",
+      text: [
+        "Ich habe ständig gehört, worin ich besser werden muss. Mein Blick war immer auf meinen Schwächen. So wächst kein Selbstvertrauen. Erst als ich meine Stärken entdeckt habe, kamen die Erfolge, und mit ihnen das Vertrauen in mich selbst.",
+        "Bis ich 20 war, hing mein Selbstwert an meiner Leistung. Mich davon zu lösen, war das Wertvollste, was ich je gelernt habe. Das möchte ich jedem Kind mitgeben: Es ist wertvoll, so wie es ist.",
+      ],
       image: "/images/team/diego-portraet.jpg",
     },
     {
       name: "Carla",
-      role: "Psychologisches Wissen und Coaching",
+      role: "Co-Founder, Psychologie und Potenzialentwicklung",
       degree: "B.Sc. in Psychologie",
-      text: "Carla bringt das psychologische Wissen ein und führt die monatlichen Stärken-Gespräche. Im Mittelpunkt steht die Frage, was Kinder stärkt und was ihnen Mut macht.",
+      text: [
+        "Ich habe Psychologie studiert und dabei verstanden: Der Mensch entwickelt sich durch seine Erfahrungen und durch die Art, wie er darauf reagiert. Doch was sich entwickelt hat, kann sich auch verändern.",
+        "Ich unterstütze junge Menschen dabei, ihre Stärken zu erkennen, auszubauen und zu echten Fähigkeiten weiterzuentwickeln.",
+      ],
       image: "/images/team/carla.jpg",
     },
   ],
@@ -129,12 +175,12 @@ export const about = {
   overline: "Wer wir sind",
   headline: "Wir kennen das Gefühl von innen.",
   teamStory:
-    "Wir alle hatten es in der Schule nicht immer leicht. Unterwegs haben wir gelernt, unsere Stärken zu erkennen und darauf aufzubauen. Dieses Selbstvertrauen trägt uns bis heute.",
+    "Wir alle hatten es in der Schule nicht immer leicht. Unterwegs haben wir gelernt, unsere Stärken zu erkennen und darauf aufzubauen. Dieses Selbstvertrauen trägt uns bis heute, und genau das geben wir Ihrem Kind weiter.",
   teamLabel: "Unser Team",
   team: [
     {
       name: "Diego Muñiz Baez",
-      role: "Gründer und Geschäftsführer, B.Sc. in Betriebswirtschaftslehre",
+      role: "Founder, B.Sc. in Betriebswirtschaftslehre",
       image: "/images/team/diego.jpg",
     },
     {

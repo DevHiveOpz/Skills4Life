@@ -12,12 +12,12 @@ export const booking = {
     private: { title: "Vertraulich", text: "Ihre Daten sind sicher" },
   },
   agenda: {
-    title: "Was passiert im Gespräch?",
+    title: "Das nehmen Sie aus dem Gespräch mit",
     items: [
-      "Wir lernen Sie und Ihr Kind kennen",
-      "Wir hören zu: Wo steht Ihr Kind gerade?",
-      "Wir erklären Ablauf, Dauer und Preis",
-      "Sie können uns alles fragen",
+      "Ein klares Bild, wo Ihr Kind gerade steht",
+      "Eine ehrliche Antwort, ob wir die Richtigen sind",
+      "Ablauf, Dauer und Preis, ohne Überraschungen",
+      "Antworten auf alle Ihre Fragen",
     ],
   },
   form: {

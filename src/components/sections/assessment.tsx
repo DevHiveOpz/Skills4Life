@@ -27,7 +27,7 @@ import {
   homeworkHelpOptions,
   parentResult,
   subjectOptions,
-  teacherConcernsOptions,
+  familyTalkOptions,
 } from "@/content/assessment";
 
 type UserType = "parent" | "child" | null;
@@ -42,7 +42,7 @@ interface FormData {
   homeworkHelp: string;
   enjoysLearning: string;
   confidence: string;
-  teacherConcerns: string;
+  familyTalk: string;
   struggles: string[];
   feelings: string;
   goals: string;
@@ -67,7 +67,7 @@ export function AssessmentSection() {
     homeworkHelp: "",
     enjoysLearning: "",
     confidence: "",
-    teacherConcerns: "",
+    familyTalk: "",
     struggles: [],
     feelings: "",
     goals: "",
@@ -118,7 +118,7 @@ export function AssessmentSection() {
       case 6:
         return formData.confidence !== "";
       case 7:
-        return formData.teacherConcerns !== "";
+        return formData.familyTalk !== "";
       case 8:
         return formData.struggles.length > 0;
       case 9:
@@ -143,6 +143,9 @@ export function AssessmentSection() {
     const paragraphs = isParent
       ? [
           parentResult.opening,
+          formData.familyTalk === "tense" && parentResult.talkTense,
+          formData.familyTalk === "silent" && parentResult.talkSilent,
+          formData.familyTalk === "open" && parentResult.talkOpen,
           formData.confidence === "insecure" && parentResult.insecure,
           formData.homeworkHelp === "often" && parentResult.often,
           (struggles.includes("evening-stress") ||
@@ -191,7 +194,7 @@ export function AssessmentSection() {
           homeworkHelp: formData.homeworkHelp,
           enjoysLearning: formData.enjoysLearning,
           confidence: formData.confidence,
-          teacherConcerns: formData.teacherConcerns,
+          familyTalk: formData.familyTalk,
           struggles: formData.struggles,
           feelings: formData.feelings,
         }),
@@ -474,17 +477,17 @@ export function AssessmentSection() {
           >
             <div className="text-center mb-6">
               <h3 className="font-headline text-xl text-[#2D2D2D] mb-2">
-                {texts.teachers}
+                {texts.familyTalk}
               </h3>
             </div>
 
             <div className="grid grid-cols-1 gap-3">
-              {teacherConcernsOptions.map((option) => (
+              {familyTalkOptions.map((option) => (
                 <button
                   key={option.id}
-                  onClick={() => updateFormData("teacherConcerns", option.id)}
+                  onClick={() => updateFormData("familyTalk", option.id)}
                   className={`p-4 text-left transition-all flex items-center space-x-3 border rounded-xl ${
-                    formData.teacherConcerns === option.id
+                    formData.familyTalk === option.id
                       ? "bg-[#2F3E4E] text-white border-[#2F3E4E]"
                       : "bg-white text-[#2D2D2D] border-[#E8DCC8] hover:border-[#2F3E4E]"
                   }`}
@@ -704,7 +707,7 @@ export function AssessmentSection() {
                     homeworkHelp: "",
                     enjoysLearning: "",
                     confidence: "",
-                    teacherConcerns: "",
+                    familyTalk: "",
                     struggles: [],
                     feelings: "",
                     goals: "",
@@ -746,7 +749,7 @@ export function AssessmentSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <Card className="border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
+          <Card className="py-0 border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
             <CardContent className="p-8 md:p-12 bg-white">
               {/* Progress Bar */}
               {step > 0 && step < totalSteps && (
