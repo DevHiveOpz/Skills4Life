@@ -51,10 +51,13 @@ export function TypedWords({
     <span
       aria-hidden="true"
       data-typed-words
-      className="block whitespace-nowrap"
+      className="mt-space-2 block whitespace-nowrap"
     >
-      {prefix} {words[state.word].slice(0, state.length)}
-      <span className="ml-space-1 inline-block h-[0.8em] w-0.5 translate-y-[0.06em] bg-on-primary" />
+      {prefix} {/* Like a marker pen: navy on sand, with a gold cursor */}
+      <span className="inline-block rounded-sm bg-bg px-space-2 text-primary">
+        {words[state.word].slice(0, state.length)}
+        <span className="ml-0.5 inline-block h-[0.8em] w-1 translate-y-[0.06em] rounded-pill bg-spark" />
+      </span>
     </span>
   );
 }
