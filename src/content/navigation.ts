@@ -3,8 +3,8 @@ export const navigation = {
   home: "Skills4Life Startseite",
   menuLabel: "Hauptmenü",
   items: [
+    { href: "/familien#versprechen", label: "Versprechen" },
     { href: "/familien#angebote", label: "Angebote" },
-    { href: "/familien#geschichte", label: "Geschichte" },
     { href: "/familien#ansatz", label: "Unser Ansatz" },
     { href: "/familien#about", label: "Über uns" },
     { href: "/familien#fragen", label: "Fragen" },
@@ -14,9 +14,9 @@ export const navigation = {
     /** Phones */
     short: "Einschätzung",
     /** Large screens */
-    medium: "Situation einschätzen",
+    medium: "Was braucht mein Kind?",
     /** Menu on phones and entry page */
-    long: "Situation Ihres Kindes einschätzen",
+    long: "Was braucht mein Kind?",
   },
   openMenu: "Menü öffnen",
 };

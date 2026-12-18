@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       homeworkHelp,
       enjoysLearning,
       confidence,
-      teacherConcerns,
+      familyTalk,
       struggles,
       feelings,
     } = body;
@@ -58,10 +58,10 @@ export async function POST(request: NextRequest) {
       insecure: "Unsicher",
     };
 
-    const teacherLabels: Record<string, string> = {
-      no: "Nein, alles gut",
-      sometimes: "Ab und zu",
-      yes: "Ja, öfters",
+    const familyTalkLabels: Record<string, string> = {
+      open: "Offen, wir hören einander zu",
+      silent: "Kurz, es kommt wenig zurück",
+      tense: "Angespannt, oft gibt es Streit",
     };
 
     const parentStrugglesLabels: Record<string, string> = {
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
             <p style="margin: 5px 0;"><strong>Hilfe beim Lernen:</strong> ${homeworkLabels[homeworkHelp] || homeworkHelp}</p>
             <p style="margin: 5px 0;"><strong>Lernt gerne:</strong> ${learningLabels[enjoysLearning] || enjoysLearning}</p>
             <p style="margin: 5px 0;"><strong>Selbstbewusstsein:</strong> ${confidenceLabels[confidence] || confidence}</p>
-            <p style="margin: 5px 0;"><strong>Lehrer-Bedenken:</strong> ${teacherLabels[teacherConcerns] || teacherConcerns}</p>
+            <p style="margin: 5px 0;"><strong>Gespräche zuhause:</strong> ${familyTalkLabels[familyTalk] || familyTalk}</p>
           </div>
 
           <h2 style="color: #2D2D2D;">Belastungen</h2>

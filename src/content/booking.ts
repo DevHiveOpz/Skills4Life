@@ -17,7 +17,7 @@ export const booking = {
       "Wir lernen Sie und Ihr Kind kennen",
       "Wir hören zu: Wo steht Ihr Kind gerade?",
       "Wir erklären Ablauf, Dauer und Preis",
-      "Sie können uns alles fragen",
+      "Wir sagen ehrlich, ob wir die richtige Begleitung sind",
     ],
   },
   form: {

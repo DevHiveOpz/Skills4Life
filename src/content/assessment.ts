@@ -30,10 +30,10 @@ export const confidenceOptions: Option[] = [
   { id: "insecure", label: "Unsicher" },
 ];
 
-export const teacherConcernsOptions: Option[] = [
-  { id: "no", label: "Nein, alles gut" },
-  { id: "sometimes", label: "Ab und zu" },
-  { id: "yes", label: "Ja, öfters" },
+export const familyTalkOptions: Option[] = [
+  { id: "open", label: "Offen, wir hören einander zu" },
+  { id: "silent", label: "Kurz, es kommt wenig zurück" },
+  { id: "tense", label: "Angespannt, oft gibt es Streit" },
 ];
 
 const parent = {
@@ -56,7 +56,7 @@ const parent = {
   homework: "Wie oft braucht Ihr Kind Hilfe beim Lernen?",
   learning: "Lernt Ihr Kind gerne neue Themen?",
   confidence: "Wie selbstbewusst ist Ihr Kind in der Schule?",
-  teachers: "Haben Lehrpersonen Bedenken geäussert?",
+  familyTalk: "Wie sind Gespräche über die Schule bei Ihnen zuhause?",
   struggles: "Was belastet Sie am meisten?",
   strugglesHint: "Antworten Sie ganz offen. Hier urteilt niemand.",
   contact: "Fast geschafft. Wie erreichen wir Sie?",
@@ -92,7 +92,7 @@ const child: typeof parent = {
   homework: "Wie oft brauchst du Hilfe beim Lernen?",
   learning: "Lernst du gerne neue Themen?",
   confidence: "Wie selbstbewusst fühlst du dich in der Schule?",
-  teachers: "Haben deine Lehrpersonen Bedenken geäussert?",
+  familyTalk: "Wie sind Gespräche über die Schule bei euch zuhause?",
   struggles: "Was nervt dich am meisten?",
   strugglesHint: "Antworte ganz offen. Hier urteilt niemand.",
   contact: "Fast geschafft. Wie erreichen wir dich?",
@@ -110,10 +110,10 @@ const child: typeof parent = {
 
 export const assessmentTexts = {
   overline: "Kostenlose Einschätzung",
-  headline: "Wo steht Ihr Kind gerade?",
+  headline: "Was braucht Ihr Kind wirklich?",
   introTitle: "Schauen wir gemeinsam hin",
   intro:
-    "In wenigen Minuten verstehen wir Ihre Situation besser. Danach erhalten Sie eine erste, ehrliche Einschätzung.",
+    "Sie möchten Ihrem Kind helfen und fragen sich, wie. Finden Sie in 3 Minuten heraus, wo Sie als Familie stehen und was der nächste Schritt sein kann.",
   start: "Jetzt starten",
   who: "Wer füllt die Fragen aus?",
   whoHint: "Damit wir Sie richtig ansprechen",
@@ -134,7 +134,13 @@ export const assessmentTexts = {
 // or exams, no pressure, nothing that sounds like repair.
 export const parentResult = {
   opening:
-    "Danke für Ihre offenen Antworten. Das Wichtigste zuerst: Es ist nichts falsch mit Ihrem Kind.",
+    "Danke für Ihre offenen Antworten. Das Wichtigste zuerst: Sie geben Ihr Bestes, und Ihr Kind auch. Es ist nichts falsch mit ihm.",
+  talkTense:
+    "Gespräche über die Schule werden bei Ihnen schnell angespannt. Sie meinen es gut, und Ihr Kind hört oft trotzdem nur, was fehlt. Ein erster Schritt für heute Abend: Fragen Sie, was gut gelaufen ist, und hören Sie nur zu.",
+  talkSilent:
+    "Ihr Kind erzählt wenig von der Schule. Das heisst nicht, dass es ihm egal ist. Oft schützt es sich. Es hilft, nebenbei zu reden, zum Beispiel beim Kochen oder auf einem Spaziergang, und zuerst nach seinem Tag zu fragen statt nach den Noten.",
+  talkOpen:
+    "Sie können zuhause offen miteinander reden. Das ist eine grosse Stärke Ihrer Familie. Darauf lässt sich gut aufbauen.",
   insecure:
     "Ihr Kind ist in der Schule unsicher. Oft wurde ihm zu lange gesagt, was es nicht kann. Genau da beginnen wir: bei dem, was es schon gut kann.",
   often:
@@ -151,7 +157,7 @@ export const parentResult = {
   subjects: (list: string) =>
     `Sie haben ${list} genannt. Das ist der Anlass. Mit Skills Tuning beginnen wir trotzdem bei den Stärken Ihres Kindes und bauen darauf auf.`,
   closing:
-    "Im kostenlosen Erstgespräch schauen wir mit Ihnen und Ihrem Kind, wo es steht. Danach sagen wir Ihnen ehrlich, ob wir passen.",
+    "Im kostenlosen Erstgespräch schauen wir mit Ihnen und Ihrem Kind, wo es steht. Danach sagen wir Ihnen ehrlich, ob wir passen. Wenn nicht, empfehlen wir Ihnen jemanden aus unserem Expertennetzwerk.",
 };
 
 export const childResult = {

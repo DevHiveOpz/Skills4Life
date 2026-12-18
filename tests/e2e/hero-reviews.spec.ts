@@ -22,7 +22,7 @@ test("hero shows video and button on the first screen", async ({ page }) => {
   await expect(video).toBeInViewport({ ratio: 0.9 });
   await expect(
     page.locator("#hero").getByRole("link", {
-      name: "Situation Ihres Kindes einschätzen",
+      name: "Was braucht mein Kind?",
     }),
   ).toBeInViewport({ ratio: 1 });
 });

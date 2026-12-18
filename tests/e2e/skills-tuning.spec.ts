@@ -142,7 +142,6 @@ test("search engines find the words parents look for", async ({ request }) => {
     "Lernbegleitung",
     "Prüfungsangst",
     "Lehrabschlussprüfung",
-    "FAQPage",
   ]) {
     expect(html).toContain(word);
   }

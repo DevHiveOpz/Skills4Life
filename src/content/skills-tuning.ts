@@ -69,7 +69,8 @@ export const offers = {
   }[],
   otherwise: {
     question: "Ihre Situation passt nicht genau?",
-    answer: "Melden Sie sich einfach. Wir sagen Ihnen ehrlich, ob wir passen.",
+    answer:
+      "Melden Sie sich einfach. Wir sagen Ihnen ehrlich, ob wir passen. Wenn nicht, empfehlen wir Ihnen jemanden aus unserem Expertennetzwerk.",
   },
 };
 
@@ -111,10 +112,12 @@ export const packages = {
     {
       name: "Next Level Focus",
       level: "Focus",
-      summary: "Die Basis: Stärken finden und wöchentlich daran arbeiten.",
+      summary:
+        "Die Basis: Stärken finden, richtig lernen und wöchentlich daran arbeiten.",
       includes: undefined,
       features: [
         "Standortbestimmung und Stärkenanalyse",
+        "Lern-Check und eigene Lernstrategie",
         "Wöchentliches Coaching",
         "Abschlussgespräch mit Plan",
       ],
@@ -186,8 +189,8 @@ export const faq = {
               text: "Wir sprechen mit Ihnen und Ihrem Kind. Wir hören zu und erklären Ablauf und Dauer.",
             },
             {
-              title: "Standortbestimmung und Stärkenanalyse",
-              text: "Wo steht Ihr Kind, und worin ist es schon gut?",
+              title: "Standortbestimmung, Stärkenanalyse und Lern-Check",
+              text: "Wo steht Ihr Kind, worin ist es schon gut, und wie lernt es am besten? Daraus entsteht seine eigene Lernstrategie.",
             },
             {
               title: "Begleitung in Etappen",
@@ -198,6 +201,16 @@ export const faq = {
               text: "Am Ende steht das Ziel, zum Beispiel ein Zeugnis oder eine Prüfung. Danach geht Ihr Kind seinen Weg selbst.",
             },
           ],
+        },
+        {
+          question: "Was verspricht Skills4Life?",
+          answer:
+            "Hilfe zur Selbsthilfe. Ihr Kind soll seine Stärken kennen, wissen, wie es am besten lernt, und wieder Freude daran haben. Und Sie sollen verstehen, was Ihr Kind braucht und wie Sie es stärken können. Noten versprechen wir nicht.",
+        },
+        {
+          question: "Was ist, wenn Skills4Life nicht zu uns passt?",
+          answer:
+            "Dann sagen wir es Ihnen offen. Wir haben ein Expertennetzwerk und empfehlen Ihnen jemanden, der besser helfen kann.",
         },
         {
           question: "Wie lange dauert eine Begleitung?",
@@ -288,6 +301,16 @@ export const faq = {
             "Schauen Sie zuerst auf das, was gelingt, auch ausserhalb der Schule. Ein Kind, das sich etwas zutraut, geht anders an das, was schwerfällt. Im Erstgespräch finden wir gemeinsam heraus, wo Ihr Kind steht und was der nächste Schritt ist.",
         },
         {
+          question: "Welcher Lerntyp ist mein Kind?",
+          answer:
+            "Kinder lernen verschieden, aber feste Lerntypen wie «visuell» oder «auditiv» sind in der Forschung umstritten. Darum stecken wir kein Kind in eine Schublade. Im Lern-Check am Anfang finden wir mit ihm heraus, welche Wege bei ihm wirklich funktionieren. Daraus entsteht seine eigene Lernstrategie.",
+        },
+        {
+          question: "Wie rede ich mit meinem Kind über die Schule?",
+          answer:
+            "Auf Augenhöhe. Fragen Sie zuerst, was gut gelaufen ist, und hören Sie zu, ohne gleich eine Lösung anzubieten. Was für Erwachsene logisch ist, ist es für ein Kind oft noch nicht. Wir helfen Ihnen, Ihr Kind besser zu verstehen und Worte zu finden, die es stärken.",
+        },
+        {
           question: "Bei den Hausaufgaben streiten wir nur noch. Was hilft?",
           answer:
             "Oft hilft es, wenn jemand von aussen das Lernen begleitet. Dann müssen Sie nicht mehr kontrollieren und können wieder einfach Mama oder Papa sein.",
@@ -307,7 +330,7 @@ export const faq = {
   ] satisfies { name: string; items: Question[] }[],
 };
 
-/** All questions in one list, for the chat and for search engines */
+/** All questions in one list, for the chat */
 export const allQuestions: Question[] = faq.topics.flatMap(
   (topic) => topic.items as Question[],
 );

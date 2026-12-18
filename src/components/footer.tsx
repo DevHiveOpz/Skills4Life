@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { openConsentSettings } from "@/lib/analytics";
+import { navigation } from "@/content/navigation";
 import { consent } from "@/content/consent";
 import { Instagram, Linkedin, Phone, Mail, MapPin, Heart } from "lucide-react";
 
@@ -73,7 +74,7 @@ export function Footer() {
                   href="/familien#standortbestimmung"
                   className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors font-semibold"
                 >
-                  Situation Ihres Kindes einschätzen
+                  {navigation.cta.long}
                 </Link>
               </li>
             </ul>

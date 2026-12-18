@@ -2,15 +2,15 @@
 
 export const hero = {
   overline: "Skills Tuning für Familien",
-  headline: "Jedes Kind hat Potenzial.",
+  headline: "Damit Ihr Kind wieder an sich glaubt.",
   // Handys zeigen nur den ersten Satz, damit das Video Platz hat
-  leadStart: "Es ist nichts falsch mit Ihrem Kind.",
+  leadStart: "Jedes Kind hat Potenzial.",
   leadMore:
-    "Mit Skills Tuning finden wir seine Stärken, bauen darauf Erfolge, und sein Selbstvertrauen wächst Schritt für Schritt.",
+    "Mit Skills Tuning entdeckt es seine Stärken, findet seine eigene Art zu lernen und hat wieder Freude daran.",
   cta: {
-    label: "Situation Ihres Kindes einschätzen",
+    label: "Was braucht mein Kind?",
     href: "#standortbestimmung",
-    note: "Kostenlos · 3 Minuten",
+    note: "Kostenlos · 3 Minuten · 5,0 auf Google",
   },
   video: {
     src: "/videos/unterricht.mp4",
@@ -105,20 +105,26 @@ export type Person = {
 export const foundation = {
   overline: "Unser Ansatz",
   headline: "Lernen und Psychologie gehören zusammen.",
-  lead: "Wir glauben: Jedes Kind hat Potenzial. Oft wurde ihm nur zu lange gesagt, was es nicht kann. Wenn ein Kind erlebt, worin es gut ist, beginnt es an sich zu glauben. Und mit diesem Glauben traut es sich auch an das, was schwerfällt.",
+  lead: "Wie ein Kind lernt, hat damit zu tun, wie es über sich denkt. Jedes Kind hat seine eigene Geschichte. Daraus entsteht sein Bild von sich selbst, und das lässt sich verändern. Wir zeigen jedem Kind seine Stärken, erarbeiten mit ihm eine eigene Lernstrategie und begleiten die Eltern dabei.",
   people: [
     {
       name: "Diego",
-      role: "Gründer und Geschäftsführer",
+      role: "Founder, Lerncoaching und Stärkenförderung",
       degree: "B.Sc. in Betriebswirtschaftslehre",
-      text: "«Mir sagte man, ich sei schlecht in Deutsch. Heute unterrichte ich Deutsch. Es lag nicht an mir. Mir fehlte jemand, der meine Stärken sieht. Darum gibt es Skills4Life.»",
+      text: [
+        "Ich habe ständig gehört, worin ich besser werden muss. Mein Blick war immer auf meinen Schwächen. So wächst kein Selbstvertrauen. Erst als ich meine Stärken entdeckt habe, kamen die Erfolge, und mit ihnen das Vertrauen in mich selbst.",
+        "Bis ich 20 war, hing mein Selbstwert an meiner Leistung. Mich davon zu lösen, war das Wertvollste, was ich je gelernt habe. Das möchte ich jedem Kind mitgeben: Es ist wertvoll, so wie es ist.",
+      ],
       image: "/images/team/diego-portraet.jpg",
     },
     {
       name: "Carla",
-      role: "Psychologisches Wissen und Coaching",
+      role: "Co-Founder, Psychologie und Potenzialentwicklung",
       degree: "B.Sc. in Psychologie",
-      text: "Carla bringt das psychologische Wissen ein und führt die monatlichen Stärken-Gespräche. Im Mittelpunkt steht die Frage, was Kinder stärkt und was ihnen Mut macht.",
+      text: [
+        "Ich habe Psychologie studiert und dabei verstanden: Der Mensch entwickelt sich durch seine Erfahrungen und durch die Art, wie er darauf reagiert. Doch was sich entwickelt hat, kann sich auch verändern.",
+        "Ich unterstütze junge Menschen dabei, ihre Stärken zu erkennen, auszubauen und zu echten Fähigkeiten weiterzuentwickeln.",
+      ],
       image: "/images/team/carla.jpg",
     },
   ],
@@ -134,7 +140,7 @@ export const about = {
   team: [
     {
       name: "Diego Muñiz Baez",
-      role: "Gründer und Geschäftsführer, B.Sc. in Betriebswirtschaftslehre",
+      role: "Founder, B.Sc. in Betriebswirtschaftslehre",
       image: "/images/team/diego.jpg",
     },
     {

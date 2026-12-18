@@ -24,10 +24,6 @@ export default {
     emojis: 0,
     hex: 9,
   },
-  "src/components/familien/recognition.tsx": {
-    emojis: 0,
-    hex: 5,
-  },
   "src/components/familien/story.tsx": {
     emojis: 0,
     hex: 13,
