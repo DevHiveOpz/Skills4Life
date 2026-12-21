@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
+import { ScrollRow } from "@/components/ui/scroll-row";
 import { SegmentedTabs } from "@/components/ui/segmented-tabs";
 import { promise } from "@/content/promise";
 import { cn } from "@/lib/utils";
@@ -25,21 +26,27 @@ export function PromiseSwitch() {
         role="tabpanel"
         id="promise-panel"
         aria-labelledby={`promise-tab-${active}`}
-        className="grid rounded-lg bg-bg p-space-4 lg:p-space-5"
+        className="grid grid-cols-1 md:rounded-lg md:bg-bg md:p-space-4 lg:p-space-5"
       >
-        {/* Both views lie on top of each other, so the card keeps its height */}
+        {/* Both views lie on top of each other, so the card keeps its height.
+            On phones each change is a card to swipe, from 768px a list. */}
         {promise.views.map((view, index) => (
-          <ul
+          <ScrollRow
             key={view.label}
+            mobileOnly
+            label={view.label}
+            previousLabel={promise.previous}
+            nextLabel={promise.next}
+            listClassName="md:flex-col md:gap-0 md:divide-y md:divide-muted/30"
             className={cn(
-              "col-start-1 row-start-1 flex flex-col divide-y divide-muted/30 transition-opacity duration-200 motion-reduce:transition-none",
+              "col-start-1 row-start-1 min-w-0 transition-opacity duration-200 motion-reduce:transition-none",
               index === active ? "opacity-100" : "invisible opacity-0",
             )}
           >
             {view.changes.map((change) => (
               <li
                 key={change.after}
-                className="grid gap-space-2 py-space-3 first:pt-0 last:pb-0 md:grid-cols-[2fr_auto_3fr] md:items-center md:gap-space-4"
+                className="relative grid shrink-0 basis-[85%] snap-start content-start gap-space-2 rounded-lg bg-bg p-space-4 md:basis-auto md:grid-cols-[2fr_auto_3fr] md:items-center md:gap-space-4 md:rounded-none md:bg-transparent md:px-0 md:py-space-3 md:first:pt-0 md:last:pb-0"
               >
                 <p className="text-body text-muted">
                   <span className="sr-only">{promise.before}: </span>
@@ -61,7 +68,7 @@ export function PromiseSwitch() {
                 </p>
               </li>
             ))}
-          </ul>
+          </ScrollRow>
         ))}
       </div>
     </div>

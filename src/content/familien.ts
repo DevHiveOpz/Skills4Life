@@ -104,6 +104,10 @@ export const reviews = {
 export const approach = {
   overline: "So gehen wir vor",
   headline: "Stärke zuerst. So funktioniert Skills Tuning.",
+  // Only for screen readers, the steps slide sideways on phones
+  rowLabel: "Drei Schritte",
+  previous: "Vorheriger Schritt",
+  next: "Nächster Schritt",
   steps: [
     {
       title: "Stärken entdecken",

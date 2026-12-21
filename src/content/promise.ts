@@ -9,6 +9,10 @@ export const eyeLevel = {
   lead: "Ihr Kind ist nicht faul. Oft reden Gross und Klein einfach aneinander vorbei. Was für Erwachsene logisch klingt, ist es in seinem Alter noch nicht. Das ist ganz normal.",
   image:
     "Gute Juniorentrainer gehen in die Knie, wenn sie mit einem Kind sprechen. Genau das machen wir.",
+  // Only for screen readers, the points slide sideways on phones
+  rowLabel: "Was wir anders machen",
+  previous: "Vorheriger Punkt",
+  next: "Nächster Punkt",
   points: [
     {
       title: "Wir kennen den Druck.",
@@ -52,6 +56,9 @@ export const promise = {
   switchLabel: "Für wen",
   before: "Heute",
   after: "Danach",
+  // Only for screen readers, the changes slide sideways on phones
+  previous: "Vorherige Veränderung",
+  next: "Nächste Veränderung",
   views: [
     {
       label: "Ihr Kind",
