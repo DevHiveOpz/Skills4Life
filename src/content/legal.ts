@@ -108,20 +108,13 @@ export const datenschutz = {
       ],
     },
     {
-      heading: "6. Chat",
-      blocks: [
-        "Der Chat auf dieser Webseite antwortet automatisch mit künstlicher Intelligenz. Ihre Nachrichten gehen dafür an unseren Dienstleister Anthropic. Wir speichern den Chatverlauf nicht in einer eigenen Datenbank.",
-        "Bitte geben Sie im Chat keine Namen von Kindern, keine Angaben zur Gesundheit und keine anderen vertraulichen Angaben ein. Antworten des Chats können falsch sein.",
-      ],
-    },
-    {
-      heading: "7. Kontakt per E-Mail, Telefon oder WhatsApp",
+      heading: "6. Kontakt per E-Mail, Telefon oder WhatsApp",
       blocks: [
         "Wenn Sie uns kontaktieren, bearbeiten wir Ihre Kontaktangaben und den Inhalt Ihrer Nachricht. Für E-Mails nutzen wir Gmail von Google. Wenn Sie uns über WhatsApp schreiben, gelten zusätzlich die Datenschutzhinweise von WhatsApp.",
       ],
     },
     {
-      heading: "8. Daten von Kindern und Jugendlichen",
+      heading: "7. Daten von Kindern und Jugendlichen",
       blocks: [
         "Unser Angebot richtet sich an Eltern von Kindern und Jugendlichen. Bitte geben Sie nur Angaben zu Ihrem Kind an, die für die Begleitung nötig sind. Angaben zur Gesundheit müssen Sie uns nicht mitteilen.",
         "Kinder und Jugendliche sollten das Formular und die Buchung zusammen mit einem Elternteil nutzen.",
@@ -129,14 +122,14 @@ export const datenschutz = {
       ],
     },
     {
-      heading: "9. Cookies und lokale Speicherung",
+      heading: "8. Cookies und lokale Speicherung",
       blocks: [
         "Ihre Wahl im Cookie-Hinweis speichern wir in Ihrem Browser, damit wir Sie nicht jedes Mal fragen müssen. Diese Speicherung ist für die Webseite nötig.",
         "Statistik-Cookies setzen wir nur, wenn Sie zustimmen. Sie können auch in Ihrem Browser festlegen, dass Cookies blockiert oder gelöscht werden.",
       ],
     },
     {
-      heading: "10. Statistik mit Google Analytics",
+      heading: "9. Statistik mit Google Analytics",
       blocks: [
         "Wenn Sie zustimmen, nutzen wir Google Analytics. So sehen wir, welche Seiten besucht werden und wie die Webseite genutzt wird. Anbieter ist Google. Ohne Ihre Zustimmung wird Google Analytics nicht geladen.",
         "Google Analytics setzt Cookies, die je nach Einstellung bis zu zwei Jahre gespeichert bleiben. Ihre IP-Adresse wird gekürzt, bevor sie weiterverarbeitet wird. Die Daten können in die USA gelangen.",
@@ -144,48 +137,47 @@ export const datenschutz = {
       ],
     },
     {
-      heading: "11. Fotos, Videos und Bewertungen",
+      heading: "10. Fotos, Videos und Bewertungen",
       blocks: [
         "Auf der Webseite zeigen wir Fotos und Videos unseres Teams und unseres Unterrichts. Abgebildete Personen haben dem zugestimmt.",
         "Wir zeigen Auszüge aus öffentlichen Google-Bewertungen. Eltern nennen wir nur mit Vorname und Initiale. Bei Kindern und Jugendlichen nennen wir ohne schriftliche Zustimmung der Eltern keinen Namen. Wer seinen Auszug entfernen lassen möchte, kann uns jederzeit schreiben.",
       ],
     },
     {
-      heading: "12. Unsere Dienstleister",
+      heading: "11. Unsere Dienstleister",
       blocks: [
         "Für diese Webseite arbeiten wir mit folgenden Dienstleistern. Sie bearbeiten Personendaten für die genannten Zwecke:",
         [
           "Netlify (USA): Hosting der Webseite",
           "Resend (USA): Versand von E-Mails aus den Formularen",
           "Google (Irland und USA): Gmail, Google-Kalender und, mit Ihrer Zustimmung, Google Analytics",
-          "Anthropic (USA): künstliche Intelligenz für den Chat",
           "Jitsi Meet: Videogespräche",
         ],
         "Darüber hinaus geben wir Personendaten nur weiter, wenn Sie zustimmen oder wenn das Gesetz uns dazu verpflichtet.",
       ],
     },
     {
-      heading: "13. Bekanntgabe ins Ausland",
+      heading: "12. Bekanntgabe ins Ausland",
       blocks: [
         "Einige Dienstleister bearbeiten Daten ausserhalb der Schweiz, insbesondere in den USA. Dort ist der Datenschutz nicht in jedem Fall gleich hoch wie in der Schweiz.",
         "In solchen Fällen stützen wir uns auf die Regelungen, die das DSG vorsieht. Das sind insbesondere die Zertifizierung unter dem Swiss-U.S. Data Privacy Framework, die Standardvertragsklauseln in den Bedingungen der Anbieter oder Ihre Einwilligung.",
       ],
     },
     {
-      heading: "14. Wie lange wir Daten aufbewahren",
+      heading: "13. Wie lange wir Daten aufbewahren",
       blocks: [
         "Wir bewahren Personendaten nur so lange auf, wie wir sie für den jeweiligen Zweck brauchen. Anfragen, aus denen keine Zusammenarbeit entsteht, löschen wir, sobald sie erledigt sind und wir sie nicht mehr benötigen.",
         "Geschäftsunterlagen wie Rechnungen bewahren wir während der gesetzlichen Frist von zehn Jahren auf.",
       ],
     },
     {
-      heading: "15. Sicherheit",
+      heading: "14. Sicherheit",
       blocks: [
         "Wir schützen Personendaten mit angemessenen technischen und organisatorischen Massnahmen. Die Verbindung zu dieser Webseite ist verschlüsselt. Einen vollständigen Schutz gibt es im Internet aber nicht.",
       ],
     },
     {
-      heading: "16. Ihre Rechte",
+      heading: "15. Ihre Rechte",
       blocks: [
         "Im Rahmen des anwendbaren Rechts haben Sie insbesondere folgende Rechte:",
         [
@@ -201,13 +193,13 @@ export const datenschutz = {
       ],
     },
     {
-      heading: "17. Links zu anderen Angeboten",
+      heading: "16. Links zu anderen Angeboten",
       blocks: [
         "Unsere Webseite verlinkt auf Instagram, LinkedIn, WhatsApp, Google Maps und andere Angebote. Erst wenn Sie einen solchen Link anklicken, gelangen Daten an den jeweiligen Anbieter. Dort gelten dessen Datenschutzbestimmungen.",
       ],
     },
     {
-      heading: "18. Änderungen",
+      heading: "17. Änderungen",
       blocks: [
         "Wir können diese Erklärung anpassen, wenn sich unser Angebot oder das Recht ändert. Es gilt die jeweils auf dieser Webseite veröffentlichte Fassung.",
       ],

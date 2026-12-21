@@ -375,3 +375,6 @@ Bevor du gestalterisch etwas änderst, gehe in dieser Reihenfolge vor und hole n
 3. **CI/CD:** Workflow aus Abschnitt 8 einrichten, Diego bei Branch Protection und Preview-Deployments anleiten.
 4. **Migration:** Startseite Sektion für Sektion auf die neuen Komponenten umbauen, Texte nach `src/content/` verschieben. Je Sektion ein PR.
 5. **Pflichtseiten:** Impressum und Datenschutz als Seiten mit Platzhaltern anlegen und im Footer verlinken.
+- **Kurze Familien-Seite mit Unterseiten** (21. Dezember 2026): /familien zeigt nur Einstieg, Erfolgsgeschichten, «Sie geben Ihr Bestes», Versprechen und eine Liste zum Weiterlesen. Alles andere steht auf eigenen Seiten im Menü: So funktioniert's, Angebote, Unser Ansatz, Über uns, Fragen, Eltern-Check (Texte in `src/content/familien-seiten.ts`). Keine Texte löschen, nur verschieben.
+- **WhatsApp statt Chat** (21. Dezember 2026): Kein Chat mit künstlicher Intelligenz. Unten rechts steht auf jeder Seite ein WhatsApp-Knopf zur Business-Nummer +41 79 841 35 08.
+- **Erstgespräch erst nach dem Eltern-Check** (21. Dezember 2026): Die Buchung erscheint auf /familien/eltern-check erst mit der Kurzanalyse. Alle Knöpfe führen zum Eltern-Check, nicht direkt zur Buchung. Ein direkter Link `/familien/eltern-check#booking` zeigt sie sofort.

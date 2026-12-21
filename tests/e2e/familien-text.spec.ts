@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 // Rule from KONZEPT-MOBIL.md: the mobile redesign changes only how content is
-// shown, never the content. Every text on /familien must still be in the page
+// shown, never the content. Every text of /familien must still be on one of
+// its pages
 // (also when it sits behind "Mehr erfahren" or on a card further along a row).
 // Update the list only when Diego changes a text on purpose:
 //   UPDATE_TEXT=1 npx playwright test familien-text --project=desktop-1440
@@ -18,17 +19,35 @@ const changing = [
   /^\d{4}$/,
 ];
 
+// The Familien page and its subpages (since 21 December 2026) together
+const pages = [
+  "/familien",
+  "/familien/so-funktionierts",
+  "/familien/angebote",
+  "/familien/ansatz",
+  "/familien/ueber-uns",
+  "/familien/fragen",
+  "/familien/eltern-check",
+];
+
 async function textsOf(page: Page) {
-  await page.goto("/familien");
-  return page.locator("main").evaluate((main) => {
-    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-    const found = new Set<string>();
-    while (walker.nextNode()) {
-      const text = walker.currentNode.textContent!.replace(/\s+/g, " ").trim();
-      if (text.length >= 3) found.add(text);
-    }
-    return [...found];
-  });
+  const found = new Set<string>();
+  for (const path of pages) {
+    await page.goto(path);
+    const texts = await page.locator("main").evaluate((main) => {
+      const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      const list: string[] = [];
+      while (walker.nextNode()) {
+        const text = walker.currentNode
+          .textContent!.replace(/\s+/g, " ")
+          .trim();
+        if (text.length >= 3) list.push(text);
+      }
+      return list;
+    });
+    texts.forEach((text) => found.add(text));
+  }
+  return [...found];
 }
 
 test.beforeEach(async ({ page }) => {
@@ -37,7 +56,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test("no text on the Familien page is lost", async ({ page }) => {
+test("no text of the Familien pages is lost", async ({ page }) => {
   const texts = await textsOf(page);
 
   if (process.env.UPDATE_TEXT) {

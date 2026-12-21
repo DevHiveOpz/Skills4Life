@@ -21,7 +21,7 @@ function currentSection(): SectionId | undefined {
 }
 
 // A parent's voice and the next step, in view while scrolling. The voice
-// changes with the section. Sits next to the chat button.
+// changes with the section. Sits next to the WhatsApp button.
 export function ProofBar() {
   const [visible, setVisible] = useState(false);
   const [section, setSection] = useState<SectionId>("augenhoehe");

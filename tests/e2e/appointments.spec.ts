@@ -40,7 +40,7 @@ test.describe("in a browser in Zurich", () => {
       asked = new URL(route.request().url()).searchParams.get("date") ?? "";
       return route.fulfill({ json: { slots: [] } });
     });
-    await page.goto("/familien");
+    await page.goto("/familien/eltern-check#booking");
     const section = page.locator("#booking");
     await section.getByRole("button", { name: "Nächster Monat" }).click();
     const title = await section

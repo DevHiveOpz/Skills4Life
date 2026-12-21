@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { booking } from "@/content/booking";
 import { offerNames } from "@/content/skills-tuning";
-import { onOfferChosen } from "@/lib/offer-choice";
 import { toDay } from "@/lib/zurich-time";
 
 interface TimeSlot {
@@ -85,12 +84,6 @@ export function BookingSection() {
     offer: "",
     message: "",
   });
-
-  // A click on one of the offers selects it here
-  useEffect(
-    () => onOfferChosen((offer) => setFormData((prev) => ({ ...prev, offer }))),
-    [],
-  );
 
   // Fetch available slots when date is selected
   useEffect(() => {

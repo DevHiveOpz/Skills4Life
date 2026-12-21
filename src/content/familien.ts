@@ -1,3 +1,4 @@
+import { checkHref } from "@/content/familien-seiten";
 // Texts for the page /familien. Change wording here, not in the components.
 
 export const hero = {
@@ -17,7 +18,7 @@ export const hero = {
     "Jedes Kind hat Potenzial. Wir finden seine Stärken, bauen darauf Erfolge und zeigen ihm, wie es am besten lernt.",
   cta: {
     label: "Kommt Ihre Hilfe bei Ihrem Kind an?",
-    href: "#standortbestimmung",
+    href: checkHref,
     note: "Kostenlos · 3 Minuten · 5,0 auf Google",
   },
   video: {
