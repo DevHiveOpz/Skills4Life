@@ -5,83 +5,68 @@ const denyConsent = (page: Page) =>
     localStorage.setItem("s4l-consent-analytics", "denied"),
   );
 
-const toTop = (page: Page) =>
-  page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+const check = "/familien/eltern-check";
 
-async function expectInView(page: Page, target: string) {
-  await expect
-    .poll(
-      () =>
-        page.evaluate((id) => {
-          const top = document.getElementById(id)?.getBoundingClientRect().top;
-          return top === undefined ? 9999 : Math.abs(Math.round(top - 80));
-        }, target),
-      { timeout: 8_000 },
-    )
-    .toBeLessThan(120);
-}
-
-// Each button must work again and again, not only on the first click
-async function clickRepeatedly(
+// Each link must work again and again, not only on the first click
+async function followRepeatedly(
   page: Page,
-  button: () => Locator,
+  start: string,
+  link: () => Locator,
   target: string,
 ) {
   for (let round = 1; round <= 3; round += 1) {
-    await toTop(page);
-    await page.waitForTimeout(150);
-    await button().click();
-    await expectInView(page, target);
+    await page.goto(start);
+    await link().click();
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
   }
 }
 
 test.describe("buttons work on every click", () => {
   test.beforeEach(async ({ page }) => {
     await denyConsent(page);
-    await page.goto("/familien");
   });
 
-  test("hero button", async ({ page }) => {
-    await clickRepeatedly(
+  test("hero button leads to the Eltern-Check", async ({ page }) => {
+    await followRepeatedly(
       page,
-      () => page.locator("#hero a[href*='standortbestimmung']"),
-      "standortbestimmung",
+      "/familien",
+      () => page.locator(`#hero a[href='${check}']`),
+      check,
     );
+    await expect(page.locator("#standortbestimmung")).toBeVisible();
   });
 
-  for (const [href, target] of [
-    ["/familien#angebote", "angebote"],
-    ["/familien#ansatz", "ansatz"],
-    ["/familien#versprechen", "versprechen"],
-    ["/familien#about", "about"],
-    ["/familien#standortbestimmung", "standortbestimmung"],
+  for (const [href, label] of [
+    ["/familien/so-funktionierts", "So funktioniert's"],
+    ["/familien/angebote", "Angebote"],
+    ["/familien/ansatz", "Unser Ansatz"],
+    ["/familien/ueber-uns", "Über uns"],
+    ["/familien/fragen", "Fragen"],
+    ["/familien", "Familien"],
   ]) {
-    test(`header link to ${target}`, async ({ page, isMobile }) => {
+    test(`header link to ${label}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "Desktop header");
-      await clickRepeatedly(
+      await followRepeatedly(
         page,
-        () => page.locator(`header a[href="${href}"]`).first(),
-        target,
+        "/familien/angebote",
+        () => page.locator(`header nav a[href="${href}"]`),
+        href,
       );
+      await expect(page.locator("h1")).toHaveCount(1);
     });
   }
 
   test("footer link", async ({ page }) => {
-    for (let round = 1; round <= 3; round += 1) {
-      await page.evaluate(() =>
-        window.scrollTo({
-          top: document.body.scrollHeight,
-          behavior: "instant",
-        }),
-      );
-      await page
-        .locator("footer a[href='/familien#standortbestimmung']")
-        .click();
-      await expectInView(page, "standortbestimmung");
-    }
+    await followRepeatedly(
+      page,
+      "/familien",
+      () => page.locator(`footer a[href='${check}']`),
+      check,
+    );
   });
 
   test("next step stays visible while scrolling", async ({ page }) => {
+    await page.goto("/familien");
     const button = page.locator("[data-header-cta]");
     const height = await page.evaluate(() => document.body.scrollHeight);
     for (const part of [0, 0.25, 0.5, 0.75, 1]) {
@@ -91,34 +76,48 @@ test.describe("buttons work on every click", () => {
       );
       await expect(button).toBeInViewport({ ratio: 1 });
     }
-    for (let round = 1; round <= 3; round += 1) {
-      await toTop(page);
-      await button.click();
-      await expectInView(page, "standortbestimmung");
-    }
+    await followRepeatedly(page, "/familien/fragen", () => button, check);
   });
 
   test("phone menu links", async ({ page, isMobile }) => {
     test.skip(!isMobile, "Phones only");
+    await page.goto("/familien");
     for (const [label, target] of [
-      ["Unser Ansatz", "ansatz"],
-      ["Über uns", "about"],
-      ["Kommt Ihre Hilfe bei Ihrem Kind an?", "standortbestimmung"],
-      ["Unser Ansatz", "ansatz"],
+      ["Unser Ansatz", "/familien/ansatz"],
+      ["Über uns", "/familien/ueber-uns"],
+      ["Kommt Ihre Hilfe bei Ihrem Kind an?", check],
+      ["Familien", "/familien"],
     ]) {
-      await toTop(page);
       await page.getByRole("button", { name: "Menü öffnen" }).click();
-      await page.getByRole("dialog").getByRole("link", { name: label }).click();
+      await page
+        .getByRole("dialog")
+        .getByRole("link", { name: label, exact: true })
+        .click();
       await expect(page.getByRole("dialog")).toHaveCount(0);
-      await expectInView(page, target);
+      await expect(page).toHaveURL(new RegExp(`${target}$`));
     }
     await page.getByRole("button", { name: "Menü öffnen" }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 
+  test("every subpage leads on to the next one", async ({ page }) => {
+    await page.goto("/familien/so-funktionierts");
+    for (const next of [
+      "/familien/angebote",
+      "/familien/ansatz",
+      "/familien/ueber-uns",
+      "/familien/fragen",
+      "/familien/so-funktionierts",
+    ]) {
+      await page.getByRole("link", { name: /^Weiterlesen/ }).click();
+      await expect(page).toHaveURL(new RegExp(`${next}$`));
+    }
+  });
+
   test("assessment can be started, left and started again", async ({
     page,
   }) => {
+    await page.goto(check);
     const section = page.locator("#standortbestimmung");
     for (let round = 1; round <= 3; round += 1) {
       await section.getByRole("button", { name: "Jetzt starten" }).click();
@@ -129,9 +128,19 @@ test.describe("buttons work on every click", () => {
     }
   });
 
+  test("booking is hidden until the result, a direct link shows it", async ({
+    page,
+  }) => {
+    await page.goto(check);
+    await expect(page.locator("#booking")).toBeHidden();
+    await page.goto(`${check}#booking`);
+    await expect(page.locator("#booking")).toBeVisible();
+  });
+
   test("booking calendar changes month in both directions", async ({
     page,
   }) => {
+    await page.goto(`${check}#booking`);
     const section = page.locator("#booking");
     const month = section.getByText(/\b20\d\d\b/).first();
     const first = await month.innerText();
@@ -142,6 +151,7 @@ test.describe("buttons work on every click", () => {
   });
 
   test("large reviews can be clicked through in a circle", async ({ page }) => {
+    await page.goto("/familien/ueber-uns");
     const section = page.locator("#stimmen");
     const next = section.getByRole("button", { name: "Nächste Stimme zeigen" });
     for (const expected of ["2 von 3", "3 von 3", "1 von 3", "2 von 3"]) {
@@ -150,18 +160,32 @@ test.describe("buttons work on every click", () => {
     }
   });
 
-  test("chat opens and closes repeatedly", async ({ page }) => {
-    for (let round = 1; round <= 3; round += 1) {
-      await page.locator("[data-chat-trigger]").click();
-      await page.getByRole("button", { name: "Chat schliessen" }).click();
-      await expect(page.locator("[data-chat-trigger]")).toBeVisible();
+  test("WhatsApp button leads to the business number", async ({ page }) => {
+    for (const path of ["/familien", "/familien/angebote", "/impressum"]) {
+      await page.goto(path);
+      const button = page.locator("[data-whatsapp]");
+      await expect(button).toBeInViewport();
+      await expect(button).toHaveAttribute(
+        "href",
+        /^https:\/\/wa\.me\/41798413508\?text=/,
+      );
     }
   });
 });
 
 test("next step is visible on every page", async ({ page }) => {
   await denyConsent(page);
-  for (const path of ["/schulen", "/vereine", "/impressum", "/datenschutz"]) {
+  for (const path of [
+    "/familien/so-funktionierts",
+    "/familien/angebote",
+    "/familien/ansatz",
+    "/familien/ueber-uns",
+    "/familien/fragen",
+    "/schulen",
+    "/vereine",
+    "/impressum",
+    "/datenschutz",
+  ]) {
     await page.goto(path);
     await expect(page.locator("[data-header-cta]")).toBeInViewport({
       ratio: 1,
@@ -171,15 +195,21 @@ test("next step is visible on every page", async ({ page }) => {
   await page
     .getByRole("link", { name: "Kommt Ihre Hilfe bei Ihrem Kind an?" })
     .click();
-  await expect(page).toHaveURL(/\/familien#standortbestimmung$/);
+  await expect(page).toHaveURL(new RegExp(`${check}$`));
 });
 
-test("links from another page land on the right section", async ({ page }) => {
+test("old links to sections land on the new pages", async ({ page }) => {
   await denyConsent(page);
-  await page.goto("/impressum");
-  await page.locator("footer a[href='/familien#standortbestimmung']").click();
-  await expect(page).toHaveURL(/\/familien#standortbestimmung$/);
-  await expectInView(page, "standortbestimmung");
+  for (const [old, target] of [
+    ["/familien#angebote", "/familien/angebote"],
+    ["/familien#fragen", "/familien/fragen"],
+    ["/familien#standortbestimmung", check],
+    ["/familien#booking", `${check}#booking`],
+  ]) {
+    await page.goto(old);
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
+  }
+  await expect(page.locator("#booking")).toBeVisible();
 });
 
 test("all internal links lead to an existing page", async ({
@@ -191,6 +221,12 @@ test("all internal links lead to an existing page", async ({
   for (const start of [
     "/",
     "/familien",
+    "/familien/so-funktionierts",
+    "/familien/angebote",
+    "/familien/ansatz",
+    "/familien/ueber-uns",
+    "/familien/fragen",
+    "/familien/eltern-check",
     "/schulen",
     "/vereine",
     "/impressum",
@@ -217,7 +253,8 @@ test("assessment keeps the answers when sending fails and can be resent", async 
   await page.route("**/api/leads", (route) =>
     route.fulfill({ status, json: { success: status === 200 } }),
   );
-  await page.goto("/familien");
+  await page.goto(check);
+  await expect(page.locator("#booking")).toBeHidden();
 
   const section = page.locator("#standortbestimmung");
   await section.getByRole("button", { name: "Jetzt starten" }).click();
@@ -256,4 +293,6 @@ test("assessment keeps the answers when sending fails and can be resent", async 
   await send.click();
   await expect(section.getByRole("alert")).toHaveCount(0);
   await expect(send).toHaveCount(0);
+  // Only now the booking appears
+  await expect(page.locator("#booking")).toBeVisible();
 });

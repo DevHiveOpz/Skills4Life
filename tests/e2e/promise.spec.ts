@@ -25,11 +25,13 @@ test("the promise switches between child and parents", async ({ page }) => {
 test("a parent's voice follows and leads to the assessment", async ({
   page,
 }) => {
-  await page.goto("/familien");
-  const bar = page.locator("[data-proof-bar]");
-  await expect(bar).toHaveCSS("opacity", "0");
-
-  for (const id of ["versprechen", "angebote", "ansatz"] as const) {
+  for (const [path, id] of [
+    ["/familien", "versprechen"],
+    ["/familien/angebote", "angebote"],
+    ["/familien/ansatz", "ansatz"],
+  ] as const) {
+    await page.goto(path);
+    const bar = page.locator("[data-proof-bar]");
     await page.evaluate((target) => {
       document
         .getElementById(target)!
@@ -37,15 +39,18 @@ test("a parent's voice follows and leads to the assessment", async ({
     }, id);
     await expect(bar).toHaveCSS("opacity", "1");
     await expect(bar).toContainText(proof.voices[id].quote);
-    // Never under the chat button
+    // Never under the WhatsApp button
     const barBox = (await bar.boundingBox())!;
-    const chat = (await page.locator("[data-chat-trigger]").boundingBox())!;
-    expect(barBox.x + barBox.width).toBeLessThanOrEqual(chat.x);
+    const whatsapp = (await page.locator("[data-whatsapp]").boundingBox())!;
+    expect(
+      barBox.x + barBox.width <= whatsapp.x ||
+        barBox.y + barBox.height <= whatsapp.y,
+    ).toBe(true);
   }
 
-  await bar.click();
+  await page.locator("[data-proof-bar]").click();
+  await expect(page).toHaveURL(/\/familien\/eltern-check$/);
   await expect(page.locator("#standortbestimmung")).toBeInViewport();
-  await expect(bar).toHaveCSS("opacity", "0");
 });
 
 test("every voice is a literal part of a real review", () => {

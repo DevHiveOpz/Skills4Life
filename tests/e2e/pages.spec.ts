@@ -4,6 +4,12 @@ import AxeBuilder from "@axe-core/playwright";
 const pages = [
   { path: "/", name: "startseite" },
   { path: "/familien", name: "familien" },
+  { path: "/familien/so-funktionierts", name: "so-funktionierts" },
+  { path: "/familien/angebote", name: "angebote" },
+  { path: "/familien/ansatz", name: "ansatz" },
+  { path: "/familien/ueber-uns", name: "ueber-uns" },
+  { path: "/familien/fragen", name: "fragen" },
+  { path: "/familien/eltern-check", name: "eltern-check" },
   { path: "/schulen", name: "schulen" },
   { path: "/vereine", name: "vereine" },
   { path: "/impressum", name: "impressum" },

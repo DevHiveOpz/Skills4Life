@@ -44,7 +44,7 @@ test("review row moves by itself and stops on hover", async ({
 });
 
 test("large reviews change only when clicked", async ({ page }) => {
-  await page.goto("/familien");
+  await page.goto("/familien/ueber-uns");
   const section = page.locator("#stimmen");
   await section.scrollIntoViewIfNeeded();
 

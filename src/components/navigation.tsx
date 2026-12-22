@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, Phone } from "lucide-react";
+import { ArrowRight, Menu, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { whatsappHref } from "@/components/whatsapp-button";
 import { navigation } from "@/content/navigation";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -110,6 +111,16 @@ export function Navigation() {
                       <span>{navigation.cta.long}</span>
                       <Icon icon={ArrowRight} size={20} />
                     </Link>
+                  </Button>
+                  <Button asChild variant="secondary">
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon icon={MessageCircle} size={20} />
+                      <span>{navigation.whatsapp.long}</span>
+                    </a>
                   </Button>
                   <Button asChild variant="secondary">
                     <a href={`tel:${site.phone.replaceAll(" ", "")}`}>

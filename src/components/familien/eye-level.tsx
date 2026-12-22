@@ -1,6 +1,7 @@
 import { Ear, HeartHandshake, MessagesSquare } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Icon } from "@/components/ui/icon";
+import { ScrollRow } from "@/components/ui/scroll-row";
 import { eyeLevel } from "@/content/promise";
 
 const icons = [HeartHandshake, Ear, MessagesSquare];
@@ -9,7 +10,7 @@ const icons = [HeartHandshake, Ear, MessagesSquare];
 export function FamilienEyeLevel() {
   return (
     <Section id="augenhoehe" tone="primary">
-      <div className="grid gap-space-6 lg:grid-cols-2 lg:items-center">
+      <div className="grid grid-cols-1 gap-space-6 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="mb-space-3 text-overline uppercase">
             {eyeLevel.overline}
@@ -28,9 +29,18 @@ export function FamilienEyeLevel() {
             {eyeLevel.image}
           </p>
         </div>
-        <ul className="flex flex-col gap-space-4">
+        <ScrollRow
+          mobileOnly
+          label={eyeLevel.rowLabel}
+          previousLabel={eyeLevel.previous}
+          nextLabel={eyeLevel.next}
+          listClassName="md:flex-col"
+        >
           {eyeLevel.points.map((point, index) => (
-            <li key={point.title} className="flex gap-space-3">
+            <li
+              key={point.title}
+              className="flex shrink-0 basis-[85%] snap-start gap-space-3 rounded-lg border border-on-primary/30 p-space-4 md:basis-auto md:rounded-none md:border-0 md:p-0"
+            >
               <span className="flex size-touch shrink-0 items-center justify-center rounded-pill border border-on-primary">
                 <Icon icon={icons[index]} />
               </span>
@@ -40,7 +50,7 @@ export function FamilienEyeLevel() {
               </div>
             </li>
           ))}
-        </ul>
+        </ScrollRow>
       </div>
     </Section>
   );

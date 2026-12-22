@@ -1,11 +1,23 @@
 "use client";
+import { checkHref, familienHref } from "@/content/familien-seiten";
 
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { openConsentSettings } from "@/lib/analytics";
 import { navigation } from "@/content/navigation";
 import { consent } from "@/content/consent";
-import { Instagram, Linkedin, Phone, Mail, MapPin, Heart } from "lucide-react";
+import {
+  Instagram,
+  Linkedin,
+  Phone,
+  Mail,
+  MapPin,
+  Heart,
+  MessageCircle,
+} from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+import { whatsappHref } from "@/components/whatsapp-button";
+import { site } from "@/lib/site";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -55,7 +67,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/familien#angebote"
+                  href={familienHref("angebote")}
                   className="text-muted transition-colors hover:text-primary"
                 >
                   Angebote
@@ -63,7 +75,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/familien#fragen"
+                  href={familienHref("fragen")}
                   className="text-muted transition-colors hover:text-primary"
                 >
                   Häufige Fragen
@@ -71,7 +83,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/familien#standortbestimmung"
+                  href={checkHref}
                   className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors font-semibold"
                 >
                   {navigation.cta.long}
@@ -92,6 +104,17 @@ export function Footer() {
                 >
                   +41 78 405 38 30
                 </Link>
+              </li>
+              <li className="flex items-center gap-space-3">
+                <Icon icon={MessageCircle} size={20} className="text-primary" />
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted transition-colors hover:text-primary"
+                >
+                  WhatsApp {site.whatsapp.display}
+                </a>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail size={18} className="text-[#2F3E4E]" />

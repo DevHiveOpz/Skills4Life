@@ -7,56 +7,18 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test("an offer is selected in the booking form after a click", async ({
-  page,
-}) => {
-  await page.route("**/api/calendar/available-slots**", (route) =>
-    route.fulfill({
-      json: {
-        slots: [
-          {
-            start: "2030-01-02T07:00:00.000Z",
-            end: "2030-01-02T08:30:00.000Z",
-            time: "08:00",
-          },
-        ],
-      },
-    }),
-  );
-  let sent: Record<string, string> = {};
-  await page.route("**/api/calendar/book", (route) => {
-    sent = route.request().postDataJSON();
-    return route.fulfill({ json: { success: true } });
-  });
-
-  await page.goto("/familien");
+// Decision by Diego, 21 December 2026: booking comes after the Eltern-Check
+test("an offer leads to the Eltern-Check", async ({ page }) => {
+  await page.goto("/familien/angebote");
   const offers = page.locator("#angebote");
   await offers.getByRole("tab", { name: /Gymi/ }).click();
   await offers.getByRole("link", { name: "zu Skills Tuning Gymi" }).click();
-
-  const booking = page.locator("#booking");
-  await expect(booking).toBeInViewport();
-  await booking.getByRole("button", { name: "Nächster Monat" }).click();
-  await booking
-    .locator("button:enabled")
-    .filter({ hasText: /^(2|3)$/ })
-    .first()
-    .click();
-  await booking.getByRole("button", { name: "08:00" }).click();
-  await expect(booking.getByLabel(/Um welchen Schritt/)).toHaveValue(
-    "Skills Tuning Gymi",
-  );
-
-  await booking.getByLabel(/^Name/).fill("Test");
-  await booking.getByLabel(/^E-Mail/).fill("test@example.com");
-  await booking.getByLabel(/^Telefon/).fill("0781234567");
-  await booking.getByRole("button", { name: "Erstgespräch buchen" }).click();
-  await expect(booking.getByText("Ihr Termin ist gebucht")).toBeVisible();
-  expect(sent.offer).toBe("Skills Tuning Gymi");
+  await expect(page).toHaveURL(/\/familien\/eltern-check$/);
+  await expect(page.locator("#standortbestimmung")).toBeVisible();
 });
 
 test("offers: stations and swiping stay in step", async ({ page }) => {
-  await page.goto("/familien");
+  await page.goto("/familien/angebote");
   const offers = page.locator("#angebote");
   await offers.scrollIntoViewIfNeeded();
   const tab = (name: RegExp) => offers.getByRole("tab", { name });
@@ -92,7 +54,7 @@ test("offers: stations and swiping stay in step", async ({ page }) => {
 });
 
 test("packages: the switch adds services step by step", async ({ page }) => {
-  await page.goto("/familien");
+  await page.goto("/familien/angebote");
   const section = page.locator("#pakete");
   const missing = section.getByText("(nicht enthalten)");
 
@@ -120,7 +82,7 @@ test("packages: the switch adds services step by step", async ({ page }) => {
 });
 
 test("questions: topics, opening and closing", async ({ page }) => {
-  await page.goto("/familien");
+  await page.goto("/familien/fragen");
   const faq = page.locator("#fragen");
   const question = faq.getByText("Ist Skills Tuning Nachhilfe?");
   const answer = faq.getByText("Wir machen die Stärke stark.");
@@ -134,7 +96,7 @@ test("questions: topics, opening and closing", async ({ page }) => {
 });
 
 test("search engines find the words parents look for", async ({ request }) => {
-  const html = await (await request.get("/familien")).text();
+  const html = await (await request.get("/familien/fragen")).text();
   for (const word of [
     "Nachhilfe in Mathe",
     "Gymivorbereitung in Zürich",
@@ -151,7 +113,16 @@ test("search engines find the words parents look for", async ({ request }) => {
 test("no prices, internal words or «du» to parents on the pages", async ({
   page,
 }) => {
-  for (const path of ["/", "/familien"]) {
+  for (const path of [
+    "/",
+    "/familien",
+    "/familien/so-funktionierts",
+    "/familien/angebote",
+    "/familien/ansatz",
+    "/familien/ueber-uns",
+    "/familien/fragen",
+    "/familien/eltern-check",
+  ]) {
     await page.goto(path);
     const text = await page.locator("body").evaluate((body) => {
       // Reviews are quotes and stay as they were written

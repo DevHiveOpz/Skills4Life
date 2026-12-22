@@ -2,22 +2,11 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { FamilienHero } from "@/components/familien/hero";
 import { FamilienReviewsStrip } from "@/components/familien/reviews-strip";
-import { FamilienReviewsSpotlight } from "@/components/familien/reviews-spotlight";
 import { FamilienEyeLevel } from "@/components/familien/eye-level";
 import { FamilienPromise } from "@/components/familien/promise";
-import { FamilienApproach } from "@/components/familien/approach";
-import { FamilienOffers } from "@/components/familien/offers";
-import { FamilienPackages } from "@/components/familien/packages";
-import { FamilienStory } from "@/components/familien/story";
-import { FamilienFoundation } from "@/components/familien/foundation";
-import { FamilienAbout } from "@/components/familien/about";
-import { FamilienFaq } from "@/components/familien/faq";
+import { FamilienExplore } from "@/components/familien/explore";
+import { LegacyAnchors } from "@/components/familien/legacy-anchors";
 import { ProofBar } from "@/components/familien/proof-bar";
-import { AssessmentSection } from "@/components/sections/assessment";
-import { BookingSection } from "@/components/sections/booking";
-
-// Once a day, because the note above the offers depends on the season
-export const revalidate = 86400;
 
 export const metadata: Metadata = pageMetadata({
   title: "Skills Tuning für Familien | Primar, Sek, Gymi, Lehre",
@@ -26,6 +15,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/familien",
 });
 
+// Short on purpose: what changes for the child, then the way to the details.
+// Everything else has its own page below /familien (familien-seiten.ts).
 export default function FamilienPage() {
   return (
     <>
@@ -33,17 +24,9 @@ export default function FamilienPage() {
       <FamilienReviewsStrip />
       <FamilienEyeLevel />
       <FamilienPromise />
-      <FamilienApproach />
-      <FamilienOffers />
-      <FamilienPackages />
-      <FamilienStory />
-      <FamilienFoundation />
-      <FamilienAbout />
-      <FamilienReviewsSpotlight />
-      <FamilienFaq />
-      <AssessmentSection />
-      <BookingSection />
+      <FamilienExplore />
       <ProofBar />
+      <LegacyAnchors />
     </>
   );
 }

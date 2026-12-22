@@ -1,5 +1,6 @@
 import { Section } from "@/components/layout/section";
 import { Card } from "@/components/ui/card";
+import { ScrollRow } from "@/components/ui/scroll-row";
 import { approach } from "@/content/familien";
 
 export function FamilienApproach() {
@@ -12,9 +13,17 @@ export function FamilienApproach() {
         <h2 className="text-h2 text-text">{approach.headline}</h2>
       </div>
 
-      <ol className="mx-auto grid max-w-5xl gap-space-3 md:grid-cols-3 md:gap-space-4">
+      <ScrollRow
+        mobileOnly
+        ordered
+        label={approach.rowLabel}
+        previousLabel={approach.previous}
+        nextLabel={approach.next}
+        className="mx-auto max-w-5xl"
+        listClassName="md:grid md:grid-cols-3"
+      >
         {approach.steps.map((step, index) => (
-          <li key={step.title}>
+          <li key={step.title} className="shrink-0 basis-[85%] snap-start">
             <Card
               variant="brand"
               className="h-full flex-row items-start md:flex-col"
@@ -32,7 +41,7 @@ export function FamilienApproach() {
             </Card>
           </li>
         ))}
-      </ol>
+      </ScrollRow>
 
       <p className="mt-space-5 text-center text-h3 text-primary">
         {approach.closing}

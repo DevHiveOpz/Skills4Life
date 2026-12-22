@@ -1,3 +1,4 @@
+import { checkHref } from "@/content/familien-seiten";
 // The four offers, the three packages and the questions about Skills Tuning.
 //
 // Nicht auf die Website (Entscheid Diego, Dezember 2026): Preise, Dauer einer
@@ -19,7 +20,7 @@ export const offers = {
   lead: "Wir begleiten Ihr Kind durch die wichtigen Schritte, mit einem Anfang und einem Ziel.",
   forLabel: "Für wen",
   startLabel: "Wann starten",
-  cta: "Erstgespräch buchen",
+  cta: "Eltern-Check starten",
   items: [
     {
       name: "Skills Tuning Primar",
@@ -111,7 +112,7 @@ export const packages = {
   switchLabel: "Paket wählen",
   contentLabel: "Das ist dabei",
   notIncluded: "nicht enthalten",
-  cta: { label: "Erstgespräch buchen", href: "#booking" },
+  cta: { label: "Eltern-Check starten", href: checkHref },
   items: [
     {
       name: "Next Level Focus",
@@ -364,8 +365,3 @@ export const faq = {
     },
   ] satisfies { name: string; items: Question[] }[],
 };
-
-/** All questions in one list, for the chat */
-export const allQuestions: Question[] = faq.topics.flatMap(
-  (topic) => topic.items as Question[],
-);

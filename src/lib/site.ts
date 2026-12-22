@@ -7,6 +7,11 @@ export const site = {
   description:
     "Jedes Kind hat Potenzial. Mit Skills Tuning finden wir seine Stärken und bauen darauf auf. So wächst sein Selbstvertrauen Schritt für Schritt.",
   phone: "+41 78 405 38 30",
+  /** WhatsApp Business, replaces the chat (Entscheid Diego, 21. Dezember 2026) */
+  whatsapp: {
+    display: "+41 79 841 35 08",
+    number: "41798413508",
+  },
   email: "skills4life.learning@gmail.com",
   address: {
     street: "Goldregenweg 32",
@@ -24,6 +29,12 @@ export const site = {
 export const sitemapPages = [
   { path: "/", priority: 1 },
   { path: "/familien", priority: 0.9 },
+  { path: "/familien/eltern-check", priority: 0.8 },
+  { path: "/familien/so-funktionierts", priority: 0.7 },
+  { path: "/familien/angebote", priority: 0.8 },
+  { path: "/familien/ansatz", priority: 0.6 },
+  { path: "/familien/ueber-uns", priority: 0.6 },
+  { path: "/familien/fragen", priority: 0.7 },
   { path: "/schulen", priority: 0.5 },
   { path: "/vereine", priority: 0.5 },
   { path: "/impressum", priority: 0.2 },

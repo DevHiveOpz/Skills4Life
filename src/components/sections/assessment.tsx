@@ -2,11 +2,12 @@
 
 import { AnimatePresence, useInView } from "framer-motion";
 import * as m from "framer-motion/m";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Textarea } from "@/components/ui/textarea";
+import { BookingSection } from "@/components/sections/booking";
 import {
   ArrowRight,
   ArrowLeft,
@@ -58,6 +59,17 @@ export function AssessmentSection() {
   const [submitFailed, setSubmitFailed] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [datenschutzAccepted, setDatenschutzAccepted] = useState(false);
+  // A direct link (/familien/eltern-check#booking) also shows the booking,
+  // e.g. when Diego sends it to a parent
+  const [directBooking, setDirectBooking] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      if (window.location.hash === "#booking") setDirectBooking(true);
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, []);
   const [formData, setFormData] = useState<FormData>({
     userType: null,
     name: "",
@@ -732,107 +744,116 @@ export function AssessmentSection() {
   };
 
   return (
-    <section id="standortbestimmung" className="py-24 bg-white" ref={ref}>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <span className="inline-block text-[#2F3E4E] font-semibold text-sm mb-4">
-            {assessmentTexts.overline}
-          </span>
-          <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
-            {assessmentTexts.headline}
-          </h2>
-        </m.div>
+    <>
+      <section id="standortbestimmung" className="py-24 bg-white" ref={ref}>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <m.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <span className="inline-block text-[#2F3E4E] font-semibold text-sm mb-4">
+              {assessmentTexts.overline}
+            </span>
+            <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
+              {assessmentTexts.headline}
+            </h2>
+          </m.div>
 
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Card className="py-0 border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
-            <CardContent className="p-8 md:p-12 bg-white">
-              {/* Progress Bar */}
-              {step > 0 && step < totalSteps && (
-                <div className="mb-8">
-                  <div className="flex justify-between text-sm text-[#5A5A5A] mb-2">
-                    <span>
-                      Schritt {step} von {totalSteps - 1}
-                    </span>
-                    <span>{Math.round((step / (totalSteps - 1)) * 100)}%</span>
+          <m.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <Card className="py-0 border border-[#E8DCC8] shadow-xl overflow-hidden rounded-2xl">
+              <CardContent className="p-8 md:p-12 bg-white">
+                {/* Progress Bar */}
+                {step > 0 && step < totalSteps && (
+                  <div className="mb-8">
+                    <div className="flex justify-between text-sm text-[#5A5A5A] mb-2">
+                      <span>
+                        Schritt {step} von {totalSteps - 1}
+                      </span>
+                      <span>
+                        {Math.round((step / (totalSteps - 1)) * 100)}%
+                      </span>
+                    </div>
+                    <div className="h-2 bg-[#EBE0D0] rounded-full overflow-hidden">
+                      <m.div
+                        className="h-full bg-[#2F3E4E] rounded-full"
+                        initial={{ width: 0 }}
+                        animate={{
+                          width: `${(step / (totalSteps - 1)) * 100}%`,
+                        }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-2 bg-[#EBE0D0] rounded-full overflow-hidden">
-                    <m.div
-                      className="h-full bg-[#2F3E4E] rounded-full"
-                      initial={{ width: 0 }}
-                      animate={{
-                        width: `${(step / (totalSteps - 1)) * 100}%`,
-                      }}
-                      transition={{ duration: 0.3 }}
-                    />
+                )}
+
+                {/* Step Content */}
+                <AnimatePresence mode="wait">{renderStep()}</AnimatePresence>
+
+                {submitFailed && (
+                  <p role="alert" className="mt-space-5 text-body text-text">
+                    {assessmentTexts.submitError}
+                  </p>
+                )}
+
+                {/* Navigation Buttons */}
+                {step > 0 && step < totalSteps && (
+                  <div className="flex justify-between mt-8 pt-6 border-t border-[#E8DCC8]">
+                    <Button
+                      variant="ghost"
+                      onClick={() => setStep((prev) => prev - 1)}
+                      className="text-[#5A5A5A]"
+                    >
+                      <ArrowLeft size={18} className="mr-2" />
+                      Zurück
+                    </Button>
+
+                    {step < totalSteps - 1 ? (
+                      <Button
+                        onClick={() => setStep((prev) => prev + 1)}
+                        disabled={!canProceed()}
+                        className="bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full px-6"
+                      >
+                        Weiter
+                        <ArrowRight size={18} className="ml-2" />
+                      </Button>
+                    ) : (
+                      <Button
+                        onClick={handleSubmit}
+                        disabled={isLoading || !canProceed()}
+                        className="bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full px-6"
+                      >
+                        {isLoading ? (
+                          <>
+                            <Loader2 size={18} className="mr-2 animate-spin" />
+                            Einen Moment...
+                          </>
+                        ) : (
+                          <>
+                            {texts.submit}
+                            <Sparkles size={18} className="ml-2" />
+                          </>
+                        )}
+                      </Button>
+                    )}
                   </div>
-                </div>
-              )}
-
-              {/* Step Content */}
-              <AnimatePresence mode="wait">{renderStep()}</AnimatePresence>
-
-              {submitFailed && (
-                <p role="alert" className="mt-space-5 text-body text-text">
-                  {assessmentTexts.submitError}
-                </p>
-              )}
-
-              {/* Navigation Buttons */}
-              {step > 0 && step < totalSteps && (
-                <div className="flex justify-between mt-8 pt-6 border-t border-[#E8DCC8]">
-                  <Button
-                    variant="ghost"
-                    onClick={() => setStep((prev) => prev - 1)}
-                    className="text-[#5A5A5A]"
-                  >
-                    <ArrowLeft size={18} className="mr-2" />
-                    Zurück
-                  </Button>
-
-                  {step < totalSteps - 1 ? (
-                    <Button
-                      onClick={() => setStep((prev) => prev + 1)}
-                      disabled={!canProceed()}
-                      className="bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full px-6"
-                    >
-                      Weiter
-                      <ArrowRight size={18} className="ml-2" />
-                    </Button>
-                  ) : (
-                    <Button
-                      onClick={handleSubmit}
-                      disabled={isLoading || !canProceed()}
-                      className="bg-[#2F3E4E] hover:bg-[#1A2530] text-white rounded-full px-6"
-                    >
-                      {isLoading ? (
-                        <>
-                          <Loader2 size={18} className="mr-2 animate-spin" />
-                          Einen Moment...
-                        </>
-                      ) : (
-                        <>
-                          {texts.submit}
-                          <Sparkles size={18} className="ml-2" />
-                        </>
-                      )}
-                    </Button>
-                  )}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </m.div>
+                )}
+              </CardContent>
+            </Card>
+          </m.div>
+        </div>
+      </section>
+      {/* Booking comes only after the result (Entscheid Diego, 21. Dezember
+        2026) or with a direct link. It stays in the page while hidden. */}
+      <div hidden={!result && !directBooking}>
+        <BookingSection />
       </div>
-    </section>
+    </>
   );
 }

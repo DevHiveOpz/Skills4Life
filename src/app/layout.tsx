@@ -3,7 +3,7 @@ import { Nunito } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { LazyChatWidget } from "@/components/lazy-chat-widget";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { HideOnEntry } from "@/components/hide-on-entry";
 import { Analytics } from "@/components/analytics/analytics";
 import { MotionProvider } from "@/components/layout/motion-provider";
@@ -44,7 +44,7 @@ export default function RootLayout({
           <main className="min-h-screen">{children}</main>
           <HideOnEntry>
             <Footer />
-            <LazyChatWidget />
+            <WhatsAppButton />
           </HideOnEntry>
         </MotionProvider>
         <Analytics />
