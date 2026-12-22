@@ -10,20 +10,46 @@ export const offerNames = [
   "Skills Tuning Sek",
   "Skills Tuning Gymi",
   "Skills Tuning Lehrabschluss",
-] as const;
+];
 
-export type OfferName = (typeof offerNames)[number];
+/** Picture of a station, the icons are in offer-path.tsx */
+export type OfferIcon =
+  "school" | "compass" | "graduation" | "award" | "start" | "talk";
 
-export const offers = {
+export type Offers = {
+  overline: string;
+  headline: string;
+  lead: string;
+  forLabel: string;
+  startLabel: string;
+  cta: string;
+  href: string;
+  items: {
+    name: string;
+    icon: OfferIcon;
+    /** Short name on the path */
+    station: string;
+    stationHint: string;
+    result: string;
+    how: string;
+    audience: string;
+    start: string;
+  }[];
+  otherwise: { question: string; answer: string };
+};
+
+export const offers: Offers = {
   overline: "Skills Tuning",
   headline: "Welcher Schritt steht bei Ihrem Kind an?",
   lead: "Wir begleiten Ihr Kind durch die wichtigen Schritte, mit einem Anfang und einem Ziel.",
   forLabel: "Für wen",
   startLabel: "Wann starten",
   cta: "Eltern-Check starten",
+  href: checkHref,
   items: [
     {
-      name: "Skills Tuning Primar",
+      name: offerNames[0],
+      icon: "school",
       station: "Primar",
       stationHint: "5. und 6. Klasse",
       result: "Ihr Kind geht mit Selbstvertrauen in die Sek.",
@@ -32,7 +58,8 @@ export const offers = {
       start: "5. Klasse ab Februar, 6. Klasse ab August",
     },
     {
-      name: "Skills Tuning Sek",
+      name: offerNames[1],
+      icon: "compass",
       station: "Sek",
       stationHint: "1. bis 3. Sek",
       result: "Ihr Kind glaubt wieder an sich und bleibt dran.",
@@ -41,7 +68,8 @@ export const offers = {
       start: "Ab Februar oder ab August",
     },
     {
-      name: "Skills Tuning Gymi",
+      name: offerNames[2],
+      icon: "graduation",
       station: "Gymi",
       stationHint: "Vor der Aufnahmeprüfung",
       result: "Ihr Kind geht mit Vertrauen statt Angst in die Prüfung.",
@@ -50,7 +78,8 @@ export const offers = {
       start: "Ab September",
     },
     {
-      name: "Skills Tuning Lehrabschluss",
+      name: offerNames[3],
+      icon: "award",
       station: "Lehre",
       stationHint: "Vor dem Lehrabschluss",
       result: "Mit Ruhe und Vertrauen zum Abschluss.",
@@ -58,16 +87,7 @@ export const offers = {
       audience: "Lernende vor dem Lehrabschluss",
       start: "Ab Januar",
     },
-  ] satisfies {
-    name: OfferName;
-    /** Short name on the path */
-    station: string;
-    stationHint: string;
-    result: string;
-    how: string;
-    audience: string;
-    start: string;
-  }[],
+  ],
   otherwise: {
     question: "Ihre Situation passt nicht genau?",
     answer:
@@ -198,7 +218,14 @@ type Question = {
 // (Nachhilfe, Mathe, Gymivorbereitung, Lehrabschlussprüfung ...). Jede Antwort
 // muss stimmen und für sich allein verständlich sein. Keine Wortlisten.
 // Fakten zu Prüfungen und Übertritt: zh.ch, geprüft im Dezember 2026.
-export const faq = {
+export type Faq = {
+  overline: string;
+  headline: string;
+  topicsLabel: string;
+  topics: { name: string; items: Question[] }[];
+};
+
+export const faq: Faq = {
   overline: "Häufige Fragen",
   headline: "Was Eltern uns fragen.",
   topicsLabel: "Thema wählen",
@@ -363,5 +390,5 @@ export const faq = {
         },
       ],
     },
-  ] satisfies { name: string; items: Question[] }[],
+  ],
 };

@@ -7,11 +7,13 @@ export const home = {
   question: "Für wen dürfen wir da sein?",
   audiences: {
     familien: {
-      title: "Familien",
+      title: "Skills Tuning Familien",
       text: "Ihr Kind soll wieder an sich glauben: vor dem Übertritt in die Sek, in der Sek, vor dem Gymi oder vor dem Lehrabschluss.",
     },
-    schulen: { title: "Schulen", text: "Für Lehrpersonen und Schulen." },
-    vereine: { title: "Vereine", text: "Für Trainer und Vereine." },
+    lehrbetriebe: {
+      title: "Skills Tuning Lehrbetriebe",
+      text: "Ihre Lernenden sollen gut ankommen, Halt haben und gestärkt abschliessen: vom Lehrstart bis zum QV.",
+    },
   },
   next: "Weiter",
 };

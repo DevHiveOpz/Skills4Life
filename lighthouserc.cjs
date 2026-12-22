@@ -5,7 +5,11 @@ module.exports = {
     collect: {
       startServerCommand: "npm run start -- -p 3200",
       startServerReadyPattern: "Ready",
-      url: ["http://localhost:3200/", "http://localhost:3200/familien"],
+      url: [
+        "http://localhost:3200/",
+        "http://localhost:3200/familien",
+        "http://localhost:3200/lehrbetriebe",
+      ],
       numberOfRuns: 3,
     },
     assert: {

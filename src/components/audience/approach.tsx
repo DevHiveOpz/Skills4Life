@@ -1,11 +1,17 @@
 import { Section } from "@/components/layout/section";
 import { Card } from "@/components/ui/card";
 import { ScrollRow } from "@/components/ui/scroll-row";
-import { approach } from "@/content/familien";
+import type { Approach } from "@/content/familien";
 
-export function FamilienApproach() {
+export function AudienceApproach({
+  approach,
+  id = "ablauf",
+}: {
+  approach: Approach;
+  id?: string;
+}) {
   return (
-    <Section id="ablauf">
+    <Section id={id}>
       <div className="mx-auto mb-space-5 max-w-[65ch] text-center">
         <p className="mb-space-3 text-overline uppercase text-muted">
           {approach.overline}

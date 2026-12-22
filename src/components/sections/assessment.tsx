@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Textarea } from "@/components/ui/textarea";
 import { BookingSection } from "@/components/sections/booking";
+import { booking } from "@/content/booking";
 import {
   ArrowRight,
   ArrowLeft,
@@ -852,7 +853,7 @@ export function AssessmentSection() {
       {/* Booking comes only after the result (Entscheid Diego, 21. Dezember
         2026) or with a direct link. It stays in the page while hidden. */}
       <div hidden={!result && !directBooking}>
-        <BookingSection />
+        <BookingSection booking={booking} />
       </div>
     </>
   );

@@ -101,10 +101,11 @@ export const datenschutz = {
       ],
     },
     {
-      heading: "5. Buchung eines Erstgesprächs",
+      heading:
+        "5. Buchung eines Erstgesprächs oder eines Checks für Lehrbetriebe",
       blocks: [
-        "Für die Buchung erfassen wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer und Ihre freiwilligen Angaben (gewünschtes Angebot, Nachricht). Den Termin tragen wir in unseren Google-Kalender ein. Die Bestätigung erhalten Sie per E-Mail.",
-        "Das Erstgespräch kann als Videogespräch über Jitsi Meet (meet.jit.si) stattfinden. Dabei werden Bild, Ton und Verbindungsdaten über diesen Dienst übertragen. Wir zeichnen das Gespräch nicht auf.",
+        "Für die Buchung erfassen wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer und Ihre freiwilligen Angaben (gewünschtes Angebot, Nachricht). Lehrbetriebe geben zusätzlich den Namen des Betriebs an. Den Termin tragen wir in unseren Google-Kalender ein. Die Bestätigung erhalten Sie per E-Mail.",
+        "Das Gespräch kann als Videogespräch über Jitsi Meet (meet.jit.si) stattfinden. Dabei werden Bild, Ton und Verbindungsdaten über diesen Dienst übertragen. Wir zeichnen das Gespräch nicht auf.",
       ],
     },
     {

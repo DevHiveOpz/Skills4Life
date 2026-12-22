@@ -243,3 +243,11 @@ export const about = {
   previous: "Vorherige Personen zeigen",
   next: "Weitere Personen zeigen",
 };
+
+// Shape of each section, shared with the texts for Lehrbetriebe
+export type Hero = typeof hero;
+export type Reviews = typeof reviews;
+export type Approach = typeof approach;
+export type Story = typeof story;
+export type Foundation = typeof foundation;
+export type About = typeof about;

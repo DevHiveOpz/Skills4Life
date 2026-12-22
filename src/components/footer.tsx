@@ -1,10 +1,10 @@
 "use client";
-import { checkHref, familienHref } from "@/content/familien-seiten";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/logo";
 import { openConsentSettings } from "@/lib/analytics";
-import { navigation } from "@/content/navigation";
+import { audienceOf, audiences } from "@/content/navigation";
 import { consent } from "@/content/consent";
 import {
   Instagram,
@@ -20,6 +20,8 @@ import { whatsappHref } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
 
 export function Footer() {
+  const pathname = usePathname();
+  const area = audienceOf(pathname);
   const currentYear = new Date().getFullYear();
 
   return (
@@ -30,8 +32,7 @@ export function Footer() {
           <div className="space-y-4">
             <Logo className="text-xl" />
             <p className="text-[#5A5A5A] text-sm leading-relaxed">
-              Wir helfen Kindern, an sich zu glauben, indem wir ihre Stärken in
-              den Mittelpunkt stellen.
+              {area.mission}
             </p>
           </div>
 
@@ -41,33 +42,19 @@ export function Footer() {
               Navigation
             </h4>
             <ul className="space-y-3">
+              {audiences.map(({ parent }) => (
+                <li key={parent.href}>
+                  <Link
+                    href={parent.href}
+                    className="text-muted transition-colors hover:text-primary"
+                  >
+                    {parent.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
-                  href="/familien"
-                  className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors"
-                >
-                  Familien
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/schulen"
-                  className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors"
-                >
-                  Schulen
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/vereine"
-                  className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors"
-                >
-                  Vereine
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={familienHref("angebote")}
+                  href={`${area.parent.href}/angebote`}
                   className="text-muted transition-colors hover:text-primary"
                 >
                   Angebote
@@ -75,7 +62,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href={familienHref("fragen")}
+                  href={`${area.parent.href}/fragen`}
                   className="text-muted transition-colors hover:text-primary"
                 >
                   Häufige Fragen
@@ -83,10 +70,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href={checkHref}
-                  className="text-[#5A5A5A] hover:text-[#2F3E4E] transition-colors font-semibold"
+                  href={area.cta.href}
+                  className="font-semibold text-muted transition-colors hover:text-primary"
                 >
-                  {navigation.cta.long}
+                  {area.cta.long}
                 </Link>
               </li>
             </ul>
@@ -108,7 +95,7 @@ export function Footer() {
               <li className="flex items-center gap-space-3">
                 <Icon icon={MessageCircle} size={20} className="text-primary" />
                 <a
-                  href={whatsappHref}
+                  href={whatsappHref(pathname)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted transition-colors hover:text-primary"

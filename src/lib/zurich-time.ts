@@ -42,6 +42,16 @@ function offsetMs(instant: Date): number {
   return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
 }
 
+/** 1 to 12 */
+export function currentMonth(): number {
+  return Number(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE,
+      month: "numeric",
+    }).format(new Date()),
+  );
+}
+
 /** The moment when clocks in Zurich show this day and time */
 export function zurichTime(day: string, minutesAfterMidnight: number): Date {
   const wallClock =

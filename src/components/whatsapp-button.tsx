@@ -1,17 +1,25 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
-import { navigation } from "@/content/navigation";
+import { audienceOf, navigation } from "@/content/navigation";
 import { site } from "@/lib/site";
 
-export const whatsappHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(navigation.whatsapp.message)}`;
+/** The first words of the message fit the audience of the page */
+export function whatsappHref(pathname: string) {
+  const { whatsappMessage } = audienceOf(pathname);
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(whatsappMessage)}`;
+}
 
 // Stays in the bottom right corner on every page (instead of the chat).
 // Phones: a round button, next to the line with a parent's voice.
 // Larger screens: with the word WhatsApp.
 export function WhatsAppButton() {
+  const pathname = usePathname();
   return (
     <a
-      href={whatsappHref}
+      href={whatsappHref(pathname)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={navigation.whatsapp.long}

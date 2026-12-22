@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Section } from "@/components/layout/section";
 import { Card } from "@/components/ui/card";
-import { foundation } from "@/content/familien";
+import type { Foundation } from "@/content/familien";
 
-export function FamilienFoundation() {
+export function AudienceFoundation({ foundation }: { foundation: Foundation }) {
   return (
     <Section id="ansatz">
       <div className="mx-auto mb-space-6 max-w-[65ch] text-center">

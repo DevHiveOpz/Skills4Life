@@ -1,5 +1,6 @@
 import { google } from "googleapis";
 import { NextRequest, NextResponse } from "next/server";
+import { appointments } from "@/content/booking";
 import { formatZurichDate, formatZurichTime } from "@/lib/zurich-time";
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar"];
@@ -22,7 +23,15 @@ function getAuth() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { start, end, name, email, phone, offer, message } = body;
+    const { start, name, company, email, phone, offer, message } = body;
+    const appointment =
+      body.kind === "check" ? appointments.check : appointments.erstgespraech;
+    const end =
+      start && appointment.minutes
+        ? new Date(
+            Date.parse(start) + appointment.minutes * 60_000,
+          ).toISOString()
+        : body.end;
 
     if (!start || !end || !name || !email || !phone) {
       return NextResponse.json(
@@ -37,8 +46,8 @@ export async function POST(request: NextRequest) {
 
     // Create event description
     const description = `
-Kostenloses Erstgespräch - Skills4Life
-
+${appointment.title} - Skills4Life
+${company ? `\nLehrbetrieb: ${company}` : ""}
 Name: ${name}
 E-Mail: ${email}
 Telefon: ${phone}
@@ -59,7 +68,7 @@ Gebucht über skills4life.ch
     const event = await calendar.events.insert({
       calendarId,
       requestBody: {
-        summary: `Erstgespräch: ${name}`,
+        summary: `${appointment.summary}: ${company ? `${company}, ` : ""}${name}`,
         description: descriptionWithMeet,
         start: {
           dateTime: start,
@@ -91,7 +100,7 @@ Gebucht über skills4life.ch
           body: JSON.stringify({
             from: "Skills4Life <noreply@skills4life.ch>",
             to: [email],
-            subject: "Ihr Erstgespräch bei Skills4Life ist bestätigt",
+            subject: appointment.subject,
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
                 <div style="background-color: #2F3E4E; padding: 30px; text-align: center;">
@@ -100,7 +109,7 @@ Gebucht über skills4life.ch
                 <div style="padding: 30px; background-color: #F3E8D7;">
                   <h2 style="color: #2D2D2D;">Guten Tag ${name}</h2>
                   <p style="color: #5A5A5A; font-size: 16px;">
-                    Ihr kostenloses Erstgespräch ist gebucht. Es dauert rund 90 Minuten. Am schönsten ist es, wenn Ihr Kind dabei ist.
+                    ${appointment.intro}
                   </p>
                   <div style="background-color: white; padding: 20px; border-radius: 10px; margin: 20px 0;">
                     <p style="margin: 5px 0;"><strong>Datum:</strong> ${eventDate}</p>

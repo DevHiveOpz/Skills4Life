@@ -1,10 +1,16 @@
-import { Award } from "lucide-react";
+import { Award, type LucideIcon } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { story } from "@/content/familien";
+import type { Story } from "@/content/familien";
 
-export function FamilienStory() {
+export function AudienceStory({
+  story,
+  icon = Award,
+}: {
+  story: Story;
+  icon?: LucideIcon;
+}) {
   return (
     <Section id="geschichte" tone="surface">
       <div className="mx-auto mb-space-5 max-w-[65ch] text-center">
@@ -32,7 +38,7 @@ export function FamilienStory() {
           className="items-center border-2 border-primary text-center md:col-span-2 md:flex-row md:text-left"
         >
           <span className="flex size-space-7 shrink-0 items-center justify-center rounded-pill bg-bg text-primary">
-            <Icon icon={Award} size={32} />
+            <Icon icon={icon} size={32} />
           </span>
           <div>
             <h3 className="mb-space-1 text-h3 text-text">

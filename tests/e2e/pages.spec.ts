@@ -10,8 +10,13 @@ const pages = [
   { path: "/familien/ueber-uns", name: "ueber-uns" },
   { path: "/familien/fragen", name: "fragen" },
   { path: "/familien/eltern-check", name: "eltern-check" },
-  { path: "/schulen", name: "schulen" },
-  { path: "/vereine", name: "vereine" },
+  { path: "/lehrbetriebe", name: "lehrbetriebe" },
+  { path: "/lehrbetriebe/so-funktionierts", name: "lehre-so-funktionierts" },
+  { path: "/lehrbetriebe/angebote", name: "lehre-angebote" },
+  { path: "/lehrbetriebe/ansatz", name: "lehre-ansatz" },
+  { path: "/lehrbetriebe/ueber-uns", name: "lehre-ueber-uns" },
+  { path: "/lehrbetriebe/fragen", name: "lehre-fragen" },
+  { path: "/lehrbetriebe/check", name: "lehre-check" },
   { path: "/impressum", name: "impressum" },
   { path: "/datenschutz", name: "datenschutz" },
 ];
@@ -24,7 +29,7 @@ for (const { path, name } of pages) {
       // The entry page shows the audience choice after its logo intro
       if (path === "/") {
         await expect(
-          page.getByRole("link", { name: /Familien/ }),
+          page.getByRole("link", { name: /Skills Tuning Familien/ }),
         ).toBeVisible();
       }
     });

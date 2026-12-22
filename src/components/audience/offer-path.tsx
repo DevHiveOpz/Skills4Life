@@ -4,30 +4,47 @@ import { useEffect, useRef, useState } from "react";
 import {
   Award,
   Compass,
+  Footprints,
   GraduationCap,
+  MessagesSquare,
   School,
   type LucideIcon,
 } from "lucide-react";
-import { OfferLink } from "@/components/familien/offer-link";
+import { OfferLink } from "@/components/audience/offer-link";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { offers, type OfferName } from "@/content/skills-tuning";
+import type { OfferIcon, Offers } from "@/content/skills-tuning";
 import { tabAfterKey } from "@/lib/tab-keys";
 import { cn } from "@/lib/utils";
 
-const icons: Record<OfferName, LucideIcon> = {
-  "Skills Tuning Primar": School,
-  "Skills Tuning Sek": Compass,
-  "Skills Tuning Gymi": GraduationCap,
-  "Skills Tuning Lehrabschluss": Award,
+const icons: Record<OfferIcon, LucideIcon> = {
+  school: School,
+  compass: Compass,
+  graduation: GraduationCap,
+  award: Award,
+  start: Footprints,
+  talk: MessagesSquare,
 };
 
-// Length of the filled path up to each of the four stations
-const pathFill = ["w-0", "w-1/3", "w-2/3", "w-full"];
+// Three or four stations: the columns, where the path begins and ends (the
+// middle of the first and last column), and its length up to each station
+const layouts = {
+  3: {
+    columns: "grid-cols-3",
+    path: "inset-x-1/6",
+    fill: ["w-0", "w-1/2", "w-full"],
+  },
+  4: {
+    columns: "grid-cols-4",
+    path: "inset-x-1/8",
+    fill: ["w-0", "w-1/3", "w-2/3", "w-full"],
+  },
+};
 
-// The four offers as stations on a path. Tap a station or swipe the card:
+// The offers as stations on a path. Tap a station or swipe the card:
 // both stay in step, and only one offer is visible at a time.
-export function OfferPath() {
+export function OfferPath({ offers }: { offers: Offers }) {
+  const layout = layouts[offers.items.length === 3 ? 3 : 4];
   const trackRef = useRef<HTMLDivElement>(null);
   const stationRefs = useRef<(HTMLButtonElement | null)[]>([]);
   // Where a tap is heading, so passing the cards in between changes nothing
@@ -91,12 +108,15 @@ export function OfferPath() {
         {/* The path behind the stations, filled up to the chosen one */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-[12.5%] top-[calc(var(--size-touch)/2)] h-0.5 -translate-y-1/2 bg-surface-muted"
+          className={cn(
+            "absolute top-[calc(var(--size-touch)/2)] h-0.5 -translate-y-1/2 bg-surface-muted",
+            layout.path,
+          )}
         >
           <div
             className={cn(
               "h-full bg-primary transition-[width] duration-200 motion-reduce:transition-none",
-              pathFill[active],
+              layout.fill[active],
             )}
           />
         </div>
@@ -104,7 +124,7 @@ export function OfferPath() {
         <div
           role="tablist"
           aria-label={offers.headline}
-          className="relative grid grid-cols-4"
+          className={cn("relative grid", layout.columns)}
         >
           {offers.items.map((offer, index) => {
             const selected = index === active;
@@ -139,7 +159,7 @@ export function OfferPath() {
                       : "bg-surface text-primary group-hover:bg-bg",
                   )}
                 >
-                  <Icon icon={icons[offer.name]} />
+                  <Icon icon={icons[offer.icon]} />
                 </span>
                 <span>
                   <span
@@ -195,7 +215,11 @@ export function OfferPath() {
                   <dd className="font-bold text-text">{offer.start}</dd>
                 </div>
               </dl>
-              <OfferLink offer={offer.name} />
+              <OfferLink
+                offer={offer.name}
+                href={offers.href}
+                label={offers.cta}
+              />
             </div>
           </Card>
         ))}

@@ -3,13 +3,13 @@
 import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
-import { faq } from "@/content/skills-tuning";
+import type { Faq } from "@/content/skills-tuning";
 import { tabAfterKey } from "@/lib/tab-keys";
 import { cn } from "@/lib/utils";
 
 // Questions by topic, so the list stays short. All answers are part of the
 // page from the start, search engines read every topic.
-export function FaqTopics() {
+export function FaqTopics({ faq }: { faq: Faq }) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -80,7 +80,7 @@ export function FaqTopics() {
               </summary>
               <div className="flex flex-col gap-space-3 pb-space-4 text-body text-muted">
                 <p>{item.answer}</p>
-                {"steps" in item && item.steps && (
+                {item.steps && (
                   <ol className="flex flex-col gap-space-3">
                     {item.steps.map((step, position) => (
                       <li key={step.title} className="flex gap-space-3">

@@ -4,31 +4,29 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
-import { proof } from "@/content/proof";
+import type { Proof } from "@/content/proof";
 import { cn } from "@/lib/utils";
 
-type SectionId = keyof typeof proof.voices;
-
 /** The section in the middle of the screen that has a voice, or nothing */
-function currentSection(): SectionId | undefined {
+function currentSection(voices: Proof["voices"]): string | undefined {
   const middle = window.innerHeight / 2;
   for (const section of document.querySelectorAll("main section[id]")) {
     const { top, bottom } = section.getBoundingClientRect();
     if (top <= middle && bottom > middle) {
-      return section.id in proof.voices ? (section.id as SectionId) : undefined;
+      return section.id in voices ? section.id : undefined;
     }
   }
 }
 
 // A parent's voice and the next step, in view while scrolling. The voice
 // changes with the section. Sits next to the WhatsApp button.
-export function ProofBar() {
+export function ProofBar({ proof }: { proof: Proof }) {
   const [visible, setVisible] = useState(false);
-  const [section, setSection] = useState<SectionId>("augenhoehe");
+  const [section, setSection] = useState("augenhoehe");
 
   useEffect(() => {
     const update = () => {
-      const current = currentSection();
+      const current = currentSection(proof.voices);
       setVisible(current !== undefined);
       // Keep the last voice while the line fades out
       if (current) setSection(current);
@@ -40,7 +38,7 @@ export function ProofBar() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [proof]);
 
   const voice = proof.voices[section];
 

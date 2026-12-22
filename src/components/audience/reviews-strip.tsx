@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { Marquee } from "@/components/ui/marquee";
-import { reviews } from "@/content/familien";
+import type { Reviews } from "@/content/familien";
 import { site } from "@/lib/site";
 
-export function FamilienReviewsStrip() {
+export function AudienceReviewsStrip({ reviews }: { reviews: Reviews }) {
   return (
     <Section id="bewertungen" className="overflow-hidden">
       <div className="mb-space-5 text-center">

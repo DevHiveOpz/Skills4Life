@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { FamilienHero } from "@/components/familien/hero";
-import { FamilienReviewsStrip } from "@/components/familien/reviews-strip";
-import { FamilienEyeLevel } from "@/components/familien/eye-level";
-import { FamilienPromise } from "@/components/familien/promise";
-import { FamilienExplore } from "@/components/familien/explore";
-import { LegacyAnchors } from "@/components/familien/legacy-anchors";
-import { ProofBar } from "@/components/familien/proof-bar";
+import { AudienceHero } from "@/components/audience/hero";
+import { AudienceReviewsStrip } from "@/components/audience/reviews-strip";
+import { AudienceEyeLevel } from "@/components/audience/eye-level";
+import { AudiencePromise } from "@/components/audience/promise";
+import { AudienceExplore } from "@/components/audience/explore";
+import { LegacyAnchors } from "@/components/audience/legacy-anchors";
+import { ProofBar } from "@/components/audience/proof-bar";
+import { hero, reviews } from "@/content/familien";
+import { familienPages } from "@/content/familien-seiten";
+import { eyeLevel, promise } from "@/content/promise";
+import { proof } from "@/content/proof";
 
 export const metadata: Metadata = pageMetadata({
   title: "Skills Tuning für Familien | Primar, Sek, Gymi, Lehre",
@@ -20,12 +24,12 @@ export const metadata: Metadata = pageMetadata({
 export default function FamilienPage() {
   return (
     <>
-      <FamilienHero />
-      <FamilienReviewsStrip />
-      <FamilienEyeLevel />
-      <FamilienPromise />
-      <FamilienExplore />
-      <ProofBar />
+      <AudienceHero hero={hero} />
+      <AudienceReviewsStrip reviews={reviews} />
+      <AudienceEyeLevel eyeLevel={eyeLevel} />
+      <AudiencePromise promise={promise} cta={familienPages.cta} />
+      <AudienceExplore area={familienPages} />
+      <ProofBar proof={proof} />
       <LegacyAnchors />
     </>
   );

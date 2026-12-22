@@ -341,7 +341,7 @@ Zusätzlich ein einfacher Check, der den Build abbrechen lässt, wenn im Code Em
 ## 10. Entscheidungen von Diego (gehen den Regeln oben vor)
 
 - **Haupt-Branch heisst `master`**, nicht `main`. Alles, was oben für `main` gilt, gilt für `master`.
-- **Schulen und Vereine** bleiben auf der Startseite als gleichwertige Auswahl. Ihre Seiten zeigen «bald verfügbar», bis sie live gehen.
+- **Schulen und Vereine** (22. Dezember 2026) sind von der Website genommen, bis es dafür ein Angebot gibt. Ihre alten Adressen führen zur Startseite.
 - **Emanuele:** Die schriftliche Zustimmung der Eltern liegt vor. Nur der Vorname darf genannt werden.
 - **Positionierung «Skills Tuning»** (Briefing vom 13. Dezember 2026): Wir machen Skills Tuning. Zuerst das Warum («Jedes Kind hat Potenzial», «Es ist nichts falsch mit Ihrem Kind»), dann das Wie, am Schluss das Was. «Wir machen keine Nachhilfe» nie als Einstieg, nur als Antwort. Das Ergebnis heisst immer Selbstvertrauen, nie eine Note.
 - **Angebote:** Skills Tuning Primar, Sek, Gymi, Lehrabschluss. **Pakete:** Next Level Focus, Plus, Pro. Texte in `src/content/skills-tuning.ts`. Nicht mehr verwenden: «Stärken-Kompass», «Next Level Coaching», «Basic», «Premium», «Bildungsübergänge», «Semester», «Scorecard».
@@ -363,6 +363,11 @@ Zusätzlich ein einfacher Check, der den Build abbrechen lässt, wenn im Code Em
 - **Logo-Intro** auf der Startseite: rund 1.5 Sekunden ist erlaubt (Ausnahme zur 200-ms-Regel). Alle anderen Animationen bleiben dezent.
 - **Hintergrund-Video** auf /familien: läuft bei allen automatisch im Loop, ohne sichtbaren Knopf, auch bei «Bewegung reduzieren».
 - **Erfolgsgeschichten** auf /familien: Die Reihe bewegt sich automatisch im Loop, auch bei «Bewegung reduzieren». Sie stoppt, solange die Maus darauf liegt.
+- **Kurze Familien-Seite mit Unterseiten** (21. Dezember 2026): /familien zeigt nur Einstieg, Erfolgsgeschichten, «Sie geben Ihr Bestes», Versprechen und eine Liste zum Weiterlesen. Alles andere steht auf eigenen Seiten im Menü: So funktioniert's, Angebote, Unser Ansatz, Über uns, Fragen, Eltern-Check (Texte in `src/content/familien-seiten.ts`). Keine Texte löschen, nur verschieben.
+- **WhatsApp statt Chat** (21. Dezember 2026): Kein Chat mit künstlicher Intelligenz. Unten rechts steht auf jeder Seite ein WhatsApp-Knopf zur Business-Nummer +41 79 841 35 08.
+- **Erstgespräch erst nach dem Eltern-Check** (21. Dezember 2026): Die Buchung erscheint auf /familien/eltern-check erst mit der Kurzanalyse. Alle Knöpfe führen zum Eltern-Check, nicht direkt zur Buchung. Ein direkter Link `/familien/eltern-check#booking` zeigt sie sofort.
+- **Skills Tuning für Lehrbetriebe** (22. Dezember 2026): Die Startseite fragt «Für wen dürfen wir da sein?» und zeigt «Skills Tuning Familien» und «Skills Tuning Lehrbetriebe». /lehrbetriebe hat denselben Aufbau, dasselbe Design und Video wie /familien, nur die Texte sind anders (`src/content/lehrbetriebe*.ts`). Beide Bereiche nutzen dieselben Komponenten in `src/components/audience/`, nie kopieren. Eine Änderung am Design gilt für beide.
+- **Angebote für Lehrbetriebe:** Skills Tuning Lehrstart, Lehrzeit, Lehrabschluss. Keine Pakete. Das Versprechen zeigt «Lernende» und «Lehrbetrieb». Nie versprechen, dass keine Lehre aufgelöst wird. Zahlen nur mit Quelle.
 
 ---
 
@@ -375,6 +380,3 @@ Bevor du gestalterisch etwas änderst, gehe in dieser Reihenfolge vor und hole n
 3. **CI/CD:** Workflow aus Abschnitt 8 einrichten, Diego bei Branch Protection und Preview-Deployments anleiten.
 4. **Migration:** Startseite Sektion für Sektion auf die neuen Komponenten umbauen, Texte nach `src/content/` verschieben. Je Sektion ein PR.
 5. **Pflichtseiten:** Impressum und Datenschutz als Seiten mit Platzhaltern anlegen und im Footer verlinken.
-- **Kurze Familien-Seite mit Unterseiten** (21. Dezember 2026): /familien zeigt nur Einstieg, Erfolgsgeschichten, «Sie geben Ihr Bestes», Versprechen und eine Liste zum Weiterlesen. Alles andere steht auf eigenen Seiten im Menü: So funktioniert's, Angebote, Unser Ansatz, Über uns, Fragen, Eltern-Check (Texte in `src/content/familien-seiten.ts`). Keine Texte löschen, nur verschieben.
-- **WhatsApp statt Chat** (21. Dezember 2026): Kein Chat mit künstlicher Intelligenz. Unten rechts steht auf jeder Seite ein WhatsApp-Knopf zur Business-Nummer +41 79 841 35 08.
-- **Erstgespräch erst nach dem Eltern-Check** (21. Dezember 2026): Die Buchung erscheint auf /familien/eltern-check erst mit der Kurzanalyse. Alle Knöpfe führen zum Eltern-Check, nicht direkt zur Buchung. Ein direkter Link `/familien/eltern-check#booking` zeigt sie sofort.
