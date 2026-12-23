@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { FamilienSubpage } from "@/components/familien/subpage";
-import { FamilienApproach } from "@/components/familien/approach";
-import { FamilienStory } from "@/components/familien/story";
+import { AudienceSubpage } from "@/components/audience/subpage";
+import { AudienceApproach } from "@/components/audience/approach";
+import { AudienceStory } from "@/components/audience/story";
+import { approach, story } from "@/content/familien";
 import { familienHref, familienPages } from "@/content/familien-seiten";
+import { proof } from "@/content/proof";
 
 const page = familienPages.pages[0];
 
@@ -15,9 +17,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <FamilienSubpage slug={page.slug}>
-      <FamilienApproach />
-      <FamilienStory />
-    </FamilienSubpage>
+    <AudienceSubpage area={familienPages} proof={proof} slug={page.slug}>
+      <AudienceApproach approach={approach} />
+      <AudienceStory story={story} />
+    </AudienceSubpage>
   );
 }

@@ -1,8 +1,8 @@
-import { PackageSwitch } from "@/components/familien/package-switch";
+import { PackageSwitch } from "@/components/audience/package-switch";
 import { Section } from "@/components/layout/section";
 import { packages } from "@/content/skills-tuning";
 
-export function FamilienPackages() {
+export function AudiencePackages() {
   return (
     <Section id="pakete">
       <div className="mx-auto mb-space-5 max-w-[65ch] text-center">

@@ -1,22 +1,17 @@
 import { CalendarDays } from "lucide-react";
-import { OfferPath } from "@/components/familien/offer-path";
+import { OfferPath } from "@/components/audience/offer-path";
 import { Section } from "@/components/layout/section";
 import { Icon } from "@/components/ui/icon";
-import { offers, seasonalNote } from "@/content/skills-tuning";
-import { TIME_ZONE } from "@/lib/zurich-time";
+import type { Offers } from "@/content/skills-tuning";
 
-function currentMonth() {
-  return Number(
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: TIME_ZONE,
-      month: "numeric",
-    }).format(new Date()),
-  );
-}
-
-export function FamilienOffers() {
-  const note = seasonalNote(currentMonth());
-
+export function AudienceOffers({
+  offers,
+  note,
+}: {
+  offers: Offers;
+  /** Depends on the season */
+  note?: string;
+}) {
   return (
     <Section id="angebote" tone="surface">
       <div className="mx-auto mb-space-5 max-w-[65ch] text-center">
@@ -27,7 +22,7 @@ export function FamilienOffers() {
         <p className="text-body-lg text-muted">{offers.lead}</p>
       </div>
 
-      <OfferPath />
+      <OfferPath offers={offers} />
 
       <div className="mx-auto mt-space-5 flex max-w-[65ch] flex-col gap-space-3 text-center text-body">
         {note && (

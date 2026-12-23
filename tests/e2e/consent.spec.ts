@@ -28,7 +28,7 @@ test.describe("cookie banner", () => {
     await expect.poll(() => gaRequests.length).toBeGreaterThan(0);
 
     // The choice is remembered on the next page
-    await page.goto("/schulen");
+    await page.goto("/lehrbetriebe");
     await expect(banner).toBeHidden();
   });
 

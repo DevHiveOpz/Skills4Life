@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { TypedWords } from "@/components/ui/typed-words";
 import { Section } from "@/components/layout/section";
-import { hero } from "@/content/familien";
+import type { Hero } from "@/content/familien";
 
 // The video is portrait. This crop keeps faces in view in all scenes.
 const mediaCrop = "object-cover object-[center_33%]";
 
 // Phones: clear video on top, text below, together one screen high.
 // Large screens: text on the left, clear video on the right.
-export function FamilienHero() {
+export function AudienceHero({ hero }: { hero: Hero }) {
   return (
     <Section
       id="hero"

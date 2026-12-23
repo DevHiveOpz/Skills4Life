@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Section } from "@/components/layout/section";
 import { ScrollRow } from "@/components/ui/scroll-row";
-import { about, type Person } from "@/content/familien";
+import type { About, Person } from "@/content/familien";
 
 function PersonCard({ person }: { person: Person }) {
   return (
@@ -22,7 +22,7 @@ function PersonCard({ person }: { person: Person }) {
   );
 }
 
-export function FamilienAbout() {
+export function AudienceAbout({ about }: { about: About }) {
   return (
     <Section id="about" tone="surface">
       <div className="mx-auto mb-space-6 max-w-[65ch] text-center">

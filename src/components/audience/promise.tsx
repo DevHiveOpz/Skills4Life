@@ -1,14 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PromiseSwitch } from "@/components/familien/promise-switch";
+import { PromiseSwitch } from "@/components/audience/promise-switch";
 import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { navigation } from "@/content/navigation";
-import { promise } from "@/content/promise";
+import type { AudiencePages } from "@/content/familien-seiten";
+import type { PromiseTexts } from "@/content/promise";
 
-export function FamilienPromise() {
+export function AudiencePromise({
+  promise,
+  cta,
+}: {
+  promise: PromiseTexts;
+  cta: AudiencePages["cta"];
+}) {
   return (
     <Section id="versprechen" tone="surface">
       <div className="mx-auto mb-space-5 max-w-[65ch] text-center">
@@ -19,7 +25,7 @@ export function FamilienPromise() {
         <p className="text-body-lg text-muted">{promise.lead}</p>
       </div>
 
-      <PromiseSwitch />
+      <PromiseSwitch promise={promise} />
 
       <p className="mt-space-6 text-center text-h3 text-primary md:text-h2">
         {promise.answer.map((sentence) => (
@@ -69,8 +75,8 @@ export function FamilienPromise() {
           variant="primary"
           className="px-space-4 whitespace-normal sm:px-space-5"
         >
-          <Link href={navigation.cta.href}>
-            <span>{navigation.cta.long}</span>
+          <Link href={cta.href}>
+            <span>{cta.long}</span>
             <Icon icon={ArrowRight} size={20} />
           </Link>
         </Button>

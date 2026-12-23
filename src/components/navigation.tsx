@@ -2,20 +2,25 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { whatsappHref } from "@/components/whatsapp-button";
-import { navigation } from "@/content/navigation";
+import { audienceOf, menuOf, navigation } from "@/content/navigation";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 // Logo on the left, next step on the right. The bar stays at the top of every
-// page, so the button can always be reached. At the very top it is outlined,
+// page, so the button can always be reached. Menu and button fit the audience
+// of the page (Familien or Lehrbetriebe). At the very top it is outlined,
 // because the first screen has its own main button.
 export function Navigation() {
+  const pathname = usePathname();
+  const area = audienceOf(pathname);
+  const items = menuOf(area);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -42,7 +47,7 @@ export function Navigation() {
         <div className="flex items-center gap-space-2 lg:gap-space-5">
           <nav aria-label={navigation.menuLabel} className="hidden lg:block">
             <ul className="flex items-center gap-space-4">
-              {navigation.items.map((item) => (
+              {items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -60,9 +65,9 @@ export function Navigation() {
             variant={isScrolled ? "primary" : "secondary"}
             className="px-space-3 text-small lg:px-space-4"
           >
-            <Link href={navigation.cta.href} data-header-cta>
-              <span className="sm:hidden">{navigation.cta.short}</span>
-              <span className="hidden sm:inline">{navigation.cta.medium}</span>
+            <Link href={area.cta.href} data-header-cta>
+              <span className="sm:hidden">{area.cta.short}</span>
+              <span className="hidden sm:inline">{area.cta.medium}</span>
             </Link>
           </Button>
 
@@ -84,7 +89,7 @@ export function Navigation() {
               <div className="flex h-full flex-col justify-between gap-space-5 px-space-4 pt-space-7 pb-space-5">
                 <nav aria-label={navigation.menuLabel}>
                   <ul className="flex flex-col">
-                    {navigation.items.map((item) => (
+                    {items.map((item) => (
                       <li key={item.href} className="border-b border-border">
                         <Link
                           href={item.href}
@@ -104,17 +109,14 @@ export function Navigation() {
                     variant="primary"
                     className="px-space-3 whitespace-normal"
                   >
-                    <Link
-                      href={navigation.cta.href}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <span>{navigation.cta.long}</span>
+                    <Link href={area.cta.href} onClick={() => setIsOpen(false)}>
+                      <span>{area.cta.long}</span>
                       <Icon icon={ArrowRight} size={20} />
                     </Link>
                   </Button>
                   <Button asChild variant="secondary">
                     <a
-                      href={whatsappHref}
+                      href={whatsappHref(pathname)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

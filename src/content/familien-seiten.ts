@@ -3,6 +3,40 @@
 // das Menü und die Karten am Ende der Familien-Seite (Entscheid Diego,
 // 21. Dezember 2026). Reihenfolge = Reihenfolge im Menü und beim Weiterlesen.
 
+type AudiencePage = {
+  slug: string;
+  label: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+};
+
+/** The pages of one audience, same structure for Familien and Lehrbetriebe */
+export type AudiencePages = {
+  parent: { href: string; label: string };
+  breadcrumbLabel: string;
+  explore: { overline: string; headline: string };
+  next: string;
+  checkInvite: string;
+  /** The next step: header, menu, footer and the end of every page */
+  cta: {
+    href: string;
+    /** Phones */
+    short: string;
+    /** Large screens */
+    medium: string;
+    /** Menu on phones and entry page */
+    long: string;
+  };
+  /** One sentence about us in the footer */
+  mission: string;
+  /** First words in the WhatsApp message, the visitor can change them */
+  whatsappMessage: string;
+  pages: (AudiencePage & { teaser: string })[];
+  /** The page behind the next step */
+  check: AudiencePage;
+};
+
 export const familienPages = {
   parent: { href: "/familien", label: "Familien" },
   breadcrumbLabel: "Sie sind hier",
@@ -13,6 +47,15 @@ export const familienPages = {
   next: "Weiterlesen",
   checkInvite:
     "Finden Sie in 3 Minuten heraus, wie Ihre Hilfe am besten ankommt.",
+  cta: {
+    href: "/familien/eltern-check",
+    short: "Eltern-Check",
+    medium: "Kommt Ihre Hilfe an?",
+    long: "Kommt Ihre Hilfe bei Ihrem Kind an?",
+  },
+  mission:
+    "Wir helfen Kindern, an sich zu glauben, indem wir ihre Stärken in den Mittelpunkt stellen.",
+  whatsappMessage: "Grüezi, ich habe eine Frage zu Skills Tuning.",
   pages: [
     {
       slug: "so-funktionierts",
@@ -68,10 +111,8 @@ export const familienPages = {
     metaDescription:
       "Kostenlos und in 3 Minuten: Finden Sie heraus, wie Ihre Unterstützung Ihr Kind am besten stärkt. Mit erstem Tipp für zuhause.",
   },
-} as const;
-
-export type FamilienPageSlug = (typeof familienPages.pages)[number]["slug"];
+} satisfies AudiencePages;
 
 export const familienHref = (slug: string) => `/familien/${slug}`;
 
-export const checkHref = familienHref(familienPages.check.slug);
+export const checkHref = familienPages.cta.href;

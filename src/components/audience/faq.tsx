@@ -1,8 +1,8 @@
-import { FaqTopics } from "@/components/familien/faq-topics";
+import { FaqTopics } from "@/components/audience/faq-topics";
 import { Section } from "@/components/layout/section";
-import { faq } from "@/content/skills-tuning";
+import type { Faq } from "@/content/skills-tuning";
 
-export function FamilienFaq() {
+export function AudienceFaq({ faq }: { faq: Faq }) {
   return (
     <Section id="fragen" tone="surface">
       <div className="mb-space-5 text-center">
@@ -11,7 +11,7 @@ export function FamilienFaq() {
         </p>
         <h2 className="text-h2 text-text">{faq.headline}</h2>
       </div>
-      <FaqTopics />
+      <FaqTopics faq={faq} />
     </Section>
   );
 }

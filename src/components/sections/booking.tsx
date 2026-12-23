@@ -2,7 +2,7 @@
 
 import { useInView } from "framer-motion";
 import * as m from "framer-motion/m";
-import { useRef, useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,8 +18,7 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
-import { booking } from "@/content/booking";
-import { offerNames } from "@/content/skills-tuning";
+import type { Booking } from "@/content/booking";
 import { toDay } from "@/lib/zurich-time";
 
 interface TimeSlot {
@@ -27,25 +26,6 @@ interface TimeSlot {
   end: string;
   time: string;
 }
-
-const benefits = [
-  {
-    icon: Clock,
-    ...booking.benefits.duration,
-  },
-  {
-    icon: Video,
-    ...booking.benefits.place,
-  },
-  {
-    icon: CheckCircle,
-    ...booking.benefits.open,
-  },
-  {
-    icon: Shield,
-    ...booking.benefits.private,
-  },
-];
 
 const WEEKDAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const MONTHS = [
@@ -63,7 +43,26 @@ const MONTHS = [
   "Dezember",
 ];
 
-export function BookingSection() {
+export function BookingSection({ booking }: { booking: Booking }) {
+  const benefits = [
+    {
+      icon: Clock,
+      ...booking.benefits.duration,
+    },
+    {
+      icon: Video,
+      ...booking.benefits.place,
+    },
+    {
+      icon: CheckCircle,
+      ...booking.benefits.open,
+    },
+    {
+      icon: Shield,
+      ...booking.benefits.private,
+    },
+  ];
+
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
@@ -78,6 +77,7 @@ export function BookingSection() {
 
   // Form data
   const [formData, setFormData] = useState({
+    company: "",
     name: "",
     email: "",
     phone: "",
@@ -85,40 +85,50 @@ export function BookingSection() {
     message: "",
   });
 
+  const slotsError = booking.errors.slots;
+  const fetchAvailableSlots = useCallback(
+    async (date: Date) => {
+      setIsLoadingSlots(true);
+      setError(null);
+      setSelectedSlot(null);
+
+      try {
+        const response = await fetch(
+          `/api/calendar/available-slots?date=${toDay(date)}`,
+        );
+        const data = await response.json();
+
+        if (data.error) {
+          setError(slotsError);
+          setAvailableSlots([]);
+        } else {
+          setAvailableSlots(data.slots || []);
+        }
+      } catch {
+        setError(slotsError);
+        setAvailableSlots([]);
+      } finally {
+        setIsLoadingSlots(false);
+      }
+    },
+    [slotsError],
+  );
+
   // Fetch available slots when date is selected
   useEffect(() => {
     if (selectedDate) {
       fetchAvailableSlots(selectedDate);
     }
-  }, [selectedDate]);
-
-  const fetchAvailableSlots = async (date: Date) => {
-    setIsLoadingSlots(true);
-    setError(null);
-    setSelectedSlot(null);
-
-    try {
-      const response = await fetch(
-        `/api/calendar/available-slots?date=${toDay(date)}`,
-      );
-      const data = await response.json();
-
-      if (data.error) {
-        setError(booking.errors.slots);
-        setAvailableSlots([]);
-      } else {
-        setAvailableSlots(data.slots || []);
-      }
-    } catch {
-      setError(booking.errors.slots);
-      setAvailableSlots([]);
-    } finally {
-      setIsLoadingSlots(false);
-    }
-  };
+  }, [selectedDate, fetchAvailableSlots]);
 
   const handleBooking = async () => {
-    if (!selectedSlot || !formData.name || !formData.email || !formData.phone) {
+    if (
+      !selectedSlot ||
+      !formData.name ||
+      !formData.email ||
+      !formData.phone ||
+      (booking.form.company && !formData.company)
+    ) {
       setError(booking.errors.required);
       return;
     }
@@ -131,6 +141,8 @@ export function BookingSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          kind: booking.kind,
+          company: formData.company,
           start: selectedSlot.start,
           end: selectedSlot.end,
           name: formData.name,
@@ -259,6 +271,11 @@ export function BookingSection() {
           <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl text-[#2D2D2D] mb-6">
             {booking.headline}
           </h2>
+          {booking.lead && (
+            <p className="mx-auto max-w-[65ch] text-body-lg text-muted">
+              {booking.lead}
+            </p>
+          )}
         </m.div>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -475,6 +492,29 @@ export function BookingSection() {
                         </div>
 
                         <div className="space-y-3">
+                          {booking.form.company && (
+                            <div>
+                              <label
+                                htmlFor="booking-company"
+                                className="mb-space-1 block text-small font-semibold text-text"
+                              >
+                                {booking.form.company} *
+                              </label>
+                              <input
+                                id="booking-company"
+                                type="text"
+                                autoComplete="organization"
+                                value={formData.company}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    company: e.target.value,
+                                  })
+                                }
+                                className="min-h-touch w-full rounded-md border border-border px-space-2 text-small text-text focus-visible:outline-2 focus-visible:outline-focus"
+                              />
+                            </div>
+                          )}
                           <div>
                             <label
                               htmlFor="booking-name"
@@ -563,7 +603,7 @@ export function BookingSection() {
                               className="min-h-touch w-full rounded-md border border-border bg-white px-space-2 text-small text-text focus-visible:outline-2 focus-visible:outline-focus"
                             >
                               <option value="">{booking.form.offerOpen}</option>
-                              {offerNames.map((name) => (
+                              {booking.offerNames.map((name) => (
                                 <option key={name}>{name}</option>
                               ))}
                             </select>

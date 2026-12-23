@@ -3,7 +3,20 @@
 // Dezember 2026). Keine Noten, keine Garantien. Vorher und nachher sind unsere
 // eigenen Worte. Zitate von Kindern nur echt und mit Zustimmung der Eltern.
 
-export const eyeLevel = {
+export type EyeLevel = {
+  overline: string;
+  headline: string[];
+  lead: string;
+  image: string;
+  /** Where a number in the lead comes from */
+  source?: string;
+  rowLabel: string;
+  previous: string;
+  next: string;
+  points: { title: string; text: string }[];
+};
+
+export const eyeLevel: EyeLevel = {
   overline: "Auf Augenhöhe",
   headline: ["Sie geben Ihr Bestes.", "Ihr Kind auch."],
   lead: "Ihr Kind ist nicht faul. Oft reden Gross und Klein einfach aneinander vorbei. Was für Erwachsene logisch klingt, ist es in seinem Alter noch nicht. Das ist ganz normal.",
@@ -120,3 +133,5 @@ export const promise = {
     text: "Sind wir nicht die richtige Begleitung für Ihr Kind, sagen wir es Ihnen. Dann empfehlen wir Ihnen jemanden aus unserem Expertennetzwerk.",
   },
 };
+
+export type PromiseTexts = typeof promise;

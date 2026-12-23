@@ -3,12 +3,12 @@
 import * as m from "framer-motion/m";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Heart, School, Star, Trophy } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Heart, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { reviews } from "@/content/familien";
-import { navigation } from "@/content/navigation";
+import { familienPages } from "@/content/familien-seiten";
 import { home } from "@/content/home";
 import { site } from "@/lib/site";
 
@@ -19,14 +19,9 @@ const audiences = [
     icon: Heart,
   },
   {
-    href: "/schulen",
-    ...home.audiences.schulen,
-    icon: School,
-  },
-  {
-    href: "/vereine",
-    ...home.audiences.vereine,
-    icon: Trophy,
+    href: "/lehrbetriebe",
+    ...home.audiences.lehrbetriebe,
+    icon: BriefcaseBusiness,
   },
 ];
 
@@ -92,7 +87,7 @@ export function EntryGate() {
           {home.question}
         </p>
 
-        <div className="grid gap-3 md:gap-4 md:grid-cols-3">
+        <div className="grid gap-3 md:gap-4 md:grid-cols-2">
           {audiences.map(({ href, title, text, icon }) => (
             <Link
               key={href}
@@ -121,8 +116,8 @@ export function EntryGate() {
         </div>
         <div className="mt-space-3 text-center">
           <Button asChild variant="link" className="whitespace-normal">
-            <Link href={navigation.cta.href} tabIndex={showChoices ? 0 : -1}>
-              <span>{navigation.cta.long}</span>
+            <Link href={familienPages.cta.href} tabIndex={showChoices ? 0 : -1}>
+              <span>{familienPages.cta.long}</span>
               <Icon icon={ArrowRight} size={20} />
             </Link>
           </Button>

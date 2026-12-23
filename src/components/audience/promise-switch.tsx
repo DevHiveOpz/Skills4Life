@@ -5,11 +5,11 @@ import { ArrowRight, Check } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 import { ScrollRow } from "@/components/ui/scroll-row";
 import { SegmentedTabs } from "@/components/ui/segmented-tabs";
-import { promise } from "@/content/promise";
+import type { PromiseTexts } from "@/content/promise";
 import { cn } from "@/lib/utils";
 
-// Before and after, for the child or for the parents
-export function PromiseSwitch() {
+// Before and after, for one of two people (child or parents, apprentices or company)
+export function PromiseSwitch({ promise }: { promise: PromiseTexts }) {
   const [active, setActive] = useState(0);
 
   return (

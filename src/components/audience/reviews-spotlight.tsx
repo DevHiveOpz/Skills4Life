@@ -5,14 +5,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { reviews } from "@/content/familien";
+import type { Reviews } from "@/content/familien";
 import { cn } from "@/lib/utils";
-
-const { spotlight } = reviews;
 
 // One large review at a time. It changes only when the visitor clicks. All
 // reviews share one grid cell, so the section keeps the height of the longest.
-export function FamilienReviewsSpotlight() {
+export function AudienceReviewsSpotlight({ reviews }: { reviews: Reviews }) {
+  const { spotlight } = reviews;
   const [current, setCurrent] = useState(0);
   const total = spotlight.items.length;
 

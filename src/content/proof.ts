@@ -3,6 +3,13 @@ import { checkHref } from "@/content/familien-seiten";
 // The line with a parent's voice that follows the visitor down /familien.
 // Auszüge aus echten Google-Bewertungen, Wortlaut nicht verändern (siehe
 // reviews in familien.ts). Pro Abschnitt eine Stimme, die dazu passt.
+export type Proof = {
+  rating: string;
+  cta: string;
+  href: string;
+  voices: Record<string, { quote: string; author: string }>;
+};
+
 export const proof = {
   rating: "5,0 auf Google",
   cta: "Kommt Ihre Hilfe an?",
@@ -45,5 +52,5 @@ export const proof = {
       quote: "die menschliche und persönliche Art",
       author: "Gretty G.",
     },
-  } satisfies Record<string, { quote: string; author: string }>,
-};
+  },
+} satisfies Proof;

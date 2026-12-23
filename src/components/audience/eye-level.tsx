@@ -2,12 +2,12 @@ import { Ear, HeartHandshake, MessagesSquare } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Icon } from "@/components/ui/icon";
 import { ScrollRow } from "@/components/ui/scroll-row";
-import { eyeLevel } from "@/content/promise";
+import type { EyeLevel } from "@/content/promise";
 
 const icons = [HeartHandshake, Ear, MessagesSquare];
 
-// Why parents and children talk past each other, and how we speak with children
-export function FamilienEyeLevel() {
+// Why adults and young people talk past each other, and how we speak with them
+export function AudienceEyeLevel({ eyeLevel }: { eyeLevel: EyeLevel }) {
   return (
     <Section id="augenhoehe" tone="primary">
       <div className="grid grid-cols-1 gap-space-6 lg:grid-cols-2 lg:items-center">
@@ -28,6 +28,9 @@ export function FamilienEyeLevel() {
           <p className="max-w-[65ch] text-body-lg font-bold">
             {eyeLevel.image}
           </p>
+          {eyeLevel.source && (
+            <p className="mt-space-4 text-small">{eyeLevel.source}</p>
+          )}
         </div>
         <ScrollRow
           mobileOnly

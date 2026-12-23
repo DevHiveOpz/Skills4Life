@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { FamilienSubpage } from "@/components/familien/subpage";
-import { FamilienOffers } from "@/components/familien/offers";
-import { FamilienPackages } from "@/components/familien/packages";
+import { AudienceSubpage } from "@/components/audience/subpage";
+import { AudienceOffers } from "@/components/audience/offers";
+import { AudiencePackages } from "@/components/audience/packages";
 import { familienHref, familienPages } from "@/content/familien-seiten";
+import { proof } from "@/content/proof";
+import { offers, seasonalNote } from "@/content/skills-tuning";
+import { currentMonth } from "@/lib/zurich-time";
 
 const page = familienPages.pages[1];
 
@@ -18,9 +21,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <FamilienSubpage slug={page.slug}>
-      <FamilienOffers />
-      <FamilienPackages />
-    </FamilienSubpage>
+    <AudienceSubpage area={familienPages} proof={proof} slug={page.slug}>
+      <AudienceOffers offers={offers} note={seasonalNote(currentMonth())} />
+      <AudiencePackages />
+    </AudienceSubpage>
   );
 }
